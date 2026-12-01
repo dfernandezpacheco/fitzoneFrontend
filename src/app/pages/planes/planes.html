@@ -1,412 +1,325 @@
-<div class="admin-layout">
-
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
   <!-- MENÚ LATERAL -->
-
-  <aside class="admin-sidebar">
-
-    <div class="admin-logo">
-
-      <div class="logo-icon">FZ</div>
-
-      <div>
-        <h2>FitZone</h2>
-        <span>Administración</span>
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/admin/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Administración</span>
+          </div>
+        </a>
       </div>
 
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Dirección del club
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/admin/dashboard"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>⌂</span> Resumen
+          </a>
+          <a routerLink="/admin/planes"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>◈</span> Tarifas y planes
+          </a>
+          <a routerLink="/admin/estados"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>♙</span> Estados de socios
+          </a>
+          <a routerLink="/admin/cuotas"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>€</span> Control de cuotas
+          </a>
+          <a routerLink="/admin/informes"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>▤</span> Informes anuales
+          </a>
+        </nav>
+      </div>
     </div>
 
-    <span class="sidebar-title">NAVEGACIÓN</span>
-
-    <nav class="admin-nav">
-
-      <a class="admin-nav-item" href="/admin/dashboard">
-        <span>⌂</span>
-        Inicio
-      </a>
-
-      <a class="admin-nav-item active" href="/admin/planes">
-        <span>◇</span>
-        Planes
-      </a>
-
-      <a class="admin-nav-item" href="/admin/estados">
-        <span>◉</span>
-        Estados
-      </a>
-
-      <a class="admin-nav-item" href="/admin/cuotas">
-        <span>€</span>
-        Cuotas
-      </a>
-
-      <a class="admin-nav-item">
-        <span>▤</span>
-        Informes
-      </a>
-
-    </nav>
-
-    <div class="sidebar-account">
-
-      <span class="sidebar-title">CUENTA</span>
-
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
       <button
         type="button"
-        class="logout-button"
-        (click)="cerrarSesion()">
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
         ↪ Cerrar sesión
       </button>
-
     </div>
-
   </aside>
 
-
   <!-- CONTENIDO -->
-
-  <main class="admin-content">
-
-    <header class="admin-header">
-
-      <div>
-        <h2>Sesión Admin</h2>
-        <span>FitZone · Área privada</span>
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Panel de Dirección · Catálogo de tarifas
       </div>
-
-      <div class="admin-user">
-
-        <div class="admin-avatar">
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-bold text-gym-black hidden sm:inline">{{ usuario }}</span>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
           {{ inicialUsuario }}
         </div>
-
-        <div>
-          <strong>{{ usuario }}</strong>
-          <span>Administrador</span>
-        </div>
-
-      </div>
-
-    </header>
-
-
-    <!-- CUERPO -->
-
-    <div class="admin-body">
-
-      <section class="admin-welcome">
-
-        <div>
-
-          <h1>Gestión de planes</h1>
-
-          <p>
-            Consulta, crea y modifica los planes de FitZone.
-          </p>
-
-        </div>
-
         <button
           type="button"
-          class="admin-back-button"
-          (click)="volverDashboard()">
-          ← Volver al dashboard
+          (click)="cerrarSesion()"
+          class="lg:hidden text-xs font-bold uppercase text-gym-red px-2 py-1 border border-zinc-200 rounded-xs">
+          Salir
         </button>
+      </div>
+    </header>
 
-      </section>
-
-
-      <!-- RESUMEN -->
-
-      <section class="plans-summary">
-
-        <div class="plans-summary-card">
-
-          <span>PLANES REGISTRADOS</span>
-
-          <strong>{{ planes.length }}</strong>
-
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <!-- Cabecera -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Gestión comercial</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+            Tarifas y planes
+          </h1>
+          <p class="text-sm text-zinc-600 mt-0.5">
+            Administra las modalidades vigentes, sus cuotas mensuales y el volumen de socios inscritos.
+          </p>
         </div>
 
-        <div class="plans-summary-card">
-
-          <span>SOCIOS INSCRITOS</span>
-
-          <strong>
-            {{ planes.length > 0 ? calcularTotalSocios() : '—' }}
-          </strong>
-
+        <div class="flex flex-wrap items-center gap-2 self-start">
+          <button
+            type="button"
+            (click)="volverDashboard()"
+            class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs cursor-pointer">
+            ← Resumen
+          </button>
+          <button
+            type="button"
+            (click)="cargarPlanes()"
+            [disabled]="cargando"
+            class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs cursor-pointer">
+            ↻ Actualizar
+          </button>
+          <button
+            type="button"
+            (click)="abrirCrear()"
+            class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-gym-red hover:bg-gym-red-dark text-white rounded-xs transition-colors cursor-pointer">
+            + Nuevo plan
+          </button>
         </div>
-
-      </section>
-
-
-      <!-- CABECERA DEL LISTADO -->
-
-      <section class="admin-plans-section">
-
-        <div class="plans-section-header">
-
-          <div>
-            <h2>Planes de FitZone</h2>
-            <p>Gestiona los precios y características de cada plan.</p>
-          </div>
-
-          <div class="plans-actions">
-
-            <button
-              type="button"
-              class="admin-refresh-button"
-              (click)="cargarPlanes()">
-              ↻ Actualizar
-            </button>
-
-            <button
-              type="button"
-              class="admin-create-button"
-              (click)="abrirCrear()">
-              + Nuevo plan
-            </button>
-
-          </div>
-
-        </div>
-
-
-        <!-- CARGANDO -->
-
-        @if (cargando) {
-
-          <div class="plans-message">
-            Cargando planes...
-          </div>
-
-        }
-
-
-        <!-- ERROR -->
-
-        @if (error) {
-
-          <div class="plans-error">
-
-            <p>{{ error }}</p>
-
-            <button
-              type="button"
-              (click)="cargarPlanes()">
-              Reintentar
-            </button>
-
-          </div>
-
-        }
-
-
-        <!-- LISTADO -->
-
-        @if (!cargando && !error) {
-
-          @if (planes.length > 0) {
-
-            <div class="admin-plans-grid">
-
-              @for (plan of planes; track plan.id) {
-
-                <article class="admin-plan-card">
-
-                  <div class="plan-card-top">
-
-                    <span class="plan-card-label">
-                      PLAN FITZONE
-                    </span>
-
-                    <span class="plan-card-icon">◇</span>
-
-                  </div>
-
-                  <h3>{{ plan.nombre }}</h3>
-
-                  <div class="plan-price">
-
-                    <strong>
-                      {{ formatearPrecio(plan.precioMensual) }}
-                    </strong>
-
-                    <span>/ mes</span>
-
-                  </div>
-
-                  <div class="plan-card-divider"></div>
-
-                  <div class="plan-members">
-
-                    <div class="plan-members-icon">♙</div>
-
-                    <div>
-                      <strong>{{ plan.sociosInscritos }}</strong>
-                      <span>Socios inscritos</span>
-                    </div>
-
-                  </div>
-
-                  <div class="plan-card-type">
-                    {{ plan.tipo }}
-                  </div>
-
-                  <button
-                    type="button"
-                    class="plan-edit-button"
-                    (click)="abrirEditar(plan)">
-                    ✎ Editar plan
-                  </button>
-
-                </article>
-
-              }
-
-            </div>
-
-          } @else {
-
-            <div class="plans-message">
-              Todavía no hay planes registrados.
-            </div>
-
-          }
-
-        }
-
-      </section>
-
-
-      <!-- FORMULARIO CREAR / EDITAR -->
-
-      @if (mostrarFormulario) {
-
-        <div class="plan-modal-overlay">
-
-          <section class="plan-modal">
-
-            <div class="plan-modal-header">
-
-              <div>
-
-                <h2>
-                  {{ modoEdicion ? 'Editar plan' : 'Crear nuevo plan' }}
-                </h2>
-
-                <p>
-                  Configura los datos del plan.
-                </p>
-
-              </div>
-
-              <button
-                type="button"
-                class="plan-modal-close"
-                (click)="cancelarFormulario()"
-                [disabled]="guardando">
-                ×
-              </button>
-
-            </div>
-
-
-            <form
-              #planForm="ngForm"
-              (ngSubmit)="guardarPlan()">
-
-              <div class="plan-form-group">
-
-                <label for="nombre">
-                  Nombre del plan
-                </label>
-
-                <input
-                  id="nombre"
-                  type="text"
-                  name="nombre"
-                  [(ngModel)]="formulario.nombre"
-                  placeholder="Ej. Premium"
-                  maxlength="80"
-                  required>
-
-              </div>
-
-
-              <div class="plan-form-group">
-
-                <label for="precio">
-                  Precio mensual (€)
-                </label>
-
-                <input
-                  id="precio"
-                  type="number"
-                  name="precioMensual"
-                  [(ngModel)]="formulario.precioMensual"
-                  min="0.01"
-                  step="0.01"
-                  required>
-
-              </div>
-
-
-              <div class="plan-form-group">
-
-                <label for="tipo">
-                  Tipo de plan
-                </label>
-
-                <select
-                  id="tipo"
-                  name="tipo"
-                  [(ngModel)]="formulario.tipo"
-                  required>
-
-                  @for (tipo of tiposPlan; track tipo) {
-
-                    <option [value]="tipo">
-                      {{ tipo }}
-                    </option>
-
-                  }
-
-                </select>
-
-              </div>
-
-              @if (mensaje) {
-
-                <div class="plan-form-message">
-                  {{ mensaje }}
-                </div>
-
-              }
-
-              <div class="plan-form-actions">
-                <button
-                  type="button"
-                  class="plan-cancel-button"
-                  (click)="cancelarFormulario()"
-                  [disabled]="guardando">
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  class="admin-create-button"
-                  [disabled]="guardando || planForm.invalid">
-                  @if (guardando) {
-                    Guardando...
-                  } @else {
-                    {{ modoEdicion ? 'Guardar cambios' : 'Crear plan' }}
-                  }
-                </button>
-              </div>
-            </form>
-          </section>
+      </div>
+
+      <!-- Mensajes de estado -->
+      @if (mensaje) {
+        <div
+          [class]="mensaje.includes('correctamente')
+            ? 'mb-6 p-3.5 bg-emerald-50 border-l-4 border-emerald-600 text-sm text-emerald-900 font-medium'
+            : 'mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red text-sm text-red-800 font-medium'">
+          {{ mensaje.includes('correctamente') ? '✓ ' : '⚠ ' }}{{ mensaje }}
         </div>
       }
-    </div>
-  </main>
+
+      @if (error) {
+        <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red flex items-center justify-between gap-4">
+          <span class="text-sm text-red-800">{{ error }}</span>
+          <button
+            type="button"
+            (click)="cargarPlanes()"
+            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
+            Reintentar
+          </button>
+        </div>
+      }
+
+      <!-- Indicadores -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 tabular-nums">
+        <article class="bg-white border-t-4 border-t-gym-red border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Planes configurados</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ planes.length }}</div>
+          <p class="text-xs text-zinc-500 mt-1">Tarifas registradas en el club</p>
+        </article>
+
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Socios inscritos</span>
+          <div class="font-display text-3xl font-extrabold text-emerald-700 mt-1">{{ calcularTotalSocios() }}</div>
+          <p class="text-xs text-zinc-500 mt-1">Total asignado a planes activos</p>
+        </article>
+
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Modalidades</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ tiposPlan.length }}</div>
+          <p class="text-xs text-zinc-500 mt-1">Tipos de tarifa disponibles</p>
+        </article>
+      </section>
+
+      <!-- Formulario crear / editar -->
+      @if (mostrarFormulario) {
+        <section class="bg-white border-t-4 border-t-gym-black border border-zinc-200 rounded-xs p-6 mb-8">
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <div>
+              <h2 class="font-display text-2xl font-bold uppercase text-gym-black">
+                {{ modoEdicion ? 'Editar plan #' + planEditandoId : 'Crear nuevo plan' }}
+              </h2>
+              <p class="text-xs text-zinc-500">
+                {{ modoEdicion ? 'Actualiza el nombre, la modalidad o la cuota mensual.' : 'Define los datos de la nueva tarifa del gimnasio.' }}
+              </p>
+            </div>
+            <button
+              type="button"
+              (click)="cancelarFormulario()"
+              class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-gym-red cursor-pointer">
+              ✕ Cerrar
+            </button>
+          </div>
+
+          <form (ngSubmit)="guardarPlan()" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div>
+              <label for="plan-nombre" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                Nombre del plan
+              </label>
+              <input
+                id="plan-nombre"
+                name="nombre"
+                type="text"
+                required
+                [(ngModel)]="formulario.nombre"
+                placeholder="Ej. Cuota Total, Estudiante..."
+                class="w-full px-3.5 py-2.5 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+              />
+            </div>
+
+            <div>
+              <label for="plan-tipo" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                Tipo de plan
+              </label>
+              <select
+                id="plan-tipo"
+                name="tipo"
+                required
+                [(ngModel)]="formulario.tipo"
+                class="w-full px-3.5 py-2.5 text-sm bg-white border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black">
+                @for (tipo of tiposPlan; track tipo) {
+                  <option [value]="tipo">{{ tipo }}</option>
+                }
+              </select>
+            </div>
+
+            <div>
+              <label for="plan-precio" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+                Precio mensual (€)
+              </label>
+              <input
+                id="plan-precio"
+                name="precioMensual"
+                type="number"
+                min="0.01"
+                step="0.01"
+                required
+                [(ngModel)]="formulario.precioMensual"
+                placeholder="39.90"
+                class="w-full px-3.5 py-2.5 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black tabular-nums"
+              />
+            </div>
+
+            <div class="md:col-span-3 flex flex-wrap justify-end gap-2 pt-2">
+              <button
+                type="button"
+                (click)="cancelarFormulario()"
+                class="px-4 py-2.5 bg-white border border-zinc-300 hover:border-gym-black text-gym-black text-xs font-bold uppercase tracking-wider rounded-xs cursor-pointer">
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                [disabled]="guardando"
+                class="px-5 py-2.5 bg-gym-red hover:bg-gym-red-dark disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors cursor-pointer">
+                @if (guardando) {
+                  Guardando...
+                } @else if (modoEdicion) {
+                  Guardar cambios
+                } @else {
+                  Crear plan
+                }
+              </button>
+            </div>
+          </form>
+        </section>
+      }
+
+      <!-- Listado de planes -->
+      <section class="bg-white border border-zinc-200 rounded-xs p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h2 class="font-display text-2xl font-bold uppercase text-gym-black">
+              Catálogo de planes
+            </h2>
+            <p class="text-xs text-zinc-500">Listado de tarifas y distribución actual de socios.</p>
+          </div>
+        </div>
+
+        @if (cargando) {
+          <p class="text-sm text-zinc-600 py-8">Cargando planes y distribución de socios...</p>
+        } @else if (planes.length === 0) {
+          <div class="py-10 text-center">
+            <p class="text-sm text-zinc-600 mb-4">Todavía no hay planes creados en el sistema.</p>
+            <button
+              type="button"
+              (click)="abrirCrear()"
+              class="px-4 py-2 bg-gym-red hover:bg-gym-red-dark text-white text-xs font-bold uppercase tracking-wider rounded-xs cursor-pointer">
+              + Crear primer plan
+            </button>
+          </div>
+        } @else {
+          <div class="overflow-x-auto border border-zinc-200 rounded-xs">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+              <tr class="bg-zinc-100 border-b border-zinc-200 text-xs uppercase tracking-wider text-zinc-700">
+                <th class="py-3 px-4 font-bold">Plan</th>
+                <th class="py-3 px-4 font-bold">Tipo</th>
+                <th class="py-3 px-4 font-bold">Cuota mensual</th>
+                <th class="py-3 px-4 font-bold">Socios inscritos</th>
+                <th class="py-3 px-4 font-bold text-right">Acciones</th>
+              </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 tabular-nums">
+                @for (plan of planes; track plan.id) {
+                  <tr [class]="mostrarFormulario && planEditandoId === plan.id ? 'bg-red-50/60' : 'hover:bg-zinc-50/80'">
+                    <td class="py-3.5 px-4">
+                      <strong class="text-gym-black block">{{ plan.nombre }}</strong>
+                      <span class="text-xs text-zinc-500">ID #{{ plan.id }}</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-zinc-100 text-zinc-800 border border-zinc-200 rounded-xs">
+                        {{ plan.tipo }}
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 font-bold text-gym-black">
+                      {{ formatearPrecio(plan.precioMensual) }}
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <span class="font-bold text-gym-black">{{ plan.sociosInscritos }}</span>
+                      <span class="text-xs text-zinc-500 ml-1">
+                        {{ plan.sociosInscritos === 1 ? 'socio' : 'socios' }}
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right">
+                      <button
+                        type="button"
+                        (click)="abrirEditar(plan)"
+                        class="px-3 py-1.5 text-xs font-bold uppercase border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs cursor-pointer">
+                        Editar
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </main>
+  </div>
 </div>

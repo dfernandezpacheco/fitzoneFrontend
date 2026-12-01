@@ -1,353 +1,243 @@
-<div class="admin-layout">
-
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
   <!-- MENÚ LATERAL -->
-
-  <aside class="admin-sidebar">
-
-    <div class="admin-logo">
-
-      <div class="logo-icon">
-        FZ
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/admin/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Administración</span>
+          </div>
+        </a>
       </div>
 
-      <div>
-        <h2>FitZone</h2>
-        <span>Administración</span>
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Dirección del club
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/admin/dashboard"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>⌂</span> Resumen
+          </a>
+          <a routerLink="/admin/planes"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>◈</span> Tarifas y planes
+          </a>
+          <a routerLink="/admin/estados"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>♙</span> Estados de socios
+          </a>
+          <a routerLink="/admin/cuotas"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>€</span> Control de cuotas
+          </a>
+          <a routerLink="/admin/informes"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>▤</span> Informes anuales
+          </a>
+        </nav>
       </div>
-
     </div>
 
-    <span class="sidebar-title">
-      NAVEGACIÓN
-    </span>
-
-    <nav class="admin-nav">
-
-      <a class="admin-nav-item active">
-        <span>⌂</span>
-        Inicio
-      </a>
-
-      <a class="admin-nav-item" href="/admin/planes">
-        <span>◇</span>
-        Planes
-      </a>
-
-      <a class="admin-nav-item" href="/admin/estados">
-        <span>◉</span>
-        Estados
-      </a>
-
-      <a class="admin-nav-item" href="/admin/cuotas">
-        <span>€</span>
-        Cuotas
-      </a>
-
-      <a class="admin-nav-item" href="/admin/informes">
-        <span>▤</span>
-        Informes
-      </a>
-
-    </nav>
-
-    <div class="sidebar-account">
-
-      <span class="sidebar-title">
-        CUENTA
-      </span>
-
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
       <button
         type="button"
-        class="logout-button"
         (click)="cerrarSesion()"
-      >
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
         ↪ Cerrar sesión
       </button>
-
     </div>
-
   </aside>
 
-
   <!-- CONTENIDO -->
-
-  <main class="admin-content">
-
-    <!-- CABECERA -->
-
-    <header class="admin-header">
-
-      <div>
-        <h2>Sesión Admin</h2>
-        <span>FitZone · Área privada</span>
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Panel de Dirección · FitZone Club Deportivo
       </div>
 
-      <div class="admin-user">
-
-        <div class="admin-avatar">
+      <div class="flex items-center gap-3">
+        <div class="text-right hidden sm:block">
+          <div class="text-sm font-bold text-gym-black leading-tight">{{ usuario }}</div>
+          <div class="text-[11px] text-zinc-500">Administrador</div>
+        </div>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
           {{ inicialUsuario }}
         </div>
-
-        <div>
-          <strong>{{ usuario }}</strong>
-          <span>Administrador</span>
-        </div>
-
+        <button
+          type="button"
+          (click)="cerrarSesion()"
+          class="lg:hidden text-xs font-bold uppercase text-gym-red px-2 py-1 border border-zinc-200 rounded-xs">
+          Salir
+        </button>
       </div>
-
     </header>
 
-
-    <!-- CUERPO -->
-
-    <div class="admin-body">
-
-      <!-- BIENVENIDA -->
-
-      <section class="admin-welcome">
-
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
         <div>
-
-          <h1>Panel de administración</h1>
-
-          <p>
-            Control global de FitZone: planes, estados, cuotas e informes.
+          <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Visión global</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+            Panel de administración
+          </h1>
+          <p class="text-sm text-zinc-600 mt-0.5">
+            Estado general de facturación, altas activas y distribución por tarifas.
           </p>
-
         </div>
 
-        <span class="system-status">
-          ● SISTEMA OPERATIVO
-        </span>
-
-      </section>
-
-
-      <!-- CARGANDO -->
+        <button
+          type="button"
+          (click)="cargarResumen()"
+          [disabled]="cargandoResumen"
+          class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs self-start transition-colors cursor-pointer">
+          ↻ Actualizar datos
+        </button>
+      </div>
 
       @if (cargandoResumen) {
-        <p class="admin-loading">
-          Cargando indicadores...
-        </p>
+        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-sm text-zinc-600">
+          Cargando métricas del gimnasio...
+        </div>
       }
 
-
-      <!-- ERROR -->
-
       @if (errorResumen) {
-
-        <div class="admin-error">
-
-          <p>{{ errorResumen }}</p>
-
+        <div class="bg-red-50 border-l-4 border-gym-red p-4 mb-6 flex items-center justify-between gap-4">
+          <span class="text-sm text-red-800">{{ errorResumen }}</span>
           <button
             type="button"
             (click)="cargarResumen()"
-          >
+            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
             Reintentar
           </button>
-
         </div>
-
       }
 
+      @if (!cargandoResumen && resumen; as datos) {
+        <!-- 6 Indicadores principales -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8 tabular-nums">
+          <article class="bg-white border-t-4 border-t-gym-red border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Ingresos del mes</span>
+            <div class="font-display text-3xl font-extrabold text-gym-black mt-1">
+              {{ ingresosMesFormateados }}
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">Recibos cobrados este mes</p>
+          </article>
 
-      <!-- ESTADÍSTICAS -->
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Socios activos</span>
+            <div class="font-display text-3xl font-extrabold text-emerald-700 mt-1">
+              {{ datos.sociosActivos }}
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">De {{ datos.totalSocios }} socios totales</p>
+          </article>
 
-      <section class="admin-stats">
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Cuotas pendientes</span>
+            <div class="font-display text-3xl font-extrabold text-gym-red mt-1">
+              {{ datos.cuotasPendientes }}
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">Recibos por liquidar</p>
+          </article>
 
-        <!-- SOCIOS TOTALES -->
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Socios suspendidos</span>
+            <div class="font-display text-3xl font-extrabold text-zinc-700 mt-1">
+              {{ datos.sociosSuspendidos }}
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">Bajas temporales o impagos</p>
+          </article>
 
-        <article class="admin-card">
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total inscritos</span>
+            <div class="font-display text-3xl font-extrabold text-gym-black mt-1">
+              {{ datos.totalSocios }}
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">Histórico de socios</p>
+          </article>
 
-          <span>SOCIOS TOTALES</span>
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Tarifas activas</span>
+            <div class="font-display text-3xl font-extrabold text-gym-black mt-1">
+              {{ datos.totalPlanes }}
+            </div>
+            <p class="text-xs text-zinc-500 mt-1">Planes configurados</p>
+          </article>
+        </section>
 
-          <h2>
-            {{ resumen?.totalSocios ?? '—' }}
-          </h2>
-
-          <p>
-            @if (resumen) {
-              {{ resumen.sociosActivos }} activos ·
-              {{ resumen.sociosSuspendidos }} suspendidos
-            } @else {
-              Datos pendientes de carga
-            }
-          </p>
-
-        </article>
-
-
-        <!-- INGRESOS MES -->
-
-        <article class="admin-card">
-
-          <span>INGRESOS MES</span>
-
-          <h2>
-            {{ ingresosMesFormateados }}
-          </h2>
-
-          <p>
-            Cuotas cobradas durante este mes
-          </p>
-
-        </article>
-
-
-        <!-- CUOTAS PENDIENTES -->
-
-        <article class="admin-card">
-
-          <span>CUOTAS PENDIENTES</span>
-
-          <h2>
-            {{ resumen?.cuotasPendientes ?? '—' }}
-          </h2>
-
-          <p>
-            Cuotas pendientes de pago
-          </p>
-
-        </article>
-
-
-        <!-- PLANES REGISTRADOS -->
-
-        <article class="admin-card">
-
-          <span>PLANES REGISTRADOS</span>
-
-          <h2>
-            {{ resumen?.totalPlanes ?? '—' }}
-          </h2>
-
-          <p>
-            Total de planes registrados en FitZone
-          </p>
-
-        </article>
-
-      </section>
-
-
-      <!-- ESTADO DEL GIMNASIO -->
-
-      <section class="admin-section">
-
-        <h2>Estado del gimnasio</h2>
-
-        <div class="admin-columns">
-
-
-          <!-- DISTRIBUCIÓN POR PLAN -->
-
-          <article class="admin-panel">
-
-            <h3>Distribución de socios por plan</h3>
-
-            @if (resumen && resumen.distribucionSociosPorPlan.length > 0) {
-
-              <div class="plan-distribution-list">
-
-                @for (
-                  plan of resumen.distribucionSociosPorPlan;
-                  track plan.nombrePlan
-                  ) {
-
-                  <div class="plan-distribution-row">
-
-                    <span>
-                      {{ plan.nombrePlan }}
-                    </span>
-
-                    <strong>
-                      {{ plan.totalSocios }} socios
-                    </strong>
-
-                  </div>
-
-                }
-
+        <!-- Distribución por plan + Accesos rápidos -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-7 bg-white border border-zinc-200 rounded-xs p-6">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="font-display text-2xl font-bold uppercase text-gym-black">
+                  Socios por modalidad de cuota
+                </h2>
+                <p class="text-xs text-zinc-500">Reparto actual de abonados según tarifa contratada.</p>
               </div>
+              <a routerLink="/admin/planes" class="text-xs font-bold uppercase text-gym-red hover:underline">
+                Editar planes →
+              </a>
+            </div>
 
+            @if (datos.distribucionSociosPorPlan.length > 0) {
+              <div class="space-y-4 tabular-nums">
+                @for (item of datos.distribucionSociosPorPlan; track item.nombrePlan) {
+                  <div>
+                    <div class="flex justify-between text-sm mb-1.5">
+                      <strong class="text-gym-black uppercase">{{ item.nombrePlan }}</strong>
+                      <span class="text-zinc-600 font-semibold">{{ item.totalSocios }} socios</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-zinc-100 rounded-xs overflow-hidden">
+                      <div
+                        class="h-full bg-gym-red"
+                        [style.width.%]="datos.totalSocios > 0 ? (item.totalSocios / datos.totalSocios) * 100 : 0">
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
             } @else {
-
-              <p class="pending-message">
-                No hay datos de distribución por plan disponibles.
-              </p>
-
+              <p class="text-sm text-zinc-500 py-4">No hay distribución por planes disponible.</p>
             }
-
           </article>
 
-
-          <!-- ALERTAS -->
-
-          <article class="admin-panel alerts-panel">
-
-            <h3>Alertas</h3>
-
-            <p>
-              Cuotas pendientes:
-              {{ resumen?.cuotasPendientes ?? '—' }}
-            </p>
-
-            <p>
-              Planes registrados:
-              {{ resumen?.totalPlanes ?? '—' }}
-            </p>
-
-            <p>
-              Incidencias abiertas: —
-            </p>
-
+          <article class="lg:col-span-5 bg-white border border-zinc-200 rounded-xs p-6">
+            <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-4">
+              Gestión administrativa
+            </h2>
+            <div class="space-y-2.5">
+              <a routerLink="/admin/planes"
+                 class="w-full py-3 px-4 bg-gym-black hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors">
+                <span>Configurar tarifas y precios</span>
+                <span>→</span>
+              </a>
+              <a routerLink="/admin/estados"
+                 class="w-full py-3 px-4 bg-white border border-zinc-300 hover:border-gym-black text-gym-black text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors">
+                <span>Activar o suspender socios</span>
+                <span>→</span>
+              </a>
+              <a routerLink="/admin/cuotas"
+                 class="w-full py-3 px-4 bg-white border border-zinc-300 hover:border-gym-black text-gym-black text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors">
+                <span>Auditar recibos mensuales</span>
+                <span>→</span>
+              </a>
+              <a routerLink="/admin/informes"
+                 class="w-full py-3 px-4 bg-gym-red hover:bg-gym-red-dark text-white text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors">
+                <span>Ver informe anual y exportar CSV</span>
+                <span>→</span>
+              </a>
+            </div>
           </article>
-
-
-        </div>
-
-      </section>
-
-
-      <!-- INFORMES -->
-
-      <section class="admin-section">
-
-        <h2>Informes recientes</h2>
-
-        <article class="admin-panel report-panel">
-
-          <div>
-
-            <strong>Informe mensual</strong>
-
-            <span>Ingresos y altas</span>
-
-          </div>
-
-          <span class="pending-message">
-            Pendiente de implementación
-          </span>
-
-        </article>
-
-
-        <article class="admin-panel report-panel">
-
-          <div>
-
-            <strong>Estado de cuotas</strong>
-
-            <span>Pendientes y vencimientos</span>
-
-          </div>
-
-          <span class="pending-message">
-            Pendiente de implementación
-          </span>
-        </article>
-      </section>
-    </div>
-  </main>
+        </section>
+      }
+    </main>
+  </div>
 </div>

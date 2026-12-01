@@ -1,518 +1,248 @@
-<div class="admin-layout">
-
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
   <!-- MENÚ LATERAL -->
-
-  <aside class="admin-sidebar">
-
-    <div class="admin-logo">
-
-      <div class="logo-icon">FZ</div>
-
-      <div>
-        <h2>FitZone</h2>
-        <span>Administración</span>
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/admin/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Administración</span>
+          </div>
+        </a>
       </div>
 
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Dirección del club
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/admin/dashboard"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>⌂</span> Resumen
+          </a>
+          <a routerLink="/admin/planes"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>◈</span> Tarifas y planes
+          </a>
+          <a routerLink="/admin/estados"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>♙</span> Estados de socios
+          </a>
+          <a routerLink="/admin/cuotas"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>€</span> Control de cuotas
+          </a>
+          <a routerLink="/admin/informes"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>▤</span> Informes anuales
+          </a>
+        </nav>
+      </div>
     </div>
 
-    <span class="sidebar-title">NAVEGACIÓN</span>
-
-    <nav class="admin-nav">
-
-      <a class="admin-nav-item" href="/admin/dashboard">
-        <span>⌂</span>
-        Inicio
-      </a>
-
-      <a class="admin-nav-item" href="/admin/planes">
-        <span>◇</span>
-        Planes
-      </a>
-
-      <a class="admin-nav-item" href="/admin/estados">
-        <span>◉</span>
-        Estados
-      </a>
-
-      <a class="admin-nav-item active" href="/admin/cuotas">
-        <span>€</span>
-        Cuotas
-      </a>
-
-      <a class="admin-nav-item" href="/admin/informes">
-        <span>▤</span>
-        Informes
-      </a>
-
-    </nav>
-
-    <div class="sidebar-account">
-
-      <span class="sidebar-title">CUENTA</span>
-
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
       <button
         type="button"
-        class="logout-button"
-        (click)="cerrarSesion()">
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
         ↪ Cerrar sesión
       </button>
-
     </div>
-
   </aside>
 
-
-  <!-- CONTENIDO PRINCIPAL -->
-
-  <main class="admin-content">
-
-    <!-- CABECERA -->
-
-    <header class="admin-header">
-
-      <div>
-        <h2>Sesión Admin</h2>
-        <span>FitZone · Área privada</span>
+  <!-- CONTENIDO -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Panel de Dirección · Histórico de recibos
       </div>
-
-      <div class="admin-user">
-
-        <div class="admin-avatar">
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-bold text-gym-black hidden sm:inline">{{ usuario }}</span>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
           {{ inicialUsuario }}
         </div>
-
-        <div>
-          <strong>{{ usuario }}</strong>
-          <span>Administrador</span>
-        </div>
-
       </div>
-
     </header>
 
-
-    <!-- CUERPO -->
-
-    <div class="admin-body">
-
-      <!-- BIENVENIDA -->
-
-      <section class="admin-welcome">
-
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
         <div>
-
-          <h1>Gestión de cuotas</h1>
-
-          <p>
-            Consulta los pagos, importes y estados de las cuotas
-            de los socios de FitZone.
+          <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Facturación mensual</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+            Control de cuotas
+          </h1>
+          <p class="text-sm text-zinc-600 mt-0.5">
+            Supervisa todos los recibos mensuales emitidos, cobros realizados y pendientes.
           </p>
-
         </div>
 
         <button
           type="button"
-          class="admin-back-button"
-          (click)="volverDashboard()">
-          ← Volver al dashboard
+          (click)="cargarCuotas()"
+          [disabled]="cargando"
+          class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs self-start cursor-pointer">
+          ↻ Actualizar
         </button>
-
-      </section>
-
-
-      <!-- TARJETAS DE RESUMEN -->
-
-      <section class="quotas-summary">
-
-        <article class="quotas-summary-card">
-
-          <div class="quotas-card-icon blue">
-            €
-          </div>
-
-          <span>CUOTAS REGISTRADAS</span>
-
-          <strong>
-            {{ totalElementos }}
-          </strong>
-
-          <small>Total de cuotas en el sistema</small>
-
-        </article>
-
-
-        <article class="quotas-summary-card">
-
-          <div class="quotas-card-icon orange">
-            !
-          </div>
-
-          <span>CUOTAS PENDIENTES</span>
-
-          <strong>
-            {{ totalPendientes }}
-          </strong>
-
-          <small>Pendientes de pago</small>
-
-        </article>
-
-
-        <article class="quotas-summary-card">
-
-          <div class="quotas-card-icon green">
-            €
-          </div>
-
-          <span>INGRESOS DEL MES</span>
-
-          <strong>
-            {{ ingresosMes }}
-          </strong>
-
-          <small>Importe cobrado durante este mes</small>
-
-        </article>
-
-      </section>
-
-
-      <!-- ERROR -->
+      </div>
 
       @if (error) {
-
-        <div class="quotas-error">
-
-          <p>{{ error }}</p>
-
+        <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red flex items-center justify-between gap-4">
+          <span class="text-sm text-red-800">{{ error }}</span>
           <button
             type="button"
-            (click)="cargarCuotas()">
+            (click)="cargarCuotas()"
+            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
             Reintentar
           </button>
-
         </div>
-
       }
 
+      <!-- 3 Indicadores -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 tabular-nums">
+        <article class="bg-white border-t-4 border-t-gym-red border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Ingresos del mes</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ ingresosMes }}</div>
+        </article>
 
-      <!-- LISTADO DE CUOTAS -->
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Cuotas pendientes</span>
+          <div class="font-display text-3xl font-extrabold text-gym-red mt-1">{{ totalPendientes }}</div>
+        </article>
 
-      <section class="admin-quotas-section">
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total recibos</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ totalElementos }}</div>
+        </article>
+      </section>
 
-        <!-- CABECERA DEL LISTADO -->
+      <!-- Listado -->
+      <section class="bg-white border border-zinc-200 rounded-xs p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <input
+            type="search"
+            placeholder="Buscar por socio, DNI o plan..."
+            [value]="terminoBusqueda"
+            (input)="terminoBusqueda = $any($event.target).value"
+            class="w-full md:w-80 px-3.5 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+          />
 
-        <div class="quotas-section-header">
-
-          <div>
-            <h2>Listado de cuotas</h2>
-
-            <p>
-              Consulta las cuotas registradas y su situación actual.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            class="admin-refresh-button"
-            (click)="cargarCuotas()"
-            [disabled]="cargando">
-            ↻ Actualizar
-          </button>
-
-        </div>
-
-
-        <!-- BUSCADOR Y FILTROS -->
-
-        <div class="quotas-toolbar">
-
-          <div class="quotas-search">
-
-            <span>⌕</span>
-
-            <input
-              type="search"
-              placeholder="Buscar por socio, DNI o plan..."
-              [value]="terminoBusqueda"
-              (input)="terminoBusqueda = $any($event.target).value">
-
-          </div>
-
-
-          <div class="quotas-filters">
-
+          <div class="flex flex-wrap gap-2">
             <button
               type="button"
-              [class.active]="filtroEstado === 'TODOS'"
-              (click)="cambiarFiltro('TODOS')">
+              (click)="cambiarFiltro('TODOS')"
+              [class]="filtroEstado === 'TODOS'
+                ? 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+                : 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
               Todas
             </button>
-
             <button
               type="button"
-              [class.active]="filtroEstado === 'PAGADO'"
-              (click)="cambiarFiltro('PAGADO')">
+              (click)="cambiarFiltro('PAGADO')"
+              [class]="filtroEstado === 'PAGADO'
+                ? 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+                : 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
               Pagadas
             </button>
-
             <button
               type="button"
-              [class.active]="filtroEstado === 'PENDIENTE'"
-              (click)="cambiarFiltro('PENDIENTE')">
+              (click)="cambiarFiltro('PENDIENTE')"
+              [class]="filtroEstado === 'PENDIENTE'
+                ? 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+                : 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
               Pendientes
             </button>
-
             <button
               type="button"
-              [class.active]="filtroEstado === 'CANCELADO'"
-              (click)="cambiarFiltro('CANCELADO')">
+              (click)="cambiarFiltro('CANCELADO')"
+              [class]="filtroEstado === 'CANCELADO'
+                ? 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+                : 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
               Canceladas
             </button>
-
           </div>
-
         </div>
 
-
-        <!-- CARGANDO -->
-
         @if (cargando) {
-
-          <div class="quotas-loading">
-
-            <div class="quotas-spinner"></div>
-
-            <p>Cargando cuotas...</p>
-
+          <p class="text-sm text-zinc-600 py-6">Cargando cuotas...</p>
+        } @else if (cuotasFiltradas.length === 0) {
+          <p class="text-sm text-zinc-600 py-8 text-center">No hay recibos que coincidan con el filtro.</p>
+        } @else {
+          <div class="overflow-x-auto border border-zinc-200 rounded-xs">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+              <tr class="bg-zinc-100 border-b border-zinc-200 text-xs uppercase tracking-wider text-zinc-700">
+                <th class="py-3 px-4 font-bold">Socio</th>
+                <th class="py-3 px-4 font-bold">DNI</th>
+                <th class="py-3 px-4 font-bold">Plan</th>
+                <th class="py-3 px-4 font-bold">Periodo</th>
+                <th class="py-3 px-4 font-bold">Importe</th>
+                <th class="py-3 px-4 font-bold">Estado</th>
+                <th class="py-3 px-4 font-bold">Fecha cobro</th>
+              </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 tabular-nums">
+                @for (cuota of cuotasFiltradas; track cuota.id) {
+                  <tr class="hover:bg-zinc-50/80">
+                    <td class="py-3 px-4">
+                      <strong class="text-gym-black block">{{ cuota.nombreSocio }} {{ cuota.apellidosSocio }}</strong>
+                      <span class="text-xs text-zinc-500">Socio #{{ cuota.socioId }}</span>
+                    </td>
+                    <td class="py-3 px-4 text-zinc-700">{{ cuota.dni || '—' }}</td>
+                    <td class="py-3 px-4 font-semibold text-gym-black">{{ cuota.nombrePlan || 'Sin plan' }}</td>
+                    <td class="py-3 px-4 text-zinc-700">{{ formatearMes(cuota.mes) }} {{ cuota.anio }}</td>
+                    <td class="py-3 px-4 font-bold text-gym-black">{{ formatearImporte(cuota.importe) }}</td>
+                    <td class="py-3 px-4">
+                      @switch (cuota.estado.toUpperCase()) {
+                        @case ('PAGADO') {
+                          <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-emerald-100 text-emerald-800 rounded-xs">Pagado</span>
+                        }
+                        @case ('PENDIENTE') {
+                          <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-amber-100 text-amber-900 rounded-xs">Pendiente</span>
+                        }
+                        @case ('CANCELADO') {
+                          <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-zinc-200 text-zinc-700 rounded-xs">Cancelado</span>
+                        }
+                        @default {
+                          <span class="inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-zinc-100 text-zinc-700 rounded-xs">{{ cuota.estado }}</span>
+                        }
+                      }
+                    </td>
+                    <td class="py-3 px-4 text-xs text-zinc-600">{{ formatearFechaPago(cuota.fechaPago) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
           </div>
 
-        }
-
-
-        <!-- TABLA -->
-
-        @if (!cargando && !error) {
-
-          @if (cuotasFiltradas.length > 0) {
-
-            <div class="quotas-table-container">
-
-              <table class="quotas-table">
-
-                <thead>
-
-                <tr>
-                  <th>SOCIO</th>
-                  <th>DNI</th>
-                  <th>PLAN</th>
-                  <th>PERIODO</th>
-                  <th>IMPORTE</th>
-                  <th>ESTADO</th>
-                  <th>FECHA DE PAGO</th>
-                </tr>
-
-                </thead>
-
-                <tbody>
-
-                  @for (cuota of cuotasFiltradas; track cuota.id) {
-
-                    <tr>
-
-                      <!-- SOCIO -->
-
-                      <td>
-
-                        <div class="quotas-member">
-
-                          <div class="quotas-member-avatar">
-                            {{ (cuota.nombreSocio || '?').charAt(0).toUpperCase() }}
-                          </div>
-
-                          <div>
-
-                            <strong>
-                              {{ cuota.nombreSocio }}
-                              {{ cuota.apellidosSocio }}
-                            </strong>
-
-                            <span>
-                              Socio #{{ cuota.socioId }}
-                            </span>
-
-                          </div>
-
-                        </div>
-
-                      </td>
-
-
-                      <!-- DNI -->
-
-                      <td>
-                        {{ cuota.dni || '—' }}
-                      </td>
-
-
-                      <!-- PLAN -->
-
-                      <td>
-
-                        <span class="quota-plan">
-                          {{ cuota.nombrePlan || 'Sin plan' }}
-                        </span>
-
-                      </td>
-
-
-                      <!-- PERIODO -->
-
-                      <td>
-
-                        <div class="quota-period">
-                          <strong>
-                            {{ formatearMes(cuota.mes) }}
-                          </strong>
-
-                          <span>
-                            {{ cuota.anio }}
-                          </span>
-                        </div>
-
-                      </td>
-
-
-                      <!-- IMPORTE -->
-
-                      <td>
-
-                        <strong class="quota-amount">
-                          {{ formatearImporte(cuota.importe) }}
-                        </strong>
-
-                      </td>
-
-
-                      <!-- ESTADO -->
-
-                      <td>
-
-                        @switch (cuota.estado.toUpperCase()) {
-
-                          @case ('PAGADO') {
-
-                            <span class="quota-status paid">
-                              <span></span>
-                              Pagado
-                            </span>
-
-                          }
-
-                          @case ('PENDIENTE') {
-
-                            <span class="quota-status pending">
-                              <span></span>
-                              Pendiente
-                            </span>
-
-                          }
-
-                          @case ('CANCELADO') {
-
-                            <span class="quota-status cancelled">
-                              <span></span>
-                              Cancelado
-                            </span>
-
-                          }
-
-                          @default {
-
-                            <span class="quota-status unknown">
-                              {{ cuota.estado }}
-                            </span>
-
-                          }
-
-                        }
-
-                      </td>
-
-
-                      <!-- FECHA DE PAGO -->
-
-                      <td>
-
-                        <span class="quota-payment-date">
-                          {{ formatearFechaPago(cuota.fechaPago) }}
-                        </span>
-
-                      </td>
-
-                    </tr>
-
-                  }
-
-                </tbody>
-
-              </table>
-
+          <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-600 tabular-nums">
+            <span>Total: <strong>{{ totalElementos }}</strong> recibos</span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                (click)="paginaAnterior()"
+                [disabled]="paginaActual === 0 || cargando"
+                class="px-3 py-1.5 border border-zinc-300 rounded-xs font-bold uppercase disabled:opacity-40 cursor-pointer">
+                ← Anterior
+              </button>
+              <span>Página {{ paginaVisible }} de {{ totalPaginas }}</span>
+              <button
+                type="button"
+                (click)="paginaSiguiente()"
+                [disabled]="paginaActual + 1 >= totalPaginas || cargando"
+                class="px-3 py-1.5 border border-zinc-300 rounded-xs font-bold uppercase disabled:opacity-40 cursor-pointer">
+                Siguiente →
+              </button>
             </div>
-
-
-            <!-- PIE DE TABLA Y PAGINACIÓN -->
-
-            <div class="quotas-table-footer">
-
-              <div class="quotas-results">
-
-                Mostrando
-                <strong>{{ cuotasFiltradas.length }}</strong>
-                resultados en esta página.
-
-                Total registrado:
-                <strong>{{ totalElementos }}</strong>
-
-              </div>
-
-
-              <div class="quotas-pagination">
-
-                <button
-                  type="button"
-                  (click)="paginaAnterior()"
-                  [disabled]="paginaActual === 0 || cargando">
-                  ← Anterior
-                </button>
-
-                <span>
-                  Página {{ paginaVisible }} de {{ totalPaginas }}
-                </span>
-
-                <button
-                  type="button"
-                  (click)="paginaSiguiente()"
-                  [disabled]="paginaActual + 1 >= totalPaginas || cargando">
-                  Siguiente →
-                </button>
-
-              </div>
-
-            </div>
-
-          } @else {
-
-            <div class="quotas-empty">
-              <span>€</span>
-              <h3>No se encontraron cuotas</h3>
-              <p>
-                Prueba con otro término de búsqueda o selecciona otro filtro.
-              </p>
-            </div>
-          }
+          </div>
         }
       </section>
-    </div>
-  </main>
+    </main>
+  </div>
 </div>

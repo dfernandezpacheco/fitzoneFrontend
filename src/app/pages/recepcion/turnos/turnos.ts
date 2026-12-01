@@ -1,7 +1,7 @@
 import {Component, OnInit, ChangeDetectorRef, inject, signal, computed} from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 
 import { forkJoin } from 'rxjs';
 
@@ -11,7 +11,7 @@ import {DatePipe} from '@angular/common';
 @Component({
   selector: 'app-recepcion-turnos',
   standalone: true,
-  imports: [FormsModule, DatePipe],
+  imports: [FormsModule, DatePipe, RouterLink],
   templateUrl: './turnos.html',
   styleUrl: './turnos.css'
 })

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, catchError } from 'rxjs';
 
 export interface SesionIniciada {
   id: number;
@@ -28,7 +28,6 @@ export class AuthService {
     usuario: string;
     clave: string;
   }): Observable<SesionIniciada> {
-
     return this.http.post<SesionIniciada>(
       `${this.apiBase}/api/v1/auth/login`,
       credenciales
@@ -45,10 +44,15 @@ export class AuthService {
     confirmarContrasena: string;
     planId: number;
   }): Observable<SesionIniciada> {
-    return this.http.post<SesionIniciada>(`${this.apiBase}/api/v1/auth/registro`, datos);
+    return this.http.post<SesionIniciada>(
+      `${this.apiBase}/api/v1/auth/registro`,
+      datos
+    );
   }
 
   obtenerPlanes(): Observable<PlanRegistro[]> {
-    return this.http.get<PlanRegistro[]>(`${this.apiBase}/api/v1/planes`);
+    return this.http.get<PlanRegistro[]>(`${this.apiBase}/api/v1/planes`).pipe(
+      catchError(() => this.http.get<PlanRegistro[]>(`${this.apiBase}/planes`))
+    );
   }
 }

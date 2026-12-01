@@ -1,13 +1,14 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { SocioService, ReservaSocio } from '../../../services/socio';
+
+type FiltroReservaSocio = 'todas' | 'activas' | 'canceladas';
 
 @Component({
   selector: 'app-reservas-socio',
   standalone: true,
-  imports: [
-    RouterLink
-  ],
+  imports: [RouterLink],
   templateUrl: './reservas.html',
   styleUrl: './reservas.css',
 })
@@ -15,7 +16,9 @@ export class ReservasSocioComponent implements OnInit {
   reservas = signal<ReservaSocio[]>([]);
   cargando = signal(true);
   error = signal('');
-  filtro = signal<'todas' | 'activas' | 'canceladas'>('activas');
+  mensaje = signal('');
+  cancelando = signal<number | null>(null);
+  filtro = signal<FiltroReservaSocio>('activas');
   usuario = sessionStorage.getItem('usuario') || 'Socio';
 
   constructor(
@@ -24,12 +27,18 @@ export class ReservasSocioComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.cargarReservas();
+  }
+
+  cargarReservas(): void {
+    this.cargando.set(true);
+    this.error.set('');
     this.service.listarMisReservas().subscribe({
       next: (r) => {
         this.reservas.set(r);
         this.cargando.set(false);
       },
-      error: (e) => {
+      error: (e: HttpErrorResponse) => {
         this.cargando.set(false);
         if (e.status === 401) {
           this.cerrarSesion();
@@ -40,6 +49,10 @@ export class ReservasSocioComponent implements OnInit {
     });
   }
 
+  cambiarFiltro(nuevoFiltro: FiltroReservaSocio): void {
+    this.filtro.set(nuevoFiltro);
+  }
+
   get visibles(): ReservaSocio[] {
     return this.reservas().filter(
       (r) =>
@@ -48,14 +61,40 @@ export class ReservasSocioComponent implements OnInit {
     );
   }
 
+  cancelar(reserva: ReservaSocio): void {
+    this.error.set('');
+    this.mensaje.set('');
+    this.cancelando.set(reserva.id);
+
+    this.service.cancelarReserva(reserva.id).subscribe({
+      next: () => {
+        this.cancelando.set(null);
+        this.reservas.update((lista) =>
+          lista.map((item) =>
+            item.id === reserva.id ? { ...item, estado: false } : item
+          )
+        );
+        this.mensaje.set(`Reserva de ${reserva.actividadNombre} cancelada correctamente.`);
+      },
+      error: (e: HttpErrorResponse) => {
+        this.cancelando.set(null);
+        if (e.status === 401) {
+          this.cerrarSesion();
+          return;
+        }
+        this.error.set(e.error?.message || 'No se pudo cancelar la reserva.');
+      },
+    });
+  }
+
   fecha(f: string): string {
     const d = new Date(f);
     return Number.isNaN(d.getTime())
       ? 'Fecha no disponible'
       : new Intl.DateTimeFormat('es-ES', {
-        weekday: 'long',
+        weekday: 'short',
         day: '2-digit',
-        month: 'long',
+        month: 'short',
         year: 'numeric',
       }).format(d);
   }

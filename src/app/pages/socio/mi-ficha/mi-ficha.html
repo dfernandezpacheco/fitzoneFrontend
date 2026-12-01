@@ -1,66 +1,195 @@
-<div class="ficha-layout">
-  <aside class="sidebar">
-    <div class="brand">
-      <img src="../../../../../public/assets/fitzone-logo.png" alt="FitZone" />
-      <div><strong>FitZone</strong><span>Área de socio</span></div>
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
+  <!-- MENÚ LATERAL -->
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/socio/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Área de socio</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Mi entrenamiento
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/socio/dashboard"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>⌂</span> Inicio
+          </a>
+          <a routerLink="/socio/actividades"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>✦</span> Clases disponibles
+          </a>
+          <a routerLink="/socio/reservas"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>▣</span> Mis reservas
+          </a>
+          <a routerLink="/socio/mi-ficha"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>◉</span> Mi ficha
+          </a>
+        </nav>
+      </div>
     </div>
 
-    <span class="menu-title">NAVEGACIÓN</span>
-    <nav>
-      <a routerLink="/socio/dashboard" class="nav-item "><span class="nav-icon">⌂</span>Inicio</a>
-      <a routerLink="/socio/mi-ficha" class="nav-item active"><span class="nav-icon">◉</span>Mi ficha</a>
-      <a class="nav-item" type="button"><span class="nav-icon">€</span>Cuotas</a>
-      <a routerLink="/socio/actividades" class="nav-item"><span class="nav-icon">✦</span>Actividades</a>
-      <a routerLink="/socio/reservas" class="nav-item"><span class="nav-icon">▣</span>Reservas</a>
-    </nav>
-
-    <div class="account">
-      <span class="menu-title">CUENTA</span>
-      <button type="button" class="nav-item logout" (click)="cerrarSesion()"><span>↪</span>Cerrar sesión</button>
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
+      <button
+        type="button"
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
+        ↪ Cerrar sesión
+      </button>
     </div>
   </aside>
 
-  <main>
-    <header class="page-header">
-      <div><h1>Socio · Mi ficha</h1><p>FitZone · Área privada</p></div>
-      <div class="current-user"><span class="avatar">{{ inicial() }}</span><div><strong>{{ perfil()?.nombre || 'Socio' }}</strong><small>Usuario</small></div></div>
+  <!-- CONTENIDO -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Portal del Socio · Ficha personal
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-bold text-gym-black hidden sm:inline">{{ nombreCompleto() }}</span>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
+          {{ inicial() }}
+        </div>
+        <button
+          type="button"
+          (click)="cerrarSesion()"
+          class="lg:hidden text-xs font-bold uppercase text-gym-red px-2 py-1 border border-zinc-200 rounded-xs">
+          Salir
+        </button>
+      </div>
     </header>
 
-    <section class="content">
-      <h2>Mi ficha</h2>
-      <p class="subtitle">Consulta y actualiza tus datos personales y preferencias.</p>
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="pb-6 mb-6 border-b border-zinc-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Perfil del abonado</span>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+          Mi ficha de socio
+        </h1>
+        <p class="text-sm text-zinc-600 mt-0.5">
+          Consulta tus datos de contacto y las condiciones de tu suscripción actual.
+        </p>
+      </div>
 
-      @if (cargando()) { <p class="state">Cargando tu ficha...</p> }
-      @if (error()) { <div class="error">{{ error() }} <button type="button" (click)="cargarFicha()">Reintentar</button></div> }
+      @if (cargando()) {
+        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-sm text-zinc-600">
+          Cargando ficha personal...
+        </div>
+      }
+
+      @if (error()) {
+        <div class="bg-red-50 border-l-4 border-gym-red p-4 mb-6 flex items-center justify-between gap-4">
+          <span class="text-sm text-red-800">{{ error() }}</span>
+          <button
+            type="button"
+            (click)="cargarFicha()"
+            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
+            Reintentar
+          </button>
+        </div>
+      }
 
       @if (perfil(); as socio) {
-        <div class="profile-grid">
-          <article class="profile-card">
-            <span class="large-avatar">{{ inicial() }}</span>
-            <h3>{{ socio.nombre }}</h3>
-            <strong class="member-plan">Socio {{ plan() }}</strong>
-            <span class="status" [class.inactive]="!socio.activo">{{ estado() }}</span>
-            <p>Socio desde {{ fechaAlta() }}</p>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Tarjeta de carnet de socio -->
+          <article class="md:col-span-4 bg-gym-black text-white rounded-xs p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="font-display text-xl font-extrabold uppercase tracking-tight">
+                  FIT<span class="text-gym-red">ZONE</span>
+                </span>
+                <span
+                  [class]="socio.activo
+                    ? 'px-2.5 py-0.5 text-[11px] font-bold uppercase bg-emerald-600 text-white rounded-xs'
+                    : 'px-2.5 py-0.5 text-[11px] font-bold uppercase bg-gym-red text-white rounded-xs'">
+                  {{ estado() }}
+                </span>
+              </div>
+
+              <div class="w-16 h-16 rounded-xs bg-zinc-800 border border-zinc-700 text-white font-display text-3xl font-extrabold flex items-center justify-center mb-4">
+                {{ inicial() }}
+              </div>
+
+              <h2 class="font-display text-2xl font-extrabold uppercase leading-tight">
+                {{ nombreCompleto() }}
+              </h2>
+              <p class="text-xs text-zinc-400 mt-1">Usuario: &#64;{{ socio.usuario }}</p>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-zinc-800 space-y-2 text-xs tabular-nums">
+              <div class="flex justify-between">
+                <span class="text-zinc-400">Cuota activa</span>
+                <strong class="text-white uppercase">{{ plan() }}</strong>
+              </div>
+              @if (socio.precioMensual !== null) {
+                <div class="flex justify-between">
+                  <span class="text-zinc-400">Importe mensual</span>
+                  <strong class="text-gym-red">{{ socio.precioMensual }} € / mes</strong>
+                </div>
+              }
+              <div class="flex justify-between">
+                <span class="text-zinc-400">Alta en el club</span>
+                <strong class="text-white">{{ fechaAlta() }}</strong>
+              </div>
+            </div>
           </article>
 
-          <article class="details-card">
-            <h3>Datos personales</h3>
-            <dl>
-              <div><dt>Nombre</dt><dd>{{ nombreCompleto() }}</dd></div>
-              <div><dt>Email</dt><dd>{{ socio.email || '—' }}</dd></div>
-              <div><dt>Teléfono</dt><dd>{{ socio.telefono || '—' }}</dd></div>
-              <div><dt>Fecha de nacimiento</dt><dd>—</dd></div>
-              <div><dt>Preferencia</dt><dd>—</dd></div>
-            </dl>
-          </article>
+          <!-- Datos personales y preferencias -->
+          <div class="md:col-span-8 space-y-6">
+            <article class="bg-white border border-zinc-200 rounded-xs p-6">
+              <h3 class="font-display text-2xl font-bold uppercase text-gym-black mb-4">
+                Datos personales registrados
+              </h3>
+
+              <dl class="divide-y divide-zinc-200 border-t border-b border-zinc-200 text-sm">
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-zinc-500 font-medium">Nombre completo</dt>
+                  <dd class="font-semibold text-gym-black">{{ nombreCompleto() }}</dd>
+                </div>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-zinc-500 font-medium">Nombre de usuario</dt>
+                  <dd class="font-semibold text-gym-black">{{ socio.usuario }}</dd>
+                </div>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-zinc-500 font-medium">Correo electrónico</dt>
+                  <dd class="font-semibold text-gym-black">{{ socio.email || 'No registrado' }}</dd>
+                </div>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-zinc-500 font-medium">Teléfono de contacto</dt>
+                  <dd class="font-semibold text-gym-black tabular-nums">{{ socio.telefono || 'No registrado' }}</dd>
+                </div>
+                <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                  <dt class="text-zinc-500 font-medium">Fecha de alta</dt>
+                  <dd class="font-semibold text-gym-black tabular-nums">{{ fechaAlta() }}</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="bg-white border border-zinc-200 rounded-xs p-6">
+              <h3 class="font-display text-xl font-bold uppercase text-gym-black mb-2">
+                Cambios de cuota o datos contractuales
+              </h3>
+              <p class="text-sm text-zinc-600 leading-relaxed">
+                Si necesitas actualizar tu teléfono, correo electrónico, cambiar de modalidad de cuota o tramitar una baja, acude al mostrador de recepción con tu DNI o llama al <strong class="text-gym-black tabular-nums">900 123 456</strong>.
+              </p>
+            </article>
+          </div>
         </div>
-
-        <article class="preferences-card">
-          <h3>Preferencias y comunicación</h3>
-          <div class="preference-row"><p>Recibir recordatorios de clases y avisos de renovación</p><span class="status">ACTIVADO</span></div>
-          <small>Gestiona tus datos desde recepción si necesitas modificar información contractual.</small>
-        </article>
       }
-    </section>
-  </main>
+    </main>
+  </div>
 </div>

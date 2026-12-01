@@ -1,149 +1,99 @@
-<div class="login-container py-25">
-
-  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0F17]/80 backdrop-blur-md border-b border-[#1E293B]">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#" class="flex items-center gap-2">
-        <div class="w-10 h-10 bg-[#2563EB] rounded-lg flex items-center justify-center font-bold text-white text-xl">
-          FZ
-        </div>
-        <span class="font-bold text-xl text-white tracking-wide">FitZone</span>
+<div class="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-white">
+  <!-- Panel lateral con imagen real del gimnasio -->
+  <div class="hidden lg:flex lg:col-span-5 bg-gym-black text-white relative flex-col justify-between p-12">
+    <img
+      src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80"
+      alt="Entrenamiento en FitZone"
+      class="absolute inset-0 w-full h-full object-cover opacity-35"
+    />
+    <div class="relative z-10">
+      <a routerLink="/landing" class="font-display text-3xl font-extrabold uppercase tracking-tight">
+        FIT<span class="text-gym-red">ZONE</span>
       </a>
+    </div>
 
-      <!-- Navegación Central -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="font-bold text-white" class="text-[#94A3B8] hover:text-white transition-colors">Inicio</a>
-        <a routerLink="/clases" routerLinkActive="font-bold text-white" class="text-[#94A3B8] hover:text-white transition-colors">Clases</a>
-        <a routerLink="/membresia" routerLinkActive="font-bold text-white" class="text-[#94A3B8] hover:text-white transition-colors">Membresia</a>
-      </nav>
+    <div class="relative z-10 max-w-md">
+      <h2 class="font-display text-4xl font-extrabold uppercase leading-tight mb-3">
+        Tu área privada de entrenamiento
+      </h2>
+      <p class="text-sm text-zinc-300 leading-relaxed">
+        Reserva plaza en tus clases colectivas, consulta el estado de tu cuota mensual y mantén actualizada tu ficha de socio.
+      </p>
+    </div>
 
-      <!-- Botones Derecha -->
-      <div class="flex items-center gap-4">
-        <a href="../login" class="text-sm font-medium text-white hover:text-[#94A3B8] transition-colors">Ingresar</a>
-        <a href="#" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all">
-          Comenzar
+    <div class="relative z-10 text-xs text-zinc-400">
+      ¿Problemas para acceder? Consulta en recepción o llama al 900 123 456.
+    </div>
+  </div>
+
+  <!-- Formulario de acceso -->
+  <div class="lg:col-span-7 flex flex-col justify-center px-6 py-12 sm:px-14 lg:px-20">
+    <div class="w-full max-w-md mx-auto">
+      <div class="mb-8">
+        <a routerLink="/landing" class="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 hover:text-gym-black mb-6">
+          ← Volver a la página principal
+        </a>
+        <h1 class="font-display text-4xl font-extrabold uppercase text-gym-black">
+          Iniciar sesión
+        </h1>
+        <p class="text-sm text-zinc-600 mt-1">
+          Introduce tus credenciales de socio o personal del centro.
+        </p>
+      </div>
+
+      @if (mensajeError) {
+        <div class="mb-5 p-3.5 bg-red-50 border-l-4 border-gym-red text-sm text-red-800">
+          {{ mensajeError }}
+        </div>
+      }
+
+      <form (ngSubmit)="onLogin()" class="space-y-5">
+        <div>
+          <label for="usuario" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1.5">
+            Usuario o correo electrónico
+          </label>
+          <input
+            id="usuario"
+            name="usuario"
+            type="text"
+            [(ngModel)]="usuario"
+            required
+            placeholder="Ej. carlos.ruiz"
+            class="w-full px-3.5 py-2.5 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="clave" class="block text-xs font-bold uppercase tracking-wider text-zinc-700">
+              Contraseña
+            </label>
+          </div>
+          <input
+            id="clave"
+            name="clave"
+            type="password"
+            [(ngModel)]="clave"
+            required
+            placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+          />
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="cargando"
+          class="w-full py-3 px-4 bg-gym-red hover:bg-gym-red-dark disabled:opacity-60 text-white text-sm font-bold uppercase tracking-wider rounded-xs transition-colors cursor-pointer">
+          {{ cargando ? 'Accediendo...' : 'Entrar al portal' }}
+        </button>
+      </form>
+
+      <div class="mt-8 pt-6 border-t border-zinc-200 text-sm text-zinc-600 flex items-center justify-between">
+        <span>¿Todavía no eres socio?</span>
+        <a routerLink="/registro" class="font-bold text-gym-red hover:underline">
+          Darse de alta ahora →
         </a>
       </div>
     </div>
-
-  </header>
-
-  <div class="login-card">
-
-    <!-- Columna izquierda: imagen -->
-    <div class="login-image-side">
-
-      <img
-        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop"
-        alt="Instalaciones del gimnasio FitZone"
-      />
-
-      <div class="image-overlay">
-
-        <h3>Transforma tu cuerpo</h3>
-
-        <p>Accede a tus rutinas y sigue tu progreso diario.</p>
-
-      </div>
-
-    </div>
-
-
-    <!-- Columna derecha: formulario -->
-    <div class="login-form-side">
-
-      <div class="form-header">
-
-        <h2>Bienvenido de nuevo</h2>
-
-        <p>Introduce tus credenciales para acceder a FitZone.</p>
-
-      </div>
-
-
-      <!-- Formulario de login -->
-      <form
-        class="login-form"
-        (ngSubmit)="onLogin()"
-        #loginForm="ngForm"
-      >
-
-        <!-- Nombre de usuario -->
-        <div class="form-group">
-
-          <label for="usuario">Nombre de usuario</label>
-
-          <input
-            type="text"
-            id="usuario"
-            name="usuario"
-            [(ngModel)]="usuario"
-            placeholder="Introduce tu nombre de usuario"
-            autocomplete="username"
-            required
-          />
-
-        </div>
-
-
-        <!-- Contraseña -->
-        <div class="form-group">
-
-          <div class="label-wrapper">
-
-            <label for="clave">Contraseña</label>
-
-          </div>
-
-          <input
-            type="password"
-            id="clave"
-            name="clave"
-            [(ngModel)]="clave"
-            placeholder="Introduce tu contraseña"
-            autocomplete="current-password"
-            required
-          />
-
-        </div>
-
-
-        <!-- Mensaje de error -->
-        @if (mensajeError) {
-
-          <p class="login-error" role="alert">
-            {{ mensajeError }}
-          </p>
-
-        }
-
-
-        <!-- Botón de iniciar sesión -->
-        <button
-          type="submit"
-          class="btn-submit"
-          [disabled]="cargando || loginForm.invalid"
-        >
-
-          {{ cargando ? 'Iniciando sesión...' : 'Ingresar' }}
-
-        </button>
-
-      </form>
-
-
-      <!-- Pie del formulario -->
-      <div class="form-footer">
-
-        <p>
-          ¿Aún no tienes cuenta?
-          <a routerLink="/registro">Únete a FitZone</a>
-        </p>
-
-      </div>
-
-    </div>
-
   </div>
-
 </div>

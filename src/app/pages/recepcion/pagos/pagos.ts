@@ -5,7 +5,7 @@ import {
   inject
 } from '@angular/core';
 
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import {
@@ -23,7 +23,9 @@ type FiltroPago =
 @Component({
   selector: 'app-recepcion-pagos',
   standalone: true,
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './pagos.html',
   styleUrl: './pagos.css'
 })

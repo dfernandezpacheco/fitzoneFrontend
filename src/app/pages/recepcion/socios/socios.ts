@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import {
@@ -21,7 +21,7 @@ type FiltroSocio = 'TODOS' | 'ACTIVOS' | 'SUSPENDIDOS';
 @Component({
   selector: 'app-recepcion-socios',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './socios.html',
   styleUrl: './socios.css'
 })

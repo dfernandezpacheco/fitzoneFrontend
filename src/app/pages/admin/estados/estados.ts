@@ -5,7 +5,7 @@ import {
   inject
 } from '@angular/core';
 
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 
 import {
   AdminService,
@@ -17,7 +17,9 @@ type FiltroEstado = 'TODOS' | 'ACTIVOS' | 'SUSPENDIDOS';
 @Component({
   selector: 'app-admin-estados',
   standalone: true,
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './estados.html',
   styleUrl: './estados.css'
 })

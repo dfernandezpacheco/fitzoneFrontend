@@ -1,27 +1,53 @@
-<header class="fixed top-0 left-0 right-0 z-50 bg-[#0B0F17]/80 backdrop-blur-md border-b border-[#1E293B]">
-  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="#" class="flex items-center gap-2">
-      <div class="w-10 h-10 bg-[#2563EB] rounded-lg flex items-center justify-center font-bold text-white text-xl">
-        FZ
+<header class="sticky top-0 z-50 bg-white border-b border-zinc-200">
+  <div class="bg-gym-black text-zinc-300 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
+      <div class="flex items-center gap-4 truncate">
+        <span><strong class="text-white font-semibold">L–V:</strong> 06:30 – 23:00</span>
+        <span class="hidden sm:inline text-zinc-600">|</span>
+        <span class="hidden sm:inline"><strong class="text-white font-semibold">S–D y festivos:</strong> 08:00 – 21:00</span>
       </div>
-      <span class="font-bold text-xl text-white tracking-wide">FitZone</span>
-    </a>
-
-    <!-- Navegación Central -->
-    <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
-      <a routerLink="/" [routerLinkActiveOptions]="{exact: true}" routerLinkActive="font-bold text-white" class="text-[#94A3B8] hover:text-white transition-colors">Inicio</a>
-      <a routerLink="/clases" routerLinkActive="font-bold text-white" class="text-[#94A3B8] hover:text-white transition-colors">Clases</a>
-      <a routerLink="/membresia" routerLinkActive="font-bold text-white" class="text-[#94A3B8] hover:text-white transition-colors">Membresia</a>
-    </nav>
-
-    <!-- Botones Derecha -->
-    <div class="flex items-center gap-4">
-      <a href="../login" class="text-sm font-medium text-white hover:text-[#94A3B8] transition-colors">Ingresar</a>
-      <a href="#" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all">
-        Comenzar
-      </a>
+      <div class="flex items-center gap-4 shrink-0">
+        <span class="hidden md:inline">C/ Estrella Canopus, 14 · Tel. 900 123 456</span>
+      </div>
     </div>
   </div>
 
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+    <a routerLink="/landing" class="flex items-center gap-2.5 shrink-0 group">
+      <div class="w-9 h-9 bg-gym-black group-hover:bg-gym-red transition-colors rounded-xs flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+        </svg>
+      </div>
+      <span class="font-display text-3xl font-extrabold uppercase tracking-tight text-gym-black">
+        FIT<span class="text-gym-red">ZONE</span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-zinc-700">
+      <a routerLink="/landing" routerLinkActive="text-gym-red" [routerLinkActiveOptions]="{exact: true}"
+         class="hover:text-gym-black transition-colors">
+        El Gimnasio
+      </a>
+      <a routerLink="/clases" routerLinkActive="text-gym-red"
+         class="hover:text-gym-black transition-colors">
+        Clases y Actividades
+      </a>
+      <a routerLink="/membresia" routerLinkActive="text-gym-red"
+         class="hover:text-gym-black transition-colors">
+        Tarifas y Cuotas
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a routerLink="/login"
+         class="px-3.5 py-2 text-xs sm:text-sm font-semibold text-gym-black border border-zinc-300 hover:border-gym-black rounded-xs transition-colors">
+        Área Socios
+      </a>
+      <a routerLink="/registro"
+         class="px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wide bg-gym-red hover:bg-gym-red-dark text-white rounded-xs transition-colors">
+        Apúntate ya
+      </a>
+    </div>
+  </div>
 </header>

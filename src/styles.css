@@ -1,16 +1,31 @@
-/* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
 
 @theme {
-  --color-brand-dark: "#0B0F17";
-  --color-brand-card: "#131A29";
-  --color-brand-cardHover: "#182033";
-  --color-brand-border: "#1E293B";
-  --color-brand-accent: "#2563EB";
-  --color-brand-accentHover: "#1D4ED8";
-  --color-brand-text: "#94A3B8";
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-gym-red: #D9232E;
+  --color-gym-red-dark: #B51923;
+  --color-gym-black: #111111;
+  --color-gym-charcoal: #1E1E22;
+  --color-gym-gray: #F4F4F5;
+  --color-gym-border: #E4E4E7;
 }
 
-body {
-  font-family: Inter, sans-serif;
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #111111;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

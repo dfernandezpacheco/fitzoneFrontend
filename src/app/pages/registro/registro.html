@@ -1,62 +1,229 @@
-<div class="login-container py-10">
-  <div class="login-card">
-    <div class="login-image-side">
-      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop" alt="Instalaciones del gimnasio FitZone" />
-      <div class="image-overlay">
-        <h3>Tu próxima meta empieza aquí.</h3>
-        <p>Únete a FitZone y reserva tus clases y gestiona tu membresía.</p>
-      </div>
-    </div>
-    <div class="login-form-side">
-      <div class="form-header">
-        <h2>Crea tu cuenta</h2>
-        <p>Regístrate para empezar a entrenar en FitZone.</p>
-      </div>
-      <form class="login-form" (ngSubmit)="registrar()" #registroForm="ngForm">
-        <div class="form-group">
-          <label for="nombreCompleto">Nombre completo</label>
-          <input id="nombreCompleto" name="nombreCompleto" [(ngModel)]="nombreCompleto" placeholder="Tu nombre y apellidos" autocomplete="name" required />
-        </div>
-        <div class="form-group">
-          <label for="dni">DNI</label>
-          <input id="dni" name="dni" [(ngModel)]="dni" placeholder="12345678Z" maxlength="9" required />
-        </div>
-        <div class="form-group">
-          <label for="correo">Correo electrónico</label>
-          <input id="correo" name="correo" type="email" [(ngModel)]="correo" placeholder="tu@email.com" autocomplete="email" required />
-        </div>
-        <div class="form-group">
-          <label for="telefono">Teléfono</label>
-          <input id="telefono" name="telefono" type="tel" [(ngModel)]="telefono" placeholder="Tu número de teléfono" autocomplete="tel" required />
-        </div>
-        <div class="form-group">
-          <label for="matricula">Matrícula <span>(opcional)</span></label>
-          <input id="matricula" name="matricula" [(ngModel)]="matricula" placeholder="1234DBV" maxlength="7" />
-          <small>4 números y 3 consonantes. Ejemplo: 1234DBV.</small>
-        </div>
-        <div class="form-group">
-          <label for="planId">Plan mensual</label>
-          <select id="planId" name="planId" [(ngModel)]="planId" required [disabled]="cargandoPlanes">
-            <option [ngValue]="null" disabled>Selecciona tu plan</option>
-            <option *ngFor="let plan of planes" [ngValue]="plan.id">{{ plan.nombre }} · {{ plan.precioMensual | currency:'EUR':'symbol':'1.2-2' }}</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="contrasena">Contraseña</label>
-          <input id="contrasena" name="contrasena" type="password" [(ngModel)]="contrasena" placeholder="Crea una contraseña" autocomplete="new-password" minlength="8" required />
-        </div>
-        <div class="form-group">
-          <label for="confirmarContrasena">Confirma la contraseña</label>
-          <input id="confirmarContrasena" name="confirmarContrasena" type="password" [(ngModel)]="confirmarContrasena" placeholder="Repite tu contraseña" autocomplete="new-password" required />
-        </div>
-        <p *ngIf="error" class="login-error" role="alert">{{ error }}</p>
-        <button type="submit" class="btn-submit" [disabled]="cargando || cargandoPlanes || registroForm.invalid">
-          {{ cargando ? 'Creando cuenta...' : 'Crear cuenta' }}
-        </button>
-      </form>
-      <div class="form-footer">
-        <p>¿Ya tienes una cuenta? <a routerLink="/login">Iniciar sesión</a></p>
-      </div>
-    </div>
+<section class="bg-zinc-100 py-12 px-4 sm:px-6 border-b border-zinc-200">
+  <div class="max-w-4xl mx-auto">
+    <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Alta de nuevo socio</span>
+    <h1 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-gym-black mt-1">
+      Inscripción online
+    </h1>
+    <p class="text-sm text-zinc-600 mt-1">
+      Completa tus datos personales y selecciona tu cuota mensual. Podrás acceder al club desde hoy mismo.
+    </p>
   </div>
-</div>
+</section>
+
+<section class="py-12 px-4 sm:px-6 bg-white">
+  <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+    <!-- Formulario -->
+    <form (ngSubmit)="registrar()" class="lg:col-span-8 space-y-6">
+      @if (error) {
+        <div class="p-3.5 bg-red-50 border-l-4 border-gym-red text-sm text-red-800">
+          {{ error }}
+        </div>
+      }
+
+      <!-- Paso 1: Selección de cuota -->
+      <div class="border border-zinc-200 rounded-xs p-6">
+        <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-4">
+          1. Selecciona tu cuota mensual
+        </h2>
+
+        @if (cargandoPlanes) {
+          <p class="text-sm text-zinc-500">Cargando cuotas disponibles...</p>
+        } @else {
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            @for (plan of planes; track plan.id) {
+              <label
+                [class]="planId === plan.id
+                  ? 'border-2 border-gym-red bg-red-50/30 p-3.5 rounded-xs cursor-pointer block'
+                  : 'border border-zinc-300 hover:border-zinc-400 p-3.5 rounded-xs cursor-pointer block'">
+                <input
+                  type="radio"
+                  name="planId"
+                  [value]="plan.id"
+                  [(ngModel)]="planId"
+                  class="sr-only"
+                />
+                <div class="font-display text-xl font-bold uppercase text-gym-black">{{ plan.nombre }}</div>
+                <div class="font-display text-2xl font-extrabold text-gym-red tabular-nums mt-1">
+                  {{ plan.precioMensual }} €<span class="text-xs font-sans font-normal text-zinc-500">/mes</span>
+                </div>
+              </label>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Paso 2: Datos personales -->
+      <div class="border border-zinc-200 rounded-xs p-6 space-y-4">
+        <h2 class="font-display text-2xl font-bold uppercase text-gym-black">
+          2. Datos del socio
+        </h2>
+
+        <div>
+          <label for="nombreCompleto" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+            Nombre y apellidos *
+          </label>
+          <input
+            id="nombreCompleto"
+            type="text"
+            name="nombreCompleto"
+            [(ngModel)]="nombreCompleto"
+            required
+            placeholder="Ej. Carlos Ruiz Gómez"
+            class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="dni" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+              DNI / NIE *
+            </label>
+            <input
+              id="dni"
+              type="text"
+              name="dni"
+              [(ngModel)]="dni"
+              required
+              placeholder="12345678A"
+              class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black uppercase"
+            />
+          </div>
+          <div>
+            <label for="telefono" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+              Teléfono móvil *
+            </label>
+            <input
+              id="telefono"
+              type="tel"
+              name="telefono"
+              [(ngModel)]="telefono"
+              required
+              placeholder="600000000"
+              class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="correo" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+              Correo electrónico *
+            </label>
+            <input
+              id="correo"
+              type="email"
+              name="correo"
+              [(ngModel)]="correo"
+              required
+              placeholder="socio@ejemplo.com"
+              class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+            />
+          </div>
+          <div>
+            <label for="matricula" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+              Matrícula parking (opcional)
+            </label>
+            <input
+              id="matricula"
+              type="text"
+              name="matricula"
+              [(ngModel)]="matricula"
+              maxlength="7"
+              placeholder="1234DBV"
+              class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black uppercase"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 3: Contraseña de acceso -->
+      <div class="border border-zinc-200 rounded-xs p-6 space-y-4">
+        <h2 class="font-display text-2xl font-bold uppercase text-gym-black">
+          3. Contraseña de acceso
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="contrasena" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+              Contraseña *
+            </label>
+            <input
+              id="contrasena"
+              type="password"
+              name="contrasena"
+              [(ngModel)]="contrasena"
+              required
+              placeholder="••••••••"
+              class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+            />
+          </div>
+          <div>
+            <label for="confirmarContrasena" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">
+              Repetir contraseña *
+            </label>
+            <input
+              id="confirmarContrasena"
+              type="password"
+              name="confirmarContrasena"
+              [(ngModel)]="confirmarContrasena"
+              required
+              placeholder="••••••••"
+              class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+            />
+          </div>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="cargando"
+        class="w-full py-3.5 px-6 bg-gym-red hover:bg-gym-red-dark disabled:opacity-60 text-white text-sm font-bold uppercase tracking-wider rounded-xs transition-colors cursor-pointer">
+        {{ cargando ? 'Procesando alta...' : 'Confirmar inscripción' }}
+      </button>
+    </form>
+
+    <!-- Resumen lateral -->
+    <aside class="lg:col-span-4">
+      <div class="bg-zinc-50 border border-zinc-200 rounded-xs p-6 sticky top-24">
+        <h3 class="font-display text-2xl font-bold uppercase text-gym-black pb-3 border-b border-zinc-200">
+          Resumen de tu alta
+        </h3>
+
+        <div class="py-4 space-y-3 text-sm border-b border-zinc-200 tabular-nums">
+          @for (plan of planes; track plan.id) {
+            @if (plan.id === planId) {
+              <div class="flex justify-between">
+                <span class="text-zinc-600">Cuota elegida</span>
+                <span class="font-bold text-gym-black">{{ plan.nombre }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-zinc-600">Importe mensual</span>
+                <span class="font-bold text-gym-red">{{ plan.precioMensual }} €/mes</span>
+              </div>
+            }
+          }
+          <div class="flex justify-between">
+            <span class="text-zinc-600">Gastos de matrícula</span>
+            <span class="font-bold text-emerald-700">0,00 € (Gratis)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-zinc-600">Permanencia</span>
+            <span class="font-semibold text-gym-black">Sin permanencia</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-zinc-600">Acceso al centro</span>
+            <span class="font-semibold text-gym-black">Inmediato</span>
+          </div>
+        </div>
+
+        <p class="text-xs text-zinc-500 mt-4 leading-relaxed">
+          Al completar el registro podrás entrar directamente a tu panel de socio para reservar tus primeras clases.
+        </p>
+
+        <div class="mt-5 pt-4 border-t border-zinc-200 text-xs text-zinc-600">
+          ¿Ya tienes cuenta? <a routerLink="/login" class="font-bold text-gym-black underline">Inicia sesión aquí</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

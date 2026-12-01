@@ -1,184 +1,214 @@
-<div class="actividades-layout">
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
+  <!-- MENÚ LATERAL -->
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/socio/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Área de socio</span>
+          </div>
+        </a>
+      </div>
 
-  <aside class="sidebar">
-
-    <div class="brand">
-      <img src="assets/fitzone-logo.png" alt="FitZone">
-      <div>
-        <strong>FitZone</strong>
-        <span>Área de socio</span>
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Mi entrenamiento
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/socio/dashboard"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>⌂</span> Inicio
+          </a>
+          <a routerLink="/socio/actividades"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>✦</span> Clases disponibles
+          </a>
+          <a routerLink="/socio/reservas"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>▣</span> Mis reservas
+          </a>
+          <a routerLink="/socio/mi-ficha"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>◉</span> Mi ficha
+          </a>
+        </nav>
       </div>
     </div>
 
-    <span class="menu-title">NAVEGACIÓN</span>
-
-    <nav>
-      <a routerLink="/socio/dashboard" class="nav-item "><span class="nav-icon">⌂</span>Inicio</a>
-      <a routerLink="/socio/mi-ficha" class="nav-item"><span class="nav-icon">◉</span>Mi ficha</a>
-      <a class="nav-item" type="button"><span class="nav-icon">€</span>Cuotas</a>
-      <a routerLink="/socio/actividades" class="nav-item active"><span class="nav-icon">✦</span>Actividades</a>
-      <a routerLink="/socio/reservas" class="nav-item"><span class="nav-icon">▣</span>Reservas</a>
-    </nav>
-
-    <div class="account">
-      <span class="menu-title">CUENTA</span>
-
-      <button class="nav-item logout"
-              (click)="cerrarSesion()">
-        <span>↪</span> Cerrar sesión
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
+      <button
+        type="button"
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
+        ↪ Cerrar sesión
       </button>
     </div>
-
   </aside>
 
-  <main>
-
-    <header class="page-header">
-      <div>
-        <h1>Socio · Actividades</h1>
-        <p>FitZone · Área privada</p>
+  <!-- CONTENIDO -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Portal del Socio · Reserva de clases
       </div>
+      <button
+        type="button"
+        (click)="cerrarSesion()"
+        class="lg:hidden text-xs font-bold uppercase text-gym-red px-2 py-1 border border-zinc-200 rounded-xs">
+        Salir
+      </button>
     </header>
 
-    <section class="content">
-
-      <h2>Actividades disponibles</h2>
-
-      <p class="subtitle">
-        Descubre nuestras clases y reserva tu próxima actividad.
-      </p>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="pb-6 mb-6 border-b border-zinc-200">
+        <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Parrilla de actividades</span>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+          Clases disponibles para reservar
+        </h1>
+        <p class="text-sm text-zinc-600 mt-0.5">
+          Selecciona la sesión a la que quieres asistir y confirma tu plaza en un clic.
+        </p>
+      </div>
 
       @if (mensaje()) {
-        <div class="success">
-          {{ mensaje() }}
+        <div class="mb-6 p-3.5 bg-emerald-50 border-l-4 border-emerald-600 text-sm text-emerald-900 font-medium">
+          ✓ {{ mensaje() }}
         </div>
       }
 
       @if (error()) {
-        <div class="error">
+        <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red text-sm text-red-800">
           {{ error() }}
         </div>
       }
 
       @if (cargando()) {
-        <p class="state">Cargando actividades...</p>
-      }
+        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-sm text-zinc-600">
+          Cargando sesiones disponibles...
+        </div>
+      } @else if (actividades().length === 0) {
+        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-center">
+          <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-1">
+            No hay clases disponibles ahora mismo
+          </h2>
+          <p class="text-sm text-zinc-600">
+            Actualmente no quedan sesiones futuras con plazas libres.
+          </p>
+        </div>
+      } @else {
+        <!-- Rejilla de sesiones disponibles -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+          @for (actividad of actividades(); track actividad.id) {
+            <article class="bg-white border border-zinc-200 rounded-xs p-5 flex flex-col justify-between hover:border-zinc-400 transition-colors">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 bg-zinc-100 text-zinc-700 rounded-xs">
+                    {{ actividad.sala }}
+                  </span>
+                  <span
+                    [class]="actividad.plazasDisponibles <= 3
+                      ? 'text-xs font-bold text-gym-red tabular-nums'
+                      : 'text-xs font-semibold text-emerald-700 tabular-nums'">
+                    {{ actividad.plazasDisponibles }} plazas libres
+                  </span>
+                </div>
 
-      @if (!cargando() && actividades().length === 0) {
-        <div class="empty">
-          <h3>No hay actividades disponibles</h3>
-          <p>Actualmente no hay clases futuras con plazas libres.</p>
+                <h2 class="font-display text-2xl font-extrabold uppercase text-gym-black mb-3">
+                  {{ actividad.nombre }}
+                </h2>
+
+                <div class="space-y-1.5 text-sm text-zinc-600 mb-5 tabular-nums">
+                  <div class="flex justify-between">
+                    <span class="text-zinc-500">Día:</span>
+                    <strong class="text-gym-black capitalize">{{ formatoFecha(actividad.dia) }}</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-zinc-500">Horario:</span>
+                    <strong class="text-gym-black">{{ actividad.hora }} ({{ actividad.duracion }})</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-zinc-500">Monitor:</span>
+                    <strong class="text-gym-black">{{ actividad.monitor || 'Por asignar' }}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                [disabled]="reservando() === actividad.id || actividad.plazasDisponibles <= 0"
+                (click)="reservar(actividad)"
+                class="w-full py-2.5 px-4 bg-gym-red hover:bg-gym-red-dark disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors cursor-pointer">
+                @if (reservando() === actividad.id) {
+                  Reservando plaza...
+                } @else {
+                  Reservar plaza
+                }
+              </button>
+            </article>
+          }
         </div>
       }
 
-      <div class="activities-grid">
-
-        @for (actividad of actividades(); track actividad.id) {
-
-          <article class="activity-card">
-
-            <div class="activity-top">
-              <span class="category">ACTIVIDAD</span>
-              <span class="places">
-                {{ actividad.plazasDisponibles }} plazas
-              </span>
-            </div>
-
-            <h3>{{ actividad.nombre }}</h3>
-
-            <div class="activity-info">
-              <p>📅 {{ formatoFecha(actividad.dia) }}</p>
-              <p>🕒 {{ actividad.hora }} · {{ actividad.duracion }}</p>
-              <p>📍 {{ actividad.sala }}</p>
-              <p>👤 {{ actividad.monitor || 'Monitor pendiente' }}</p>
-            </div>
-
-            <button
-              type="button"
-              class="reserve-button"
-              [disabled]="reservando() === actividad.id"
-              (click)="reservar(actividad)">
-
-              @if (reservando() === actividad.id) {
-                Reservando...
-              } @else {
-                Reservar plaza
-              }
-
-            </button>
-
-          </article>
-
-        }
-
-      </div>
-
-      <section class="reservations-section">
-
-        <h2>Mis reservas</h2>
-
-        <p class="subtitle">
-          Estas son tus actividades reservadas.
-        </p>
+      <!-- Reservas activas del socio -->
+      <section class="pt-8 border-t border-zinc-200">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold uppercase text-gym-black">
+              Tus reservas confirmadas
+            </h2>
+            <p class="text-xs text-zinc-500">Puedes anular tu asistencia si no vas a poder acudir.</p>
+          </div>
+          <a routerLink="/socio/reservas" class="text-xs font-bold uppercase text-gym-black hover:text-gym-red underline">
+            Ver historial completo
+          </a>
+        </div>
 
         @if (reservas().length === 0) {
-
-          <div class="empty">
+          <div class="bg-white border border-zinc-200 rounded-xs p-5 text-sm text-zinc-500">
             Todavía no tienes reservas activas.
           </div>
-
         } @else {
-
-          <div class="reservations-list">
-
+          <div class="space-y-3">
             @for (reserva of reservas(); track reserva.id) {
-
-              <article class="reservation-card">
-
+              <article class="bg-white border border-zinc-200 rounded-xs p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <h3>{{ reserva.actividadNombre }}</h3>
-
-                  <p>
-                    {{ formatoFecha(reserva.fechaActividad) }}
+                  <div class="flex items-center gap-2.5">
+                    <h3 class="font-display text-xl font-bold uppercase text-gym-black">
+                      {{ reserva.actividadNombre }}
+                    </h3>
+                    <span class="text-[11px] font-bold uppercase px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded-xs">
+                      Confirmada
+                    </span>
+                  </div>
+                  <p class="text-sm text-zinc-600 mt-0.5 tabular-nums capitalize">
+                    {{ formatoFecha(reserva.fechaActividad) }} · {{ reserva.hora }} · {{ reserva.sala }}
                   </p>
-
-                  <small>
-                    {{ reserva.hora }} · {{ reserva.sala }}
-                  </small>
                 </div>
 
-                <div class="reservation-actions">
-
-                  <span class="status">CONFIRMADA</span>
-
-                  <button
-                    type="button"
-                    class="cancel-button"
-                    [disabled]="cancelando() === reserva.id"
-                    (click)="cancelar(reserva)">
-
-                    @if (cancelando() === reserva.id) {
-                      Cancelando...
-                    } @else {
-                      Cancelar reserva
-                    }
-
-                  </button>
-
-                </div>
-
+                <button
+                  type="button"
+                  [disabled]="cancelando() === reserva.id"
+                  (click)="cancelar(reserva)"
+                  class="px-4 py-2 text-xs font-bold uppercase tracking-wider border border-red-300 text-gym-red hover:bg-red-50 disabled:opacity-50 rounded-xs transition-colors cursor-pointer self-start sm:self-center">
+                  @if (cancelando() === reserva.id) {
+                    Cancelando...
+                  } @else {
+                    Cancelar reserva
+                  }
+                </button>
               </article>
-
             }
-
           </div>
-
         }
-
       </section>
-
-    </section>
-
-  </main>
-
+    </main>
+  </div>
 </div>

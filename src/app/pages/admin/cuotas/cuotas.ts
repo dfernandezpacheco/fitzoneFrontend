@@ -5,7 +5,7 @@ import {
   inject
 } from '@angular/core';
 
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import {
@@ -23,7 +23,9 @@ type FiltroCuota =
 @Component({
   selector: 'app-admin-cuotas',
   standalone: true,
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './cuotas.html',
   styleUrl: './cuotas.css'
 })

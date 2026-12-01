@@ -1,826 +1,402 @@
-<div class="reception-layout">
-
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
   <!-- MENÚ LATERAL -->
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/recepcion/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Recepción</span>
+          </div>
+        </a>
+      </div>
 
-  <aside class="reception-sidebar">
-
-    <div class="reception-logo">
-      <div class="logo-icon">FZ</div>
-
-      <div>
-        <h2>FitZone</h2>
-        <span>Gestión de recepción</span>
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Mostrador
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/recepcion/dashboard"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>⌂</span> Inicio
+          </a>
+          <a routerLink="/recepcion/socios"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>♙</span> Socios
+          </a>
+          <a routerLink="/recepcion/pagos"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>€</span> Pagos y cuotas
+          </a>
+          <a routerLink="/recepcion/turnos"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>◷</span> Turnos
+          </a>
+          <a routerLink="/recepcion/reservas"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>▤</span> Reservas
+          </a>
+        </nav>
       </div>
     </div>
 
-    <span class="sidebar-title">NAVEGACIÓN</span>
-
-    <nav class="reception-nav">
-
-      <a class="reception-nav-item" href="/recepcion/dashboard">
-        <span>⌂</span>
-        Inicio
-      </a>
-
-      <a class="reception-nav-item" href="/recepcion/socios">
-        <span>♙</span>
-        Socios
-      </a>
-
-      <a class="reception-nav-item" href="/recepcion/pagos">
-        <span>€</span>
-        Pagos
-      </a>
-
-      <a class="reception-nav-item active" href="/recepcion/turnos">
-        <span>◷</span>
-        Turnos
-      </a>
-
-      <a class="reception-nav-item" href="/recepcion/reservas">
-        <span>▤</span>
-        Reservas
-      </a>
-
-    </nav>
-
-    <div class="reception-account">
-
-      <span class="sidebar-title">CUENTA</span>
-
-      <button type="button" (click)="cerrarSesion()">
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
+      <button
+        type="button"
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
         ↪ Cerrar sesión
       </button>
-
     </div>
-
   </aside>
 
-
   <!-- CONTENIDO -->
-
-  <main class="reception-main">
-
-    <!-- CABECERA -->
-
-    <header class="reception-header">
-
-      <div>
-        <h2>Gestión de turnos</h2>
-        <span>FitZone · Área privada</span>
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Sesión Recepción · Parrilla de actividades y salas
       </div>
-
-      <div class="reception-user">
-
-        <div class="reception-avatar">
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-bold text-gym-black hidden sm:inline">{{ usuario }}</span>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
           {{ inicialUsuario }}
         </div>
-
-        <div>
-          <strong>{{ usuario }}</strong>
-          <span>Recepción</span>
-        </div>
-
       </div>
-
     </header>
 
-
-    <!-- CUERPO -->
-
-    <div class="reception-body">
-
-      <!-- BIENVENIDA -->
-
-      <section class="reception-welcome">
-
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
         <div>
-          <h1>Turnos y actividades</h1>
-
-          <p>
-            Consulta la programación, el aforo y los monitores.
+          <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Planificación de salas</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+            Turnos y actividades
+          </h1>
+          <p class="text-sm text-zinc-600 mt-0.5">
+            Programa sesiones colectivas, asigna monitores y consulta los socios inscritos.
           </p>
         </div>
 
         <button
           type="button"
-          class="turn-create-button"
-          (click)="abrirFormulario()">
+          (click)="abrirFormulario()"
+          class="px-5 py-2.5 bg-gym-red hover:bg-gym-red-dark text-white text-xs font-bold uppercase tracking-wider rounded-xs self-start transition-colors cursor-pointer">
           + Nuevo turno
         </button>
-
-      </section>
-
-
-      <!-- MENSAJE DE ÉXITO -->
+      </div>
 
       @if (mensaje) {
-
-        <div class="turn-success">
+        <div class="mb-6 p-3.5 bg-emerald-50 border-l-4 border-emerald-600 text-sm text-emerald-900 font-medium">
           ✓ {{ mensaje }}
         </div>
-
       }
 
-
-      <!-- ERROR -->
-
-      @if (error) {
-
-        <div class="turn-error">
-
-          <p>{{ error }}</p>
-
-          @if (!mostrarFormulario) {
-
-            <button type="button" (click)="cargarDatos()">
-              Reintentar
-            </button>
-
-          }
-
+      @if (error && !mostrarFormulario) {
+        <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red flex items-center justify-between gap-4">
+          <span class="text-sm text-red-800">{{ error }}</span>
+          <button
+            type="button"
+            (click)="cargarDatos()"
+            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
+            Reintentar
+          </button>
         </div>
-
       }
 
-
-      <!-- SELECTOR DE FECHA -->
-
-      <section class="turn-date-panel">
-
+      <!-- Selector de fecha -->
+      <div class="bg-white border border-zinc-200 rounded-xs p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <label for="fechaTurno">FECHA DE PROGRAMACIÓN</label>
-
-          <p>
-            Selecciona el día que deseas consultar.
-          </p>
+          <label for="fechaTurno" class="text-xs font-bold uppercase tracking-wider text-gym-black block">
+            Fecha de programación
+          </label>
+          <span class="text-xs text-zinc-500">Selecciona el día para consultar o crear sesiones.</span>
         </div>
-
         <input
           id="fechaTurno"
           type="date"
           [value]="fechaSeleccionada"
-          (change)="cambiarFecha($event)">
+          (change)="cambiarFecha($event)"
+          class="px-3.5 py-2 text-sm font-semibold border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black tabular-nums"
+        />
+      </div>
 
+      <!-- Indicadores -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 tabular-nums">
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Turnos del día</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ totalTurnos }}</div>
+        </article>
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Plazas reservadas</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ totalReservas }}</div>
+        </article>
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Plazas libres</span>
+          <div class="font-display text-3xl font-extrabold text-emerald-700 mt-1">{{ plazasDisponibles }}</div>
+        </article>
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Monitores activos</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ monitores.length }}</div>
+        </article>
       </section>
 
-
-      <!-- RESUMEN -->
-
-      <section class="turn-stats">
-
-        <article class="turn-stat-card">
-
-          <span>TURNOS DEL DÍA</span>
-
-          <strong>{{ totalTurnos }}</strong>
-
-          <small>Actividades programadas</small>
-
-        </article>
-
-
-        <article class="turn-stat-card">
-
-          <span>RESERVAS CONFIRMADAS</span>
-
-          <strong>{{ totalReservas }}</strong>
-
-          <small>Plazas ocupadas</small>
-
-        </article>
-
-
-        <article class="turn-stat-card">
-
-          <span>PLAZAS DISPONIBLES</span>
-
-          <strong class="green-text">
-            {{ plazasDisponibles }}
-          </strong>
-
-          <small>Aforo restante del día</small>
-
-        </article>
-
-
-        <article class="turn-stat-card">
-
-          <span>MONITORES DISPONIBLES</span>
-
-          <strong>{{ monitores.length }}</strong>
-
-          <small>Monitores registrados</small>
-
-        </article>
-
-      </section>
-
-
-      <!-- LISTADO -->
-
-      <section class="turns-section">
-
-        <div class="turns-section-header">
-
-          <div>
-            <h2>Actividades programadas</h2>
-
-            <p>
-              Turnos correspondientes al día seleccionado.
-            </p>
-          </div>
-
+      <!-- Tabla de turnos -->
+      <section class="bg-white border border-zinc-200 rounded-xs p-6 mb-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display text-2xl font-bold uppercase text-gym-black">
+            Sesiones programadas
+          </h2>
           <button
             type="button"
-            class="turn-refresh-button"
             (click)="cargarDatos()"
-            [disabled]="cargando">
+            [disabled]="cargando"
+            class="px-3 py-1.5 text-xs font-bold uppercase border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer">
             ↻ Actualizar
           </button>
-
         </div>
-
-
-        <!-- CARGANDO -->
 
         @if (cargando) {
-
-          <div class="turn-loading">
-            Cargando programación...
-          </div>
-
-        }
-
-
-        <!-- TABLA -->
-
-        @if (!cargando && !error) {
-
-          @if (turnos.length > 0) {
-
-            <div class="turn-table-container">
-
-              <table class="turn-table">
-
-                <thead>
-
-                <tr>
-                  <th>ACTIVIDAD</th>
-                  <th>HORARIO</th>
-                  <th>DURACIÓN</th>
-                  <th>SALA</th>
-                  <th>MONITOR</th>
-                  <th>OCUPACIÓN</th>
-                </tr>
-
-                </thead>
-
-                <tbody>
-
-                  @for (turno of turnos; track turno.id) {
-
-                    <tr>
-
-                      <!-- ACTIVIDAD -->
-
-                      <td>
-                        <div class="turn-activity">
-
-                          <div class="turn-activity-icon">
-                            ◷
-                          </div>
-
-                          <div>
-                            <strong>{{ turno.nombre }}</strong>
-                            <span>Turno #{{ turno.id }}</span>
-                          </div>
-
-                        </div>
-                      </td>
-
-
-                      <!-- HORARIO -->
-
-                      <td>
-                        <strong class="turn-hour">
-                          {{ formatearHora(turno.hora) }}
-                        </strong>
-                      </td>
-
-
-                      <!-- DURACIÓN -->
-
-                      <td>
-                        {{ formatearDuracion(turno.duracion) }}
-                      </td>
-
-
-                      <!-- SALA -->
-
-                      <td>
-                        <span class="turn-room">
-                          {{ turno.sala }}
-                        </span>
-                      </td>
-
-
-                      <!-- MONITOR -->
-
-                      <td>
-                        {{ turno.nombreMonitor || 'Sin monitor' }}
-                      </td>
-
-
-                      <!-- OCUPACIÓN -->
-
-                      <td>
-
-                        <div class="turn-capacity">
-
-                          <div class="turn-capacity-label">
-
-                            <strong>
-                              {{ turno.reservasConfirmadas }}/{{ turno.aforoMaximo }}
-                            </strong>
-
-                            <span>
-                              {{ obtenerPorcentajeOcupacion(turno) }}%
-                            </span>
-
-                          </div>
-
-                          <div class="turn-capacity-track">
-
-                            <div
-                              class="turn-capacity-fill"
-                              [style.width.%]="obtenerPorcentajeOcupacion(turno)">
-                            </div>
-
-                          </div>
-
-                        </div>
-
-                      </td>
-
-                    </tr>
-
-                  }
-
-                </tbody>
-
-              </table>
-
-            </div>
-
-          } @else {
-
-            <div class="turn-empty">
-
-              <span>◷</span>
-
-              <h3>No hay actividades programadas</h3>
-
-              <p>
-                No existen turnos registrados para la fecha seleccionada.
-              </p>
-
-              <button
-                type="button"
-                class="turn-create-button"
-                (click)="abrirFormulario()">
-                + Crear primer turno
-              </button>
-
-            </div>
-
-          }
-
-        }
-
-      </section>
-
-
-      <!-- MONITORES -->
-
-      <section class="turns-section monitors-section">
-
-        <div class="turns-section-header">
-
-          <div>
-            <h2>Equipo de monitores</h2>
-
-            <p>
-              Monitores disponibles para asignar a actividades.
-            </p>
-          </div>
-
-        </div>
-
-
-        <div class="monitors-grid">
-
-          @for (monitor of monitores; track monitor.id) {
-
-            <article class="monitor-card">
-
-              <div class="monitor-avatar">
-                {{ monitor.nombre.charAt(0).toUpperCase() }}
-              </div>
-
-              <div>
-                <strong>
-                  {{ monitor.nombre }} {{ monitor.apellido }}
-                </strong>
-
-                <span>
-                  Monitor #{{ monitor.id }}
-                </span>
-
-                <small>
-                  Teléfono: {{ monitor.telefono }}
-                </small>
-              </div>
-
-            </article>
-
-          }
-
-          @if (monitores.length === 0 && !cargando) {
-
-            <p class="turn-empty-text">
-              No hay monitores registrados.
-            </p>
-
-          }
-
-        </div>
-
-      </section>
-
-    </div>
-
-  </main>
-
-
-  <!-- MODAL CREAR TURNO -->
-
-  @if (mostrarFormulario) {
-
-    <div class="turn-modal-overlay">
-
-      <section class="turn-modal">
-
-        <div class="turn-modal-header">
-
-          <div>
-            <h2>Crear nuevo turno</h2>
-
-            <p>
-              Programa una actividad y asigna un monitor.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            class="turn-modal-close"
-            (click)="cerrarFormulario()"
-            [disabled]="guardando">
-            ×
-          </button>
-
-          <div *ngFor="let turno of turnos">
-          <button
-            type="button"
-            class="btn-inscritos"
-            (click)="verInscritos(turno)">
-            Ver inscritos
-          </button>
-
-        </div>
-
-
-        <form
-          #turnoForm="ngForm"
-          (ngSubmit)="guardarTurno()">
-
-
-          <div class="turn-form-grid">
-
-            <!-- NOMBRE -->
-
-            <div class="turn-form-group full-width">
-
-              <label for="nombreTurno">
-                Nombre de la actividad *
-              </label>
-
-              <input
-                id="nombreTurno"
-                type="text"
-                name="nombre"
-                [(ngModel)]="formulario.nombre"
-                placeholder="Ej. Yoga, Spinning, Fuerza funcional"
-                maxlength="100"
-                required>
-
-            </div>
-
-
-            <!-- FECHA -->
-
-            <div class="turn-form-group">
-
-              <label for="fecha">
-                Fecha *
-              </label>
-
-              <input
-                id="fecha"
-                type="date"
-                name="fecha"
-                [(ngModel)]="formulario.fecha"
-                [min]="fechaSeleccionada"
-                required>
-
-            </div>
-
-
-            <!-- HORA -->
-
-            <div class="turn-form-group">
-
-              <label for="hora">
-                Hora de comienzo *
-              </label>
-
-              <input
-                id="hora"
-                type="time"
-                name="hora"
-                [(ngModel)]="formulario.hora"
-                required>
-
-            </div>
-
-
-            <!-- DURACIÓN -->
-
-            <div class="turn-form-group">
-
-              <label for="duracion">
-                Duración *
-              </label>
-
-              <input
-                id="duracion"
-                type="time"
-                name="duracion"
-                [(ngModel)]="formulario.duracion"
-                required>
-
-            </div>
-
-
-            <!-- SALA -->
-
-            <div class="turn-form-group">
-
-              <label for="sala">
-                Sala *
-              </label>
-
-              <input
-                id="sala"
-                type="text"
-                name="sala"
-                [(ngModel)]="formulario.sala"
-                placeholder="Ej. Sala 1"
-                required>
-
-            </div>
-
-
-            <!-- AFORO -->
-
-            <div class="turn-form-group">
-
-              <label for="aforo">
-                Aforo máximo *
-              </label>
-
-              <input
-                id="aforo"
-                type="number"
-                name="aforoMaximo"
-                [(ngModel)]="formulario.aforoMaximo"
-                min="1"
-                max="100"
-                required>
-
-            </div>
-
-
-            <!-- MONITOR -->
-
-            <div class="turn-form-group">
-
-              <label for="monitor">
-                Monitor asignado *
-              </label>
-
-              <select
-                id="monitor"
-                name="monitorId"
-                [(ngModel)]="formulario.monitorId"
-                required>
-
-                <option [ngValue]="0">
-                  Selecciona monitor
-                </option>
-
-                @for (monitor of monitores; track monitor.id) {
-
-                  <option [ngValue]="monitor.id">
-                    {{ monitor.nombre }} {{ monitor.apellido }}
-                  </option>
-
-                }
-
-              </select>
-
-            </div>
-
-          </div>
-
-
-          @if (error && mostrarFormulario) {
-
-            <div class="turn-form-error">
-              {{ error }}
-            </div>
-
-          }
-
-
-          <div class="turn-form-actions">
-
+          <p class="text-sm text-zinc-600 py-6">Cargando programación del día...</p>
+        } @else if (turnos.length === 0) {
+          <div class="py-8 text-center">
+            <p class="text-sm text-zinc-600 mb-3">No hay actividades programadas para esta fecha.</p>
             <button
               type="button"
-              class="turn-cancel-button"
+              (click)="abrirFormulario()"
+              class="px-4 py-2 bg-gym-black text-white text-xs font-bold uppercase tracking-wider rounded-xs cursor-pointer">
+              + Programar primera clase
+            </button>
+          </div>
+        } @else {
+          <div class="overflow-x-auto border border-zinc-200 rounded-xs">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+              <tr class="bg-zinc-100 border-b border-zinc-200 text-xs uppercase tracking-wider text-zinc-700">
+                <th class="py-3 px-4 font-bold">Actividad</th>
+                <th class="py-3 px-4 font-bold">Hora</th>
+                <th class="py-3 px-4 font-bold">Duración</th>
+                <th class="py-3 px-4 font-bold">Sala</th>
+                <th class="py-3 px-4 font-bold">Monitor</th>
+                <th class="py-3 px-4 font-bold">Ocupación</th>
+                <th class="py-3 px-4 font-bold text-right">Asistentes</th>
+              </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 tabular-nums">
+                @for (turno of turnos; track turno.id) {
+                  <tr class="hover:bg-zinc-50/80">
+                    <td class="py-3 px-4">
+                      <strong class="text-gym-black uppercase block">{{ turno.nombre }}</strong>
+                      <span class="text-xs text-zinc-500">Turno #{{ turno.id }}</span>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-gym-black">{{ formatearHora(turno.hora) }}</td>
+                    <td class="py-3 px-4 text-zinc-700">{{ formatearDuracion(turno.duracion) }}</td>
+                    <td class="py-3 px-4 text-zinc-700">{{ turno.sala }}</td>
+                    <td class="py-3 px-4 text-zinc-700">{{ turno.nombreMonitor || 'Sin monitor' }}</td>
+                    <td class="py-3 px-4 w-44">
+                      <div class="flex justify-between text-xs mb-1">
+                        <strong>{{ turno.reservasConfirmadas }}/{{ turno.aforoMaximo }}</strong>
+                        <span class="text-zinc-500">{{ obtenerPorcentajeOcupacion(turno) }}%</span>
+                      </div>
+                      <div class="w-full h-1.5 bg-zinc-200 rounded-xs overflow-hidden">
+                        <div class="h-full bg-gym-red" [style.width.%]="obtenerPorcentajeOcupacion(turno)"></div>
+                      </div>
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                      <button
+                        type="button"
+                        (click)="verInscritos(turno)"
+                        class="px-3 py-1.5 text-xs font-bold uppercase border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs cursor-pointer">
+                        Ver inscritos
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+
+      <!-- Equipo de monitores -->
+      <section class="bg-white border border-zinc-200 rounded-xs p-6">
+        <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-4">
+          Equipo de monitores
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 tabular-nums">
+          @for (monitor of monitores; track monitor.id) {
+            <article class="border border-zinc-200 rounded-xs p-4 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center shrink-0">
+                {{ monitor.nombre.charAt(0).toUpperCase() }}
+              </div>
+              <div>
+                <strong class="text-gym-black block">{{ monitor.nombre }} {{ monitor.apellido }}</strong>
+                <span class="text-xs text-zinc-500 block">Monitor #{{ monitor.id }} · Tel. {{ monitor.telefono }}</span>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL CREAR TURNO -->
+  @if (mostrarFormulario) {
+    <div class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+      <section class="bg-white border border-zinc-200 rounded-xs max-w-xl w-full p-6 shadow-xl">
+        <div class="flex items-start justify-between pb-4 mb-5 border-b border-zinc-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Parrilla del club</span>
+            <h2 class="font-display text-3xl font-extrabold uppercase text-gym-black">Crear nuevo turno</h2>
+          </div>
+          <button
+            type="button"
+            (click)="cerrarFormulario()"
+            [disabled]="guardando"
+            class="text-zinc-500 hover:text-gym-black text-2xl leading-none cursor-pointer">
+            ×
+          </button>
+        </div>
+
+        @if (error && mostrarFormulario) {
+          <div class="mb-4 p-3 bg-red-50 border-l-4 border-gym-red text-xs text-red-800">
+            {{ error }}
+          </div>
+        }
+
+        <form #turnoForm="ngForm" (ngSubmit)="guardarTurno()" class="space-y-4">
+          <div>
+            <label for="nombreTurno" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">Actividad *</label>
+            <input id="nombreTurno" type="text" name="nombre" [(ngModel)]="formulario.nombre" maxlength="100" required
+                   placeholder="Ej. Yoga, Spinning, Fuerza funcional"
+                   class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="fecha" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">Fecha *</label>
+              <input id="fecha" type="date" name="fecha" [(ngModel)]="formulario.fecha" required
+                     class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black" />
+            </div>
+            <div>
+              <label for="hora" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">Hora inicio *</label>
+              <input id="hora" type="time" name="hora" [(ngModel)]="formulario.hora" required
+                     class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black" />
+            </div>
+            <div>
+              <label for="duracion" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">Duración *</label>
+              <input id="duracion" type="time" name="duracion" [(ngModel)]="formulario.duracion" required
+                     class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="sala" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">Sala *</label>
+              <input id="sala" type="text" name="sala" [(ngModel)]="formulario.sala" required placeholder="Ej. Sala 1"
+                     class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black" />
+            </div>
+            <div>
+              <label for="aforo" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">Aforo máximo *</label>
+              <input id="aforo" type="number" name="aforoMaximo" [(ngModel)]="formulario.aforoMaximo" min="1" max="100" required
+                     class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black" />
+            </div>
+          </div>
+
+          <div>
+            <label for="monitor" class="block text-xs font-bold uppercase tracking-wider text-zinc-700 mb-1">Monitor asignado *</label>
+            <select id="monitor" name="monitorId" [(ngModel)]="formulario.monitorId" required
+                    class="w-full px-3 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black bg-white">
+              <option [ngValue]="0">Selecciona un monitor</option>
+              @for (monitor of monitores; track monitor.id) {
+                <option [ngValue]="monitor.id">{{ monitor.nombre }} {{ monitor.apellido }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="pt-4 border-t border-zinc-200 flex justify-end gap-3">
+            <button
+              type="button"
               (click)="cerrarFormulario()"
-              [disabled]="guardando">
+              [disabled]="guardando"
+              class="px-4 py-2 text-xs font-bold uppercase tracking-wider border border-zinc-300 text-zinc-700 rounded-xs cursor-pointer">
               Cancelar
             </button>
-
             <button
               type="submit"
-              class="turn-create-button"
-              [disabled]="guardando || turnoForm.invalid || formulario.monitorId <= 0">
-
-              @if (guardando) {
-                Guardando...
-              } @else {
-                Crear turno
-              }
+              [disabled]="guardando || turnoForm.invalid || formulario.monitorId <= 0"
+              class="px-5 py-2 bg-gym-red hover:bg-gym-red-dark disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xs cursor-pointer">
+              {{ guardando ? 'Guardando...' : 'Crear turno' }}
             </button>
           </div>
         </form>
-        </div>
       </section>
-
-      <div class="filtros-reservas">
-
-        <input
-          type="text"
-          placeholder="Buscar socio por nombre o apellido..."
-          [value]="busquedaReserva()"
-          (input)="busquedaReserva.set($any($event.target).value)"
-        />
-
-        <select
-          [value]="filtroEstadoReserva()"
-          (change)="filtroEstadoReserva.set($any($event.target).value)">
-
-          <option value="todas">Todas las reservas</option>
-          <option value="activas">Reservas activas</option>
-          <option value="canceladas">Reservas canceladas</option>
-
-        </select>
-
-      </div>
-      @if (actividadSeleccionada(); as actividad) {
-
-        <div class="modal-overlay" (click)="cerrarInscritos()">
-
-          <section
-            class="modal-inscritos"
-            (click)="$event.stopPropagation()">
-
-            <div class="modal-header">
-
-              <div>
-                <span class="modal-label">RECEPCIÓN</span>
-
-                <h2>{{ actividad.nombre }}</h2>
-
-                <p>
-                  {{ actividad.hora }} · {{ actividad.sala }}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                class="btn-cerrar"
-                (click)="cerrarInscritos()">
-                ✕
-              </button>
-
-            </div>
-
-            <div class="inscritos-resumen">
-
-              <div>
-                <strong>{{ reservas().length }}</strong>
-                <span>Socios inscritos</span>
-              </div>
-
-              <div>
-                <strong>
-                  {{ actividad.aforoMaximo - reservas().length }}
-                </strong>
-                <span>Plazas disponibles</span>
-              </div>
-
-            </div>
-
-            @if (cargandoReservas()) {
-              <p class="mensaje-modal">Cargando inscritos...</p>
-            }
-
-            @if (errorReservas()) {
-              <p class="error-modal">{{ errorReservas() }}</p>
-            }
-
-            @if (!cargandoReservas() && !errorReservas()) {
-
-              @if (reservas().length === 0) {
-
-                <div class="sin-inscritos">
-                  Todavía no hay socios inscritos en esta actividad.
-                </div>
-
-              } @else {
-
-                <div class="lista-inscritos">
-
-                  @for (reserva of reservas(); track reserva.reservaId) {
-
-                    <article class="socio-inscrito">
-
-                      <div class="avatar-socio">
-                        {{ reserva.nombreSocio.charAt(0) }}
-                      </div>
-
-                      <div class="datos-socio">
-
-                        <strong>
-                          {{ reserva.nombreSocio }}
-                          {{ reserva.apellidoSocio }}
-                        </strong>
-
-                        <small>
-                          Reserva:
-                          {{ reserva.fechaReserva | date:'dd/MM/yyyy HH:mm' }}
-                        </small>
-
-                      </div>
-
-                      <span class="estado-confirmado">
-                  Confirmada
-                </span>
-
-                    </article>
-
-                  }
-
-                </div>
-
-              }
-
-            }
-
-          </section>
-
-        </div>
-
-      }
     </div>
-
-
-
   }
 
+  <!-- MODAL SOCIOS INSCRITOS EN EL TURNO -->
+  @if (actividadSeleccionada(); as actividad) {
+    <div class="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" (click)="cerrarInscritos()">
+      <section class="bg-white border border-zinc-200 rounded-xs max-w-lg w-full p-6 shadow-xl" (click)="$event.stopPropagation()">
+        <div class="flex items-start justify-between pb-4 mb-4 border-b border-zinc-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Lista de asistencia</span>
+            <h2 class="font-display text-3xl font-extrabold uppercase text-gym-black">{{ actividad.nombre }}</h2>
+            <p class="text-xs text-zinc-500 tabular-nums">{{ formatearHora(actividad.hora) }} · {{ actividad.sala }}</p>
+          </div>
+          <button type="button" (click)="cerrarInscritos()" class="text-zinc-500 hover:text-gym-black text-2xl leading-none cursor-pointer">
+            ×
+          </button>
+        </div>
 
+        <div class="grid grid-cols-2 gap-3 mb-4 tabular-nums">
+          <div class="bg-zinc-50 border border-zinc-200 p-3 rounded-xs">
+            <span class="text-[11px] font-bold uppercase text-zinc-500 block">Inscritos</span>
+            <strong class="font-display text-2xl font-extrabold text-gym-black">{{ reservas().length }}</strong>
+          </div>
+          <div class="bg-zinc-50 border border-zinc-200 p-3 rounded-xs">
+            <span class="text-[11px] font-bold uppercase text-zinc-500 block">Plazas libres</span>
+            <strong class="font-display text-2xl font-extrabold text-emerald-700">{{ actividad.aforoMaximo - reservas().length }}</strong>
+          </div>
+        </div>
 
+        @if (cargandoReservas()) {
+          <p class="text-sm text-zinc-600 py-4">Cargando socios inscritos...</p>
+        } @else if (errorReservas()) {
+          <p class="text-sm text-red-700 py-4">{{ errorReservas() }}</p>
+        } @else if (reservas().length === 0) {
+          <p class="text-sm text-zinc-500 py-6 text-center">Todavía no hay socios inscritos en esta sesión.</p>
+        } @else {
+          <div class="max-h-72 overflow-y-auto divide-y divide-zinc-200 border border-zinc-200 rounded-xs">
+            @for (reserva of reservas(); track reserva.reservaId) {
+              <div class="p-3 flex items-center justify-between gap-3">
+                <div>
+                  <strong class="text-sm text-gym-black block">{{ reserva.nombreSocio }} {{ reserva.apellidoSocio }}</strong>
+                  <span class="text-xs text-zinc-500 tabular-nums">
+                    Reserva: {{ reserva.fechaReserva | date:'dd/MM/yyyy HH:mm' }}
+                  </span>
+                </div>
+
+                @if (reserva.estado) {
+                  <button
+                    type="button"
+                    (click)="cancelarReserva(reserva)"
+                    class="px-2.5 py-1 text-xs font-bold uppercase text-gym-red border border-red-300 hover:bg-red-50 rounded-xs cursor-pointer">
+                    Cancelar
+                  </button>
+                } @else {
+                  <span class="text-xs font-bold uppercase text-zinc-400">Cancelada</span>
+                }
+              </div>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  }
 </div>

@@ -1,698 +1,206 @@
-<div class="admin-layout">
-
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
   <!-- MENÚ LATERAL -->
-
-  <aside class="admin-sidebar">
-
-    <div class="admin-logo">
-
-      <div class="logo-icon">FZ</div>
-
-      <div>
-        <h2>FitZone</h2>
-        <span>Administración</span>
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/admin/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Administración</span>
+          </div>
+        </a>
       </div>
 
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Dirección del club
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/admin/dashboard"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>⌂</span> Resumen
+          </a>
+          <a routerLink="/admin/planes"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>◈</span> Tarifas y planes
+          </a>
+          <a routerLink="/admin/estados"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>♙</span> Estados de socios
+          </a>
+          <a routerLink="/admin/cuotas"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>€</span> Control de cuotas
+          </a>
+          <a routerLink="/admin/informes"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>▤</span> Informes anuales
+          </a>
+        </nav>
+      </div>
     </div>
 
-    <span class="sidebar-title">NAVEGACIÓN</span>
-
-    <nav class="admin-nav">
-
-      <a class="admin-nav-item" href="/admin/dashboard">
-        <span>⌂</span>
-        Inicio
-      </a>
-
-      <a class="admin-nav-item" href="/admin/planes">
-        <span>◇</span>
-        Planes
-      </a>
-
-      <a class="admin-nav-item" href="/admin/estados">
-        <span>◉</span>
-        Estados
-      </a>
-
-      <a class="admin-nav-item" href="/admin/cuotas">
-        <span>€</span>
-        Cuotas
-      </a>
-
-      <a class="admin-nav-item active" href="/admin/informes">
-        <span>▤</span>
-        Informes
-      </a>
-
-    </nav>
-
-    <div class="sidebar-account">
-
-      <span class="sidebar-title">CUENTA</span>
-
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
       <button
         type="button"
-        class="logout-button"
-        (click)="cerrarSesion()">
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
         ↪ Cerrar sesión
       </button>
-
     </div>
-
   </aside>
 
-
-  <!-- CONTENIDO PRINCIPAL -->
-
-  <main class="admin-content">
-
-    <!-- CABECERA -->
-
-    <header class="admin-header">
-
-      <div>
-        <h2>Sesión Admin</h2>
-        <span>FitZone · Área privada</span>
+  <!-- CONTENIDO -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Panel de Dirección · Balance anual
       </div>
-
-      <div class="admin-user">
-
-        <div class="admin-avatar">
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-bold text-gym-black hidden sm:inline">{{ usuario }}</span>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
           {{ inicialUsuario }}
         </div>
-
-        <div>
-          <strong>{{ usuario }}</strong>
-          <span>Administrador</span>
-        </div>
-
       </div>
-
     </header>
 
-
-    <!-- CUERPO -->
-
-    <div class="admin-body">
-
-      <!-- BIENVENIDA -->
-
-      <section class="admin-welcome">
-
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
         <div>
-
-          <h1>Informes y estadísticas</h1>
-
-          <p>
-            Consulta la evolución económica y administrativa
-            de FitZone.
+          <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Analítica del ejercicio</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+            Informes anuales
+          </h1>
+          <p class="text-sm text-zinc-600 mt-0.5">
+            Evolución mensual de ingresos, cuotas cobradas y nuevas altas de socios.
           </p>
-
         </div>
 
-        <button
-          type="button"
-          class="admin-back-button"
-          (click)="volverDashboard()">
-          ← Volver al dashboard
-        </button>
-
-      </section>
-
-
-      <!-- SELECTOR DE AÑO Y DESCARGA -->
-
-      <section class="reports-toolbar">
-
-        <div class="reports-year-selector">
-
-          <label for="anioInforme">
-            AÑO DEL INFORME
-          </label>
-
+        <div class="flex items-center gap-3 self-start">
           <select
-            id="anioInforme"
+            aria-label="Seleccionar año"
             [value]="anioSeleccionado"
-            (change)="cambiarAnio($event)">
-
+            (change)="cambiarAnio($event)"
+            class="px-3.5 py-2 text-sm font-bold border border-zinc-300 rounded-xs bg-white focus:outline-none focus:border-gym-black tabular-nums">
             @for (anio of aniosDisponibles; track anio) {
-
-              <option [value]="anio">
-                {{ anio }}
-              </option>
-
+              <option [value]="anio">Ejercicio {{ anio }}</option>
             }
-
           </select>
-
-        </div>
-
-        <button
-          type="button"
-          class="reports-download-button"
-          (click)="descargarCSV()"
-          [disabled]="!informe || cargando">
-          ↓ Descargar informe CSV
-        </button>
-
-      </section>
-
-
-      <!-- CARGANDO -->
-
-      @if (cargando) {
-
-        <div class="reports-loading">
-
-          <div class="reports-spinner"></div>
-
-          <p>Generando informe de FitZone...</p>
-
-        </div>
-
-      }
-
-
-      <!-- ERROR -->
-
-      @if (error) {
-
-        <div class="reports-error">
-
-          <p>{{ error }}</p>
 
           <button
             type="button"
-            (click)="cargarInforme()">
+            (click)="descargarCSV()"
+            [disabled]="!informe || cargando"
+            class="px-4 py-2 bg-gym-red hover:bg-gym-red-dark disabled:opacity-50 text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors cursor-pointer">
+            ↓ Exportar CSV
+          </button>
+        </div>
+      </div>
+
+      @if (cargando) {
+        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-sm text-zinc-600">
+          Generando informe del ejercicio {{ anioSeleccionado }}...
+        </div>
+      }
+
+      @if (error) {
+        <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red flex items-center justify-between gap-4">
+          <span class="text-sm text-red-800">{{ error }}</span>
+          <button
+            type="button"
+            (click)="cargarInforme()"
+            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
             Reintentar
           </button>
-
         </div>
-
       }
 
+      @if (!cargando && informe; as datos) {
+        <!-- 4 KPIs anuales -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 tabular-nums">
+          <article class="bg-white border-t-4 border-t-gym-red border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Ingresos {{ datos.anio }}</span>
+            <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ ingresosAnuales }}</div>
+            <p class="text-xs text-zinc-500 mt-1">Facturación cobrada</p>
+          </article>
 
-      <!-- INFORMACIÓN DEL INFORME -->
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Nuevas altas</span>
+            <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ datos.totalAltasAnio }}</div>
+            <p class="text-xs text-zinc-500 mt-1">Socios inscritos en {{ datos.anio }}</p>
+          </article>
 
-      @if (!cargando && !error && informe) {
-
-        <div class="reports-content">
-
-
-          <!-- RESUMEN ECONÓMICO -->
-
-          <section class="reports-section">
-
-            <div class="reports-section-heading">
-
-              <div>
-                <h2>Resumen económico</h2>
-
-                <p>
-                  Actividad económica correspondiente a {{ informe.anio }}.
-                </p>
-              </div>
-
-              <span class="reports-year-badge">
-                AÑO {{ informe.anio }}
-              </span>
-
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Cuotas cobradas</span>
+            <div class="font-display text-3xl font-extrabold text-emerald-700 mt-1">
+              {{ datos.cuotasPagadas }} <span class="text-base font-sans text-zinc-500">({{ porcentajePagadas }}%)</span>
             </div>
+            <p class="text-xs text-zinc-500 mt-1">De {{ totalCuotas }} recibos emitidos</p>
+          </article>
 
-
-            <div class="reports-stats-grid">
-
-
-              <!-- INGRESOS ANUALES -->
-
-              <article class="reports-stat-card">
-
-                <div class="reports-stat-icon blue">
-                  €
-                </div>
-
-                <span>INGRESOS ANUALES</span>
-
-                <strong>
-                  {{ ingresosAnuales }}
-                </strong>
-
-                <small>
-                  Total realmente cobrado
-                </small>
-
-              </article>
-
-
-              <!-- CUOTAS TOTALES -->
-
-              <article class="reports-stat-card">
-
-                <div class="reports-stat-icon purple">
-                  ▤
-                </div>
-
-                <span>TOTAL CUOTAS</span>
-
-                <strong>
-                  {{ totalCuotas }}
-                </strong>
-
-                <small>
-                  Cuotas registradas en el año
-                </small>
-
-              </article>
-
-
-              <!-- CUOTAS PAGADAS -->
-
-              <article class="reports-stat-card">
-
-                <div class="reports-stat-icon green">
-                  ✓
-                </div>
-
-                <span>CUOTAS PAGADAS</span>
-
-                <strong>
-                  {{ informe.cuotasPagadas }}
-                </strong>
-
-                <small>
-                  {{ porcentajePagadas }}% del total
-                </small>
-
-              </article>
-
-
-              <!-- CUOTAS PENDIENTES -->
-
-              <article class="reports-stat-card">
-
-                <div class="reports-stat-icon orange">
-                  !
-                </div>
-
-                <span>CUOTAS PENDIENTES</span>
-
-                <strong>
-                  {{ informe.cuotasPendientes }}
-                </strong>
-
-                <small>
-                  {{ porcentajePendientes }}% del total
-                </small>
-
-              </article>
-
-
+          <article class="bg-white border border-zinc-200 rounded-xs p-5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Pendientes / Anuladas</span>
+            <div class="font-display text-3xl font-extrabold text-gym-red mt-1">
+              {{ datos.cuotasPendientes }} <span class="text-base font-sans text-zinc-500">/ {{ datos.cuotasCanceladas }}</span>
             </div>
+            <p class="text-xs text-zinc-500 mt-1">{{ porcentajePendientes }}% pend. · {{ porcentajeCanceladas }}% canc.</p>
+          </article>
+        </section>
 
-          </section>
+        <!-- Desglose mensual de ingresos y altas -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Ingresos mensuales -->
+          <article class="lg:col-span-7 bg-white border border-zinc-200 rounded-xs p-6">
+            <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-1">
+              Ingresos mensuales ({{ datos.anio }})
+            </h2>
+            <p class="text-xs text-zinc-500 mb-5">Facturación cobrada mes a mes.</p>
 
-
-          <!-- EVOLUCIÓN MENSUAL DE INGRESOS -->
-
-          <section class="reports-section">
-
-            <div class="reports-section-heading">
-
-              <div>
-                <h2>Evolución de ingresos</h2>
-
-                <p>
-                  Importe cobrado durante cada mes de {{ informe.anio }}.
-                </p>
-              </div>
-
-            </div>
-
-
-            <article class="reports-panel">
-
-              <div class="reports-chart-header">
-
+            <div class="space-y-3 tabular-nums">
+              @for (item of datos.ingresosMensuales; track item.mes) {
                 <div>
-                  <span>INGRESOS TOTALES DEL AÑO</span>
-
-                  <strong>
-                    {{ ingresosAnuales }}
-                  </strong>
-                </div>
-
-                <span class="reports-chart-indicator">
-                  ● Datos reales
-                </span>
-
-              </div>
-
-
-              <!-- GRÁFICO DE INGRESOS -->
-
-              <div class="reports-chart">
-
-                @for (
-                  mes of informe.ingresosMensuales;
-                  track mes.mes
-                  ) {
-
-                  <div class="reports-chart-column">
-
-                    <div class="reports-chart-bar-area">
-
-                      @if (mes.ingresos > 0) {
-
-                        <span class="reports-bar-value">
-                          {{ formatearEuro(mes.ingresos) }}
-                        </span>
-
-                      }
-
-                      <div
-                        class="reports-chart-bar"
-                        [style.height.%]="obtenerAnchoBarra(mes.ingresos)">
-                      </div>
-
-                    </div>
-
-                    <span class="reports-chart-month">
-                      {{ obtenerNombreMes(mes.mes).substring(0, 3) }}
-                    </span>
-
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-bold uppercase text-zinc-700">{{ obtenerNombreMes(item.mes) }}</span>
+                    <strong class="text-gym-black">{{ formatearEuro(item.ingresos) }}</strong>
                   </div>
-
-                }
-
-              </div>
-
-
-              <div class="reports-chart-legend">
-                <span></span>
-                Ingresos cobrados (€)
-              </div>
-
-            </article>
-
-          </section>
-
-
-          <!-- EVOLUCIÓN DE ALTAS DE SOCIOS -->
-
-          <section class="reports-section">
-
-            <div class="reports-section-heading">
-
-              <div>
-                <h2>Altas de socios</h2>
-
-                <p>
-                  Nuevos socios registrados durante {{ informe.anio }}.
-                </p>
-              </div>
-
-              <span class="reports-year-badge">
-                {{ informe.totalAltasAnio }} ALTAS
-              </span>
-
+                  <div class="w-full h-2.5 bg-zinc-100 rounded-xs overflow-hidden">
+                    <div class="h-full bg-gym-red" [style.width.%]="obtenerAnchoBarra(item.ingresos)"></div>
+                  </div>
+                </div>
+              }
             </div>
+          </article>
 
+          <!-- Altas mensuales -->
+          <article class="lg:col-span-5 bg-white border border-zinc-200 rounded-xs p-6">
+            <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-1">
+              Altas de socios por mes
+            </h2>
+            <p class="text-xs text-zinc-500 mb-5">Captación mensual durante {{ datos.anio }}.</p>
 
-            <article class="reports-panel">
-
-              <div class="reports-chart-header">
-
+            <div class="space-y-3 tabular-nums">
+              @for (item of datos.altasMensuales; track item.mes) {
                 <div>
-                  <span>TOTAL DE NUEVOS SOCIOS</span>
-
-                  <strong>
-                    {{ informe.totalAltasAnio }}
-                  </strong>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-bold uppercase text-zinc-700">{{ obtenerNombreMes(item.mes) }}</span>
+                    <strong class="text-gym-black">{{ item.altas }} altas</strong>
+                  </div>
+                  <div class="w-full h-2.5 bg-zinc-100 rounded-xs overflow-hidden">
+                    <div class="h-full bg-gym-black" [style.width.%]="obtenerAlturaBarraAltas(item.altas)"></div>
+                  </div>
                 </div>
-
-                <span class="reports-chart-indicator">
-                  ● Datos reales
-                </span>
-
-              </div>
-
-
-              <!-- GRÁFICO DE ALTAS -->
-
-              <div class="reports-chart">
-
-                @for (
-                  mes of informe.altasMensuales;
-                  track mes.mes
-                  ) {
-
-                  <div class="reports-chart-column">
-
-                    <div class="reports-chart-bar-area">
-
-                      @if (mes.altas > 0) {
-
-                        <span class="reports-bar-value">
-                          {{ mes.altas }}
-                        </span>
-
-                      }
-
-                      <div
-                        class="reports-chart-bar reports-altas-bar"
-                        [style.height.%]="obtenerAlturaBarraAltas(mes.altas)">
-                      </div>
-
-                    </div>
-
-                    <span class="reports-chart-month">
-                      {{ obtenerNombreMes(mes.mes).substring(0, 3) }}
-                    </span>
-
-                  </div>
-
-                }
-
-              </div>
-
-
-              <div class="reports-chart-legend">
-                <span></span>
-                Nuevas altas de socios
-              </div>
-
-            </article>
-
-          </section>
-
-
-          <!-- ESTADO DE LAS CUOTAS -->
-
-          <section class="reports-section">
-
-            <div class="reports-section-heading">
-
-              <div>
-                <h2>Estado de las cuotas</h2>
-
-                <p>
-                  Distribución de los estados de pago durante {{ informe.anio }}.
-                </p>
-              </div>
-
+              }
             </div>
-
-
-            <article class="reports-panel">
-
-              <div class="reports-quota-summary">
-
-
-                <!-- PAGADAS -->
-
-                <div class="reports-quota-row">
-
-                  <div class="reports-quota-heading">
-
-                    <div class="reports-quota-label">
-
-                      <span class="quota-dot green"></span>
-
-                      <strong>Pagadas</strong>
-
-                    </div>
-
-                    <strong>
-                      {{ informe.cuotasPagadas }}
-                      ({{ porcentajePagadas }}%)
-                    </strong>
-
-                  </div>
-
-                  <div class="reports-progress-track">
-
-                    <div
-                      class="reports-progress-fill green"
-                      [style.width.%]="porcentajePagadas">
-                    </div>
-
-                  </div>
-
-                </div>
-
-
-                <!-- PENDIENTES -->
-
-                <div class="reports-quota-row">
-
-                  <div class="reports-quota-heading">
-
-                    <div class="reports-quota-label">
-
-                      <span class="quota-dot orange"></span>
-
-                      <strong>Pendientes</strong>
-
-                    </div>
-
-                    <strong>
-                      {{ informe.cuotasPendientes }}
-                      ({{ porcentajePendientes }}%)
-                    </strong>
-
-                  </div>
-
-                  <div class="reports-progress-track">
-
-                    <div
-                      class="reports-progress-fill orange"
-                      [style.width.%]="porcentajePendientes">
-                    </div>
-
-                  </div>
-
-                </div>
-
-
-                <!-- CANCELADAS -->
-
-                <div class="reports-quota-row">
-
-                  <div class="reports-quota-heading">
-
-                    <div class="reports-quota-label">
-
-                      <span class="quota-dot red"></span>
-
-                      <strong>Canceladas</strong>
-
-                    </div>
-
-                    <strong>
-                      {{ informe.cuotasCanceladas }}
-                      ({{ porcentajeCanceladas }}%)
-                    </strong>
-
-                  </div>
-
-                  <div class="reports-progress-track">
-
-                    <div
-                      class="reports-progress-fill red"
-                      [style.width.%]="porcentajeCanceladas">
-                    </div>
-
-                  </div>
-
-                </div>
-
-              </div>
-
-
-              <!-- TOTAL -->
-
-              <div class="reports-quota-footer">
-
-                <span>Total de cuotas registradas</span>
-
-                <strong>
-                  {{ informe.totalCuotas }}
-                </strong>
-
-              </div>
-
-            </article>
-
-          </section>
-
-
-          <!-- INFORMACIÓN DEL INFORME -->
-
-          <section class="reports-information">
-
-            <div class="reports-information-icon">
-              i
-            </div>
-
-            <div>
-
-              <strong>Información de los datos</strong>
-
-              <p>
-                Los ingresos se calculan utilizando la fecha efectiva
-                de pago de las cuotas cuyo estado es PAGADO.
-                Las cuotas pendientes y canceladas no se contabilizan
-                como ingresos. Las altas de socios se calculan mediante
-                la fecha de alta registrada en PostgreSQL.
-              </p>
-
-            </div>
-
-          </section>
-
-
-          <!-- ACCIONES INFERIORES -->
-
-          <section class="reports-bottom-actions">
-
-            <div>
-
-              <h3>¿Necesitas guardar estos resultados?</h3>
-
-              <p>
-                Puedes descargar el informe anual en formato CSV
-                y abrirlo con Excel.
-              </p>
-
-            </div>
-
-            <button
-              type="button"
-              class="reports-download-button"
-              (click)="descargarCSV()">
-              ↓ Descargar informe
-            </button>
-
-          </section>
-
-
-        </div>
-
+          </article>
+        </section>
       }
-
-    </div>
-
-
-    <!-- PIE -->
-
-    <footer class="admin-footer">
-
-      <span>FITZONE · Panel de administración</span>
-
-      <span>Informes y estadísticas</span>
-
-    </footer>
-
-  </main>
-
+    </main>
+  </div>
 </div>

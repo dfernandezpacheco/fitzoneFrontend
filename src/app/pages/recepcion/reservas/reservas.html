@@ -1,160 +1,255 @@
-<div class="recepcion-layout">
-
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
   <!-- MENÚ LATERAL -->
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/recepcion/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Recepción</span>
+          </div>
+        </a>
+      </div>
 
-  <aside class="sidebar">
-
-    <div class="sidebar-header">
-      <div class="logo">F</div>
-
-      <div class="brand">
-        <h2>FitZone</h2>
-        <span>Gestión de recepción</span>
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Mostrador
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/recepcion/dashboard"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>⌂</span> Inicio
+          </a>
+          <a routerLink="/recepcion/socios"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>♙</span> Socios
+          </a>
+          <a routerLink="/recepcion/pagos"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>€</span> Pagos y cuotas
+          </a>
+          <a routerLink="/recepcion/turnos"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>◷</span> Turnos
+          </a>
+          <a routerLink="/recepcion/reservas"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>▤</span> Reservas
+          </a>
+        </nav>
       </div>
     </div>
 
-    <div class="sidebar-section">
-      NAVEGACIÓN
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
+      <button
+        type="button"
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
+        ↪ Cerrar sesión
+      </button>
     </div>
-
-    <nav class="reception-nav">
-
-      <a class="reception-nav-item" href="/recepcion/dashboard">
-        <span>⌂</span>
-        Inicio
-      </a>
-
-      <a class="reception-nav-item" href="/recepcion/socios">
-        <span>♙</span>
-        Socios
-      </a>
-
-      <a class="reception-nav-item" href="/recepcion/pagos">
-        <span>€</span>
-        Pagos
-      </a>
-
-      <a class="reception-nav-item" href="/recepcion/turnos">
-        <span>◷</span>
-        Turnos
-      </a>
-
-      <a class="reception-nav-item active" href="/recepcion/reservas">
-        <span>▤</span>
-        Reservas
-      </a>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-
-      <div class="sidebar-divider"></div>
-
-      <span class="account-title">CUENTA</span>
-
-      <a class="logout" (click)="cerrarSesion()">Cerrar sesión</a>
-
-    </div>
-
   </aside>
 
-
-  <!-- CONTENIDO PRINCIPAL -->
-
-  <main class="main-content">
-
-    <!-- CABECERA -->
-
-    <header class="topbar">
-
-      <div>
-        <h2>Recepción · Reservas</h2>
-        <span>FitZone · Área privada</span>
+  <!-- CONTENIDO -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Sesión Recepción · Control de asistencia a clases
       </div>
-
-      <div class="user-profile">
-
-        <div class="user-avatar">{{ usuario.charAt(0).toUpperCase() }}</div>
-        <div class="user-info">
-          <strong>{{ usuario }}</strong>
-          <span>Recepción</span>
+      <div class="flex items-center gap-3">
+        <span class="text-sm font-bold text-gym-black hidden sm:inline">{{ usuario }}</span>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
+          {{ usuario.charAt(0).toUpperCase() }}
         </div>
-
       </div>
-
     </header>
 
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Pases de lista</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+            Reservas de actividades
+          </h1>
+          <p class="text-sm text-zinc-600 mt-0.5">
+            Verifica la asistencia de los socios a las sesiones programadas.
+          </p>
+        </div>
 
-    <!-- CONTENIDO -->
-
-    <section class="page-content">
-
-      <div class="page-heading">
-
-        <h1>Reservas</h1>
-
-        <p>
-          Consulta y gestiona las reservas de clases del día.
-        </p>
-
-      </div>
-
-
-      <!-- BUSCADOR Y FILTROS -->
-
-      <div class="filter-bar">
-
-        <input
-          type="text"
-          placeholder="Filtrar por clase, socio o fecha..."
-          [value]="busqueda()"
-          (input)="busqueda.set($any($event.target).value)"
-        />
-
-        <div class="period-filters">
-
+        <!-- Selector Hoy / Semana -->
+        <div class="flex gap-2 self-start">
           <button
             type="button"
-            [class.selected]="periodo() === 'hoy'"
-            (click)="cambiarPeriodo('hoy')">
-
+            (click)="cambiarPeriodo('hoy')"
+            [class]="periodo() === 'hoy'
+              ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+              : 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
             Hoy
-
           </button>
-
           <button
             type="button"
-            [class.selected]="periodo() === 'semana'"
-            (click)="cambiarPeriodo('semana')">
-
-            Semana
-
+            (click)="cambiarPeriodo('semana')"
+            [class]="periodo() === 'semana'
+              ? 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+              : 'px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
+            Próximos 7 días
           </button>
-
         </div>
-
       </div>
 
+      @if (mensaje()) {
+        <div class="mb-6 p-3.5 bg-emerald-50 border-l-4 border-emerald-600 text-sm text-emerald-900 font-medium">
+          ✓ {{ mensaje() }}
+        </div>
+      }
 
-      <!-- TABLA DE RESERVAS -->
+      @if (error()) {
+        <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red text-sm text-red-800">
+          {{ error() }}
+        </div>
+      }
 
-      <div class="reservas-table">
+      <!-- Resumen -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 tabular-nums">
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total reservas</span>
+          <div class="font-display text-3xl font-extrabold text-gym-black mt-1">{{ reservas().length }}</div>
+        </article>
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Confirmadas</span>
+          <div class="font-display text-3xl font-extrabold text-emerald-700 mt-1">{{ totalConfirmadas() }}</div>
+        </article>
+        <article class="bg-white border border-zinc-200 rounded-xs p-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Canceladas</span>
+          <div class="font-display text-3xl font-extrabold text-zinc-500 mt-1">{{ totalCanceladas() }}</div>
+        </article>
+      </section>
 
-        <div class="table-header">
+      <!-- Buscador y filtros -->
+      <section class="bg-white border border-zinc-200 rounded-xs p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <input
+            type="search"
+            placeholder="Buscar por socio, DNI, clase o monitor..."
+            [value]="busqueda()"
+            (input)="busqueda.set($any($event.target).value)"
+            class="w-full md:w-80 px-3.5 py-2 text-sm border border-zinc-300 rounded-xs focus:outline-none focus:border-gym-black"
+          />
 
-          <span>HORA</span>
-          <span>SOCIO</span>
-          <span>CLASE</span>
-          <span>ENTRENADOR</span>
-          <span>ESTADO</span>
-
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              (click)="filtroEstado.set('todas')"
+              [class]="filtroEstado() === 'todas'
+                ? 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+                : 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
+              Todas
+            </button>
+            <button
+              type="button"
+              (click)="filtroEstado.set('confirmadas')"
+              [class]="filtroEstado() === 'confirmadas'
+                ? 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+                : 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
+              Confirmadas
+            </button>
+            <button
+              type="button"
+              (click)="filtroEstado.set('canceladas')"
+              [class]="filtroEstado() === 'canceladas'
+                ? 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-gym-black text-white rounded-xs cursor-pointer'
+                : 'px-3.5 py-2 text-xs font-bold uppercase tracking-wider bg-white text-zinc-700 border border-zinc-300 hover:border-gym-black rounded-xs cursor-pointer'">
+              Canceladas
+            </button>
+          </div>
         </div>
 
-
-      </div>
-
-    </section>
-
-  </main>
-
+        @if (cargando()) {
+          <p class="text-sm text-zinc-600 py-6">Cargando reservas...</p>
+        } @else if (reservasFiltradas().length === 0) {
+          <p class="text-sm text-zinc-600 py-8 text-center">No hay reservas registradas para este periodo.</p>
+        } @else {
+          <div class="overflow-x-auto border border-zinc-200 rounded-xs">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+              <tr class="bg-zinc-100 border-b border-zinc-200 text-xs uppercase tracking-wider text-zinc-700">
+                <th class="py-3 px-4 font-bold">Fecha / Hora</th>
+                <th class="py-3 px-4 font-bold">Socio</th>
+                <th class="py-3 px-4 font-bold">Actividad</th>
+                <th class="py-3 px-4 font-bold">Monitor</th>
+                <th class="py-3 px-4 font-bold">Estado</th>
+                <th class="py-3 px-4 font-bold text-right">Asistencia / Acción</th>
+              </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 tabular-nums">
+                @for (r of reservasFiltradas(); track r.reservaId) {
+                  <tr class="hover:bg-zinc-50/80">
+                    <td class="py-3 px-4">
+                      <strong class="text-gym-black block">{{ hora(r) }}</strong>
+                      <span class="text-xs text-zinc-500">{{ r.dia }}</span>
+                    </td>
+                    <td class="py-3 px-4">
+                      <strong class="text-gym-black block">{{ r.nombreSocio }}</strong>
+                      <span class="text-xs text-zinc-500">{{ r.dniSocio }}</span>
+                    </td>
+                    <td class="py-3 px-4 font-bold text-gym-black uppercase">{{ r.nombreActividad }}</td>
+                    <td class="py-3 px-4 text-zinc-700">{{ r.nombreMonitor || 'Sin monitor' }}</td>
+                    <td class="py-3 px-4">
+                      <span
+                        [class]="!r.estado
+                          ? 'inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-zinc-200 text-zinc-700 rounded-xs'
+                          : r.asistio === true
+                            ? 'inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-emerald-100 text-emerald-800 rounded-xs'
+                            : r.asistio === false
+                              ? 'inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-red-100 text-red-800 rounded-xs'
+                              : 'inline-block px-2 py-0.5 text-[11px] font-bold uppercase bg-amber-100 text-amber-900 rounded-xs'">
+                        {{ estadoTexto(r) }}
+                      </span>
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                      @if (r.estado) {
+                        <div class="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            (click)="marcarAsistencia(r, true)"
+                            [class]="r.asistio === true
+                              ? 'px-2.5 py-1 text-xs font-bold uppercase bg-emerald-700 text-white rounded-xs cursor-pointer'
+                              : 'px-2.5 py-1 text-xs font-bold uppercase border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-xs cursor-pointer'">
+                            Asistió
+                          </button>
+                          <button
+                            type="button"
+                            (click)="marcarAsistencia(r, false)"
+                            [class]="r.asistio === false
+                              ? 'px-2.5 py-1 text-xs font-bold uppercase bg-gym-black text-white rounded-xs cursor-pointer'
+                              : 'px-2.5 py-1 text-xs font-bold uppercase border border-zinc-400 text-zinc-700 hover:bg-zinc-100 rounded-xs cursor-pointer'">
+                            Falta
+                          </button>
+                          <button
+                            type="button"
+                            (click)="cancelar(r)"
+                            class="px-2.5 py-1 text-xs font-bold uppercase text-gym-red border border-red-300 hover:bg-red-50 rounded-xs cursor-pointer">
+                            Anular
+                          </button>
+                        </div>
+                      } @else {
+                        <span class="text-xs text-zinc-400">—</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </section>
+    </main>
+  </div>
 </div>

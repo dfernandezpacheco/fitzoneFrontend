@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {
   RecepcionService,
   ReservaListadoRecepcion
@@ -12,7 +12,9 @@ type FiltroEstado = 'todas' | 'confirmadas' | 'canceladas';
 @Component({
   selector: 'app-reservas-recepcion',
   standalone: true,
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './reservas.html',
   styleUrl: './reservas.css'
 })

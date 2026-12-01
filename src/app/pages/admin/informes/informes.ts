@@ -5,7 +5,7 @@ import {
   inject
 } from '@angular/core';
 
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 
 import {
   AdminService,
@@ -15,7 +15,9 @@ import {
 @Component({
   selector: 'app-admin-informes',
   standalone: true,
-  imports: [],
+  imports: [
+    RouterLink
+  ],
   templateUrl: './informes.html',
   styleUrl: './informes.css'
 })

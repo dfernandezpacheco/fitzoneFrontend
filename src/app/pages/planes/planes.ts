@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import {
@@ -22,7 +22,7 @@ interface PlanAdminVista extends PlanAdmin {
 @Component({
   selector: 'app-admin-planes',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './planes.html',
   styleUrl: './planes.css'
 })

@@ -1,46 +1,284 @@
-<div class="socio-layout">
-  <aside class="sidebar">
-    <div class="logo-container"><div class="logo-icon">FZ</div><div class="logo-text"><h2>FitZone</h2><span>ÁREA SOCIO</span></div></div>
-    <div class="sidebar-section"><span class="section-title">NAVEGACIÓN</span>
-      <nav class="sidebar-nav">
-        <a routerLink="/socio/dashboard" class="nav-item active"><span class="nav-icon">⌂</span>Inicio</a>
-        <a routerLink="/socio/mi-ficha" class="nav-item"><span class="nav-icon">◉</span>Mi ficha</a>
-        <a class="nav-item" class="nav-item"><span class="nav-icon">€</span>Cuotas</a>
-        <a routerLink="/socio/actividades" class="nav-item"><span class="nav-icon">✦</span>Actividades</a>
-        <a routerLink="/socio/reservas" class="nav-item"><span class="nav-icon">▣</span>Reservas</a>
-      </nav>
+<div class="min-h-screen flex flex-col lg:flex-row bg-zinc-50">
+  <!-- MENÚ LATERAL (ESCRITORIO) -->
+  <aside class="w-full lg:w-64 bg-gym-black text-white flex flex-col justify-between shrink-0">
+    <div>
+      <!-- Marca -->
+      <div class="px-6 h-16 flex items-center justify-between border-b border-zinc-800">
+        <a routerLink="/socio/dashboard" class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-gym-red rounded-xs flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12" stroke-linecap="square"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-2xl font-extrabold uppercase tracking-tight leading-none block">
+              FIT<span class="text-gym-red">ZONE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-400">Área de socio</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navegación -->
+      <div class="p-4">
+        <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-zinc-500 block mb-2">
+          Mi entrenamiento
+        </span>
+        <nav class="flex lg:flex-col gap-1 overflow-x-auto">
+          <a routerLink="/socio/dashboard"
+             class="px-3 py-2.5 text-sm font-semibold rounded-xs bg-gym-red text-white flex items-center gap-2.5 whitespace-nowrap">
+            <span>⌂</span> Inicio
+          </a>
+          <a routerLink="/socio/actividades"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>✦</span> Clases disponibles
+          </a>
+          <a routerLink="/socio/reservas"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>▣</span> Mis reservas
+          </a>
+          <a routerLink="/socio/mi-ficha"
+             class="px-3 py-2.5 text-sm font-medium rounded-xs text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center gap-2.5 whitespace-nowrap transition-colors">
+            <span>◉</span> Mi ficha
+          </a>
+        </nav>
+      </div>
     </div>
-    <div class="sidebar-bottom"><span class="section-title">CUENTA</span><button type="button" class="logout-button" (click)="cerrarSesion()"><span>↪</span>Cerrar sesión</button></div>
+
+    <!-- Cuenta -->
+    <div class="p-4 border-t border-zinc-800 hidden lg:block">
+      <button
+        type="button"
+        (click)="cerrarSesion()"
+        class="w-full py-2.5 px-3 text-left text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-xs transition-colors cursor-pointer">
+        ↪ Cerrar sesión
+      </button>
+    </div>
   </aside>
 
-  <main class="dashboard-content">
-    <header class="dashboard-header"><div><h2>Sesión Socio</h2><span>FitZone · Área privada</span></div><div class="user-info"><div class="user-avatar">{{ inicialUsuario() }}</div><div class="user-details"><strong>{{ nombreCompleto() }}</strong><span>Usuario</span></div></div></header>
-    <div class="dashboard-body">
-      @if (cargandoPerfil()) { <div class="loading-message">Cargando tu información...</div> }
-      @if (errorPerfil()) { <div class="error-message">{{ errorPerfil() }} <button type="button" (click)="cargarPerfil()">Reintentar</button></div> }
-      @if (perfil(); as datos) {
-        <section class="welcome-section"><div><h1>Hola, {{ nombreCompleto() }} 👋</h1><p>Aquí tienes un resumen de tu actividad en FitZone.</p></div><div class="status-badge" [class.inactive]="socioInactivo()"><span class="status-dot"></span>{{ estadoSocio() }}</div></section>
-        @if (resumen(); as resumen) {
-          <section class="stats-grid">
-            <article class="stat-card"><span class="stat-label">PLAN ACTUAL</span><h2>{{ planActual() }}</h2><p>Tu membresía actual</p></article>
-            <article class="stat-card"><span class="stat-label">CLASES ESTE MES</span><h2>{{ resumen.clasesEsteMes }}</h2><p>Reservas del mes actual</p></article>
-            <article class="stat-card"><span class="stat-label">RESERVAS</span><h2>{{ resumen.reservasFuturas }}</h2><p>Próximas</p></article>
-            <article class="stat-card quota-card"><span class="stat-label">CUOTAS</span><h2>{{ resumen.estadoCuota }}</h2><p>Consulta tu historial →</p></article>
-          </section>
-          <section class="dashboard-grid"><div class="left-column">
-            <section class="dashboard-panel"><h3>Mi próxima actividad</h3>
-              @if (resumen.proximaActividad; as actividad) { <div class="next-activity"><div class="activity-day">{{ diaActividad(actividad.fecha) }}</div><div class="activity-info"><h4>{{ actividad.nombre }}</h4><p>{{ actividad.hora || 'Hora pendiente' }} · {{ actividad.sala || 'Sala pendiente' }}</p><span>Entrenador: {{ actividad.monitor || 'Por asignar' }}</span></div></div> }
-              @else { <p class="empty-message">No tienes actividades próximas.</p> }
-            </section>
-            <section class="dashboard-panel recent-panel"><h3>Actividad reciente</h3><div class="recent-list">
-              @for (actividad of resumen.actividadesRecientes; track actividad.fecha + actividad.nombre) { <div class="recent-row"><span class="recent-date">{{ formatoFecha(actividad.fecha) }}</span><strong>{{ actividad.nombre }}</strong><span class="completed-status">Realizada</span></div> }
-              @empty { <p class="empty-message">Todavía no hay actividad registrada.</p> }
-            </div></section>
-          </div>
-          <div class="right-column"><section class="dashboard-panel quick-panel"><h3>Accesos rápidos</h3><button type="button" class="quick-link"><span>Reservar clase</span><span>+</span></button><button type="button" class="quick-link"><span>Consultar cuotas</span><span>+</span></button><a routerLink="/socio/mi-ficha" class="quick-link"><span>Ver mi ficha</span><span>+</span></a></section></div>
-          </section>
-        } @else if (!cargandoPerfil()) { <p class="empty-message">Cargando el resumen de actividad...</p> }
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Cabecera superior -->
+    <header class="bg-white border-b border-zinc-200 px-6 h-16 flex items-center justify-between">
+      <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        Portal del Socio · FitZone Club
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="text-right hidden sm:block">
+          <div class="text-sm font-bold text-gym-black leading-tight">{{ nombreCompleto() }}</div>
+          <div class="text-[11px] text-zinc-500">Socio del club</div>
+        </div>
+        <div class="w-9 h-9 rounded-xs bg-gym-black text-white font-display font-bold text-lg flex items-center justify-center">
+          {{ inicialUsuario() }}
+        </div>
+        <button
+          type="button"
+          (click)="cerrarSesion()"
+          class="lg:hidden text-xs font-bold uppercase text-gym-red px-2 py-1 border border-zinc-200 rounded-xs">
+          Salir
+        </button>
+      </div>
+    </header>
+
+    <!-- Cuerpo -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      @if (cargandoPerfil()) {
+        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-sm text-zinc-600">
+          Cargando tus datos de socio...
+        </div>
       }
-    </div>
-  </main>
+
+      @if (errorPerfil()) {
+        <div class="bg-red-50 border-l-4 border-gym-red p-4 mb-6 flex items-center justify-between gap-4">
+          <span class="text-sm text-red-800">{{ errorPerfil() }}</span>
+          <button
+            type="button"
+            (click)="cargarPerfil()"
+            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
+            Reintentar
+          </button>
+        </div>
+      }
+
+      @if (perfil(); as datos) {
+        <!-- Bienvenida y estado -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-zinc-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Panel de control</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase text-gym-black mt-0.5">
+              Hola, {{ nombreCompleto() }}
+            </h1>
+            <p class="text-sm text-zinc-600 mt-0.5">
+              Resumen de tu cuota, reservas activas y próximas sesiones.
+            </p>
+          </div>
+
+          <span
+            [class]="socioInactivo()
+              ? 'inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wider bg-red-100 text-red-800 rounded-xs self-start'
+              : 'inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 rounded-xs self-start'">
+            <span [class]="socioInactivo() ? 'w-2 h-2 rounded-full bg-red-600' : 'w-2 h-2 rounded-full bg-emerald-600'"></span>
+            {{ estadoSocio() }}
+          </span>
+        </section>
+
+        @if (resumen(); as resumen) {
+          <!-- 4 Indicadores principales -->
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 tabular-nums">
+            <article class="bg-white border-t-4 border-t-gym-red border border-zinc-200 rounded-xs p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Cuota contratada</span>
+              <div class="font-display text-2xl font-extrabold uppercase text-gym-black mt-1">
+                {{ planActual() }}
+              </div>
+              <p class="text-xs text-zinc-500 mt-1">Modalidad vigente</p>
+            </article>
+
+            <article class="bg-white border border-zinc-200 rounded-xs p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Clases este mes</span>
+              <div class="font-display text-3xl font-extrabold text-gym-black mt-1">
+                {{ resumen.clasesEsteMes }}
+              </div>
+              <p class="text-xs text-zinc-500 mt-1">Asistencias y reservas del mes</p>
+            </article>
+
+            <article class="bg-white border border-zinc-200 rounded-xs p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Reservas próximas</span>
+              <div class="font-display text-3xl font-extrabold text-gym-black mt-1">
+                {{ resumen.reservasFuturas }}
+              </div>
+              <p class="text-xs text-zinc-500 mt-1">Plazas confirmadas</p>
+            </article>
+
+            <article class="bg-white border border-zinc-200 rounded-xs p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Estado de pago</span>
+              <div class="font-display text-2xl font-extrabold uppercase text-gym-black mt-1">
+                {{ resumen.estadoCuota }}
+              </div>
+              <p class="text-xs text-zinc-500 mt-1">Recibo mensual</p>
+            </article>
+          </section>
+
+          <!-- Bloques de detalle -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Columna izquierda: Próxima clase + Historial -->
+            <div class="lg:col-span-8 space-y-6">
+              <!-- Próxima actividad -->
+              <article class="bg-white border border-zinc-200 rounded-xs p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="font-display text-2xl font-bold uppercase text-gym-black">
+                    Tu próxima clase reservada
+                  </h2>
+                  <a routerLink="/socio/reservas" class="text-xs font-bold uppercase text-gym-red hover:underline">
+                    Ver todas →
+                  </a>
+                </div>
+
+                @if (resumen.proximaActividad; as actividad) {
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-zinc-50 border border-zinc-200 rounded-xs">
+                    <div class="flex items-center gap-4">
+                      <div class="px-3.5 py-2.5 bg-gym-black text-white text-center rounded-xs shrink-0 tabular-nums">
+                        <span class="text-[11px] font-bold uppercase tracking-wider block text-gym-red">Fecha</span>
+                        <span class="font-display text-xl font-extrabold uppercase">{{ diaActividad(actividad.fecha) }}</span>
+                      </div>
+                      <div>
+                        <h3 class="font-display text-2xl font-bold uppercase text-gym-black">
+                          {{ actividad.nombre }}
+                        </h3>
+                        <p class="text-sm text-zinc-600 tabular-nums">
+                          {{ actividad.hora || 'Hora pendiente' }} · {{ actividad.sala || 'Sala por confirmar' }}
+                        </p>
+                        <p class="text-xs text-zinc-500 mt-0.5">
+                          Monitor: <strong class="text-zinc-700">{{ actividad.monitor || 'Por asignar' }}</strong>
+                        </p>
+                      </div>
+                    </div>
+
+                    <a routerLink="/socio/reservas"
+                       class="px-4 py-2 text-xs font-bold uppercase tracking-wider border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs text-center transition-colors">
+                      Gestionar
+                    </a>
+                  </div>
+                } @else {
+                  <div class="p-6 bg-zinc-50 border border-dashed border-zinc-300 rounded-xs text-center">
+                    <p class="text-sm text-zinc-600 mb-3">No tienes ninguna clase reservada próximamente.</p>
+                    <a routerLink="/socio/actividades"
+                       class="inline-block px-4 py-2 bg-gym-red hover:bg-gym-red-dark text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors">
+                      Reservar plaza ahora
+                    </a>
+                  </div>
+                }
+              </article>
+
+              <!-- Actividad reciente -->
+              <article class="bg-white border border-zinc-200 rounded-xs p-6">
+                <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-4">
+                  Últimas sesiones realizadas
+                </h2>
+
+                @if (resumen.actividadesRecientes.length > 0) {
+                  <div class="divide-y divide-zinc-200 border-t border-b border-zinc-200">
+                    @for (actividad of resumen.actividadesRecientes; track actividad.fecha + actividad.nombre) {
+                      <div class="py-3 flex items-center justify-between gap-4 text-sm">
+                        <div class="flex items-center gap-3">
+                          <span class="text-xs font-bold uppercase px-2 py-0.5 bg-zinc-100 text-zinc-700 rounded-xs tabular-nums">
+                            {{ formatoFecha(actividad.fecha) }}
+                          </span>
+                          <strong class="text-gym-black">{{ actividad.nombre }}</strong>
+                        </div>
+                        <span class="text-xs font-semibold text-emerald-700">Completada</span>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <p class="text-sm text-zinc-500">Todavía no hay sesiones anteriores registradas en tu historial.</p>
+                }
+              </article>
+            </div>
+
+            <!-- Columna derecha: Accesos directos -->
+            <div class="lg:col-span-4 space-y-6">
+              <article class="bg-white border border-zinc-200 rounded-xs p-6">
+                <h2 class="font-display text-2xl font-bold uppercase text-gym-black mb-4">
+                  Accesos rápidos
+                </h2>
+                <div class="space-y-2.5">
+                  <a routerLink="/socio/actividades"
+                     class="w-full py-3 px-4 bg-gym-red hover:bg-gym-red-dark text-white text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors">
+                    <span>Reservar nueva clase</span>
+                    <span>→</span>
+                  </a>
+                  <a routerLink="/socio/reservas"
+                     class="w-full py-3 px-4 bg-gym-black hover:bg-zinc-800 text-white text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors">
+                    <span>Ver mis reservas</span>
+                    <span>→</span>
+                  </a>
+                  <a routerLink="/socio/mi-ficha"
+                     class="w-full py-3 px-4 bg-white border border-zinc-300 hover:border-gym-black text-gym-black text-xs font-bold uppercase tracking-wider rounded-xs flex items-center justify-between transition-colors">
+                    <span>Consultar mi ficha</span>
+                    <span>→</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="bg-gym-black text-white rounded-xs p-6">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-gym-red">Horario del club</span>
+                <h3 class="font-display text-xl font-bold uppercase mt-1 mb-3">Apertura de sala</h3>
+                <div class="space-y-1.5 text-xs text-zinc-300 tabular-nums">
+                  <div class="flex justify-between">
+                    <span>Lunes a Viernes</span>
+                    <strong class="text-white">06:30 – 23:00</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Sábados y Domingos</span>
+                    <strong class="text-white">08:00 – 21:00</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        }
+      }
+    </main>
+  </div>
 </div>

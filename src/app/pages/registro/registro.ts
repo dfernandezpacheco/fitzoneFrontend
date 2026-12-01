@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -14,6 +14,10 @@ import { AuthService, PlanRegistro } from '../../services/auth';
   styleUrl: '../login/login.css'
 })
 export class RegistroComponent implements OnInit {
+  private auth = inject(AuthService);
+  private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
+
   dni = '';
   nombreCompleto = '';
   correo = '';
@@ -27,12 +31,23 @@ export class RegistroComponent implements OnInit {
   cargando = false;
   cargandoPlanes = true;
 
-  constructor(private auth: AuthService, private router: Router) {}
-
   ngOnInit(): void {
     this.auth.obtenerPlanes().subscribe({
-      next: planes => { this.planes = planes; this.cargandoPlanes = false; },
-      error: () => { this.error = 'No se pudieron cargar los planes.'; this.cargandoPlanes = false; }
+      next: planes => {
+        this.planes = planes;
+        if (planes.length > 0 && this.planId === null) {
+          this.planId = planes[0].id;
+        }
+        this.cargandoPlanes = false;
+        this.cdr.markForCheck();
+      },
+      error: (e: HttpErrorResponse) => {
+        this.error = e.status === 0
+          ? 'No se puede conectar con el servidor (puerto 8081). Comprueba que Spring Boot está arrancado.'
+          : 'No se pudieron cargar los planes disponibles.';
+        this.cargandoPlanes = false;
+        this.cdr.markForCheck();
+      }
     });
   }
 
@@ -50,7 +65,10 @@ export class RegistroComponent implements OnInit {
       this.error = 'Selecciona un plan.';
       return;
     }
+
     this.cargando = true;
+    this.cdr.markForCheck();
+
     this.auth.registrar({
       dni: this.dni.trim().toUpperCase(),
       nombreCompleto: this.nombreCompleto.trim(),
@@ -60,7 +78,12 @@ export class RegistroComponent implements OnInit {
       contrasena: this.contrasena,
       confirmarContrasena: this.confirmarContrasena,
       planId: this.planId
-    }).pipe(finalize(() => this.cargando = false)).subscribe({
+    }).pipe(
+      finalize(() => {
+        this.cargando = false;
+        this.cdr.markForCheck();
+      })
+    ).subscribe({
       next: sesion => {
         sessionStorage.setItem('token', sesion.token);
         sessionStorage.setItem('usuario', sesion.usuario);
@@ -71,6 +94,7 @@ export class RegistroComponent implements OnInit {
       error: (e: HttpErrorResponse) => {
         this.error = e.error?.detail || e.error?.message ||
           (e.status === 0 ? 'No se puede conectar con el servidor.' : 'No se pudo crear la cuenta. Revisa los datos.');
+        this.cdr.markForCheck();
       }
     });
   }

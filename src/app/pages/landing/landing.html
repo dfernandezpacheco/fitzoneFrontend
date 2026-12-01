@@ -1,244 +1,288 @@
-<div class="bg-[#0B0F17] min-h-screen text-white pt-20">
+<!-- 1. HERO PRINCIPAL DE GIMNASIO -->
+<section class="relative bg-gym-black text-white overflow-hidden">
+  <img
+    src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=80"
+    alt="Sala principal de musculación FitZone"
+    class="absolute inset-0 w-full h-full object-cover object-center opacity-40"
+  />
+  <div class="absolute inset-0 bg-gradient-to-r from-gym-black via-gym-black/85 to-transparent"></div>
 
-  <!-- HERO SECTION -->
-  <section class="relative py-24 px-6 overflow-hidden">
-    <!-- Fondo decorativo -->
-    <div class="absolute inset-0 bg-gradient-to-b from-[#2563EB]/10 to-transparent pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 bg-gym-red text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-xs mb-5">
+        Sin compromiso de permanencia
+      </div>
 
-    <div class="max-w-4xl mx-auto text-center relative z-10">
-      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-xs font-semibold uppercase tracking-wider mb-6 border border-[#2563EB]/20">
-        <i class="fa-solid fa-bolt text-xs"></i> Tu momento es ahora
-      </span>
-      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-        Descubre la clase perfecta para tu <br class="hidden sm:inline" /> estilo de entrenamiento
+      <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.95] tracking-tight mb-5">
+        ENTRENA A TU RITMO.<br>
+        <span class="text-gym-red">TODO EN UN MISMO CLUB.</span>
       </h1>
-      <p class="text-[#94A3B8] text-lg md:text-xl max-w-2xl mx-auto mb-8">
-        Ofrecemos opciones de entrenamiento para cada objetivo: desde perder peso hasta ganar masa muscular o simplemente mantenerte en forma.
+
+      <p class="text-base sm:text-lg text-zinc-200 leading-relaxed mb-8 max-w-xl">
+        Más de 1.800 m² de sala de musculación, zona de peso libre, cardio de última generación y clases dirigidas incluidas en tu cuota mensual.
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="#" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold px-8 py-3.5 rounded-lg transition-all shadow-lg shadow-[#2563EB]/25">
-          Comenzar Ya
+
+      <div class="flex flex-wrap items-center gap-3.5">
+        <a routerLink="/registro"
+           class="px-7 py-3.5 bg-gym-red hover:bg-gym-red-dark text-white font-bold uppercase tracking-wide text-sm rounded-xs transition-colors">
+          Inscribirme ahora
         </a>
-        <a href="#" class="border border-[#1E293B] hover:bg-[#131A29] text-white font-semibold px-8 py-3.5 rounded-lg transition-all">
-          Ver Servicios
+        <a routerLink="/membresia"
+           class="px-7 py-3.5 bg-white hover:bg-zinc-100 text-gym-black font-bold uppercase tracking-wide text-sm rounded-xs transition-colors">
+          Ver tarifas desde 24,90€
         </a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/15 max-w-lg tabular-nums">
+        <div>
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">1.800 m²</div>
+          <div class="text-xs text-zinc-300 mt-0.5">De instalaciones</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">+90</div>
+          <div class="text-xs text-zinc-300 mt-0.5">Clases semanales</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">0 €</div>
+          <div class="text-xs text-zinc-300 mt-0.5">Gastos de matrícula</div>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- STATS SECTION -->
-  <section class="py-12 border-y border-[#1E293B] bg-[#131A29]/30">
-    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<!-- 2. ZONAS DEL GIMNASIO -->
+<section class="py-16 sm:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
       <div>
-        <p class="text-3xl md:text-4xl font-extrabold text-white mb-1">24/7</p>
-        <p class="text-xs text-[#94A3B8] uppercase tracking-wider font-semibold">Acceso Total</p>
+        <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Instalaciones</span>
+        <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-gym-black mt-1">
+          Cuatro zonas diseñadas para entrenar sin esperas
+        </h2>
       </div>
-      <div>
-        <p class="text-3xl md:text-4xl font-extrabold text-[#2563EB] mb-1">120+</p>
-        <p class="text-xs text-[#94A3B8] uppercase tracking-wider font-semibold">Maquinarias</p>
-      </div>
-      <div>
-        <p class="text-3xl md:text-4xl font-extrabold text-white mb-1">30+</p>
-        <p class="text-xs text-[#94A3B8] uppercase tracking-wider font-semibold">Instructores</p>
-      </div>
-      <div>
-        <p class="text-3xl md:text-4xl font-extrabold text-white mb-1">0</p>
-        <p class="text-xs text-[#94A3B8] uppercase tracking-wider font-semibold">Excusas</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ENTRENAMIENTO PARA CADA OBJETIVO -->
-  <section class="py-20 px-6 max-w-7xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <h2 class="text-3xl font-bold mb-4">Entrenamiento para cada objetivo</h2>
-      <p class="text-[#94A3B8]">Encuentra el programa ideal según lo que quieras lograr, con la orientación adecuada para ti.</p>
+      <a routerLink="/clases" class="text-sm font-bold text-gym-black hover:text-gym-red underline underline-offset-4">
+        Explorar todas las actividades →
+      </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Card 1 -->
-      <div class="bg-[#131A29] border border-[#1E293B] hover:border-[#2563EB]/50 p-8 rounded-2xl transition-all group">
-        <div class="w-12 h-12 bg-[#2563EB]/10 text-[#2563EB] rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#2563EB] group-hover:text-white transition-all">
-          <i class="fa-solid fa-[#dumbbell] text-xl"></i>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="border border-zinc-200 rounded-xs overflow-hidden bg-white flex flex-col">
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=80"
+             alt="Peso libre y musculación" class="h-48 w-full object-cover" />
+        <div class="p-5 flex-1 flex flex-col">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Zona 01</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-gym-black mt-0.5 mb-2">Peso Libre y Fuerza</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            Mancuernas hasta 50 kg, 6 racks de sentadilla, bancos olímpicos y máquinas de placas guiadas.
+          </p>
         </div>
-        <h3 class="text-xl font-bold mb-3">Entrenamiento de Fuerza</h3>
-        <p class="text-[#94A3B8] text-sm leading-relaxed mb-6">
-          Equipamiento de alta gama para musculación, hipertrofia y fuerza. Diseñado para todos los niveles.
-        </p>
-        <a href="#" class="text-[#2563EB] text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
-          Saber más <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
-      </div>
+      </article>
 
-      <!-- Card 2 -->
-      <div class="bg-[#131A29] border border-[#1E293B] hover:border-[#2563EB]/50 p-8 rounded-2xl transition-all group">
-        <div class="w-12 h-12 bg-[#2563EB]/10 text-[#2563EB] rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#2563EB] group-hover:text-white transition-all">
-          <i class="fa-solid fa-heart-pulse text-xl"></i>
+      <article class="border border-zinc-200 rounded-xs overflow-hidden bg-white flex flex-col">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80"
+             alt="Sala de clases colectivas" class="h-48 w-full object-cover" />
+        <div class="p-5 flex-1 flex flex-col">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Zona 02</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-gym-black mt-0.5 mb-2">Salas Colectivas</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            Dos salas climatizadas con sonido profesional para Body Pump, Zumba, Pilates, GAP y Yoga.
+          </p>
         </div>
-        <h3 class="text-xl font-bold mb-3">Equipamiento de Última Generación</h3>
-        <p class="text-[#94A3B8] text-sm leading-relaxed mb-6">
-          Zonas de cardio, máquinas digitales y monitoreo en tiempo real para optimizar tu rendimiento.
-        </p>
-        <a href="#" class="text-[#2563EB] text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
-          Conocer áreas <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
-      </div>
+      </article>
 
-      <!-- Card 3 -->
-      <div class="bg-[#131A29] border border-[#1E293B] hover:border-[#2563EB]/50 p-8 rounded-2xl transition-all group">
-        <div class="w-12 h-12 bg-[#2563EB]/10 text-[#2563EB] rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#2563EB] group-hover:text-white transition-all">
-          <i class="fa-solid fa-users text-xl"></i>
+      <article class="border border-zinc-200 rounded-xs overflow-hidden bg-white flex flex-col">
+        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
+             alt="Zona funcional y cross training" class="h-48 w-full object-cover" />
+        <div class="p-5 flex-1 flex flex-col">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Zona 03</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-gym-black mt-0.5 mb-2">Box Funcional</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            Jaula de calistenia, trineo de arrastre, kettlebells, cajones pliométricos y remos Concept2.
+          </p>
         </div>
-        <h3 class="text-xl font-bold mb-3">Clases Dirigidas</h3>
-        <p class="text-[#94A3B8] text-sm leading-relaxed mb-6">
-          Spinning, HIIT, Yoga, Pilates y más. Entrena en grupo con la guía de un instructor certificado.
-        </p>
-        <a href="#" class="text-[#2563EB] text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
-          Ver horarios <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
-      </div>
+      </article>
 
-      <!-- Card 4 -->
-      <div class="bg-[#131A29] border border-[#1E293B] hover:border-[#2563EB]/50 p-8 rounded-2xl transition-all group">
-        <div class="w-12 h-12 bg-[#2563EB]/10 text-[#2563EB] rounded-xl flex items-center justify-center mb-6 group-hover:bg-[#2563EB] group-hover:text-white transition-all">
-          <i class="fa-solid fa-user-ninja text-xl"></i>
+      <article class="border border-zinc-200 rounded-xs overflow-hidden bg-white flex flex-col">
+        <img src="https://images.unsplash.com/photo-1591311630200-ffa9120a540f?auto=format&fit=crop&w=800&q=80"
+             alt="Sala de ciclo indoor" class="h-48 w-full object-cover" />
+        <div class="p-5 flex-1 flex flex-col">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Zona 04</span>
+          <h3 class="font-display text-2xl font-bold uppercase text-gym-black mt-0.5 mb-2">Ciclo Indoor & Cardio</h3>
+          <p class="text-sm text-zinc-600 leading-relaxed">
+            35 bicicletas de ciclo indoor con potenciómetro, cintas de correr, elípticas y escaladoras.
+          </p>
         </div>
-        <h3 class="text-xl font-bold mb-3">Entrenamiento Personal</h3>
-        <p class="text-[#94A3B8] text-sm leading-relaxed mb-6">
-          Planes 1 a 1 adaptados a tus metas específicas con seguimiento constante y nutrición.
-        </p>
-        <a href="#" class="text-[#2563EB] text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">
-          Ver planes <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
-      </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- INSTALACIONES / NUESTROS ESPACIOS -->
-  <section class="py-20 px-6 max-w-7xl mx-auto border-t border-[#1E293B]">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <div class="rounded-2xl overflow-hidden border border-[#1E293B]">
-        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000&auto=format&fit=crop" alt="Instalaciones FitZone" class="w-full h-[380px] object-cover" />
-      </div>
-      <div>
-        <span class="text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-2 block">Nuestras Instalaciones</span>
-        <h2 class="text-3xl font-bold mb-6">Espacios diseñados para entrenar con intensidad</h2>
-        <p class="text-[#94A3B8] mb-8 leading-relaxed">
-          En FitZone nos enfocamos en brindarte la mejor experiencia con espacios amplios, ventilados y equipados con tecnología moderna para potenciar tus entrenamientos diarios.
-        </p>
-        <ul class="space-y-4 text-sm text-[#94A3B8]">
-          <li class="flex items-center gap-3">
-            <i class="fa-solid fa-circle-check text-[#2563EB] text-lg"></i>
-            Áreas diferenciadas para peso libre, máquinas y cardio.
-          </li>
-          <li class="flex items-center gap-3">
-            <i class="fa-solid fa-circle-check text-[#2563EB] text-lg"></i>
-            Vestuarios modernos con duchas y lockers individuales.
-          </li>
-          <li class="flex items-center gap-3">
-            <i class="fa-solid fa-circle-check text-[#2563EB] text-lg"></i>
-            Zona de suplementación y descanso para la post-rutina.
-          </li>
+<!-- 3. BLOQUE DE TARIFAS CLARAS -->
+<section class="py-16 sm:py-20 bg-zinc-100 border-y border-zinc-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Tarifas transparentes</span>
+      <h2 class="font-display text-4xl sm:text-5xl font-extrabold uppercase text-gym-black mt-1">
+        Elige tu cuota sin letra pequeña
+      </h2>
+      <p class="text-sm sm:text-base text-zinc-600 mt-2">
+        Cambia de modalidad o date de baja cuando quieras desde tu área de socio antes del día 25 de cada mes.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto items-stretch">
+      <div class="bg-white border border-zinc-200 rounded-xs p-7 flex flex-col">
+        <div class="mb-5">
+          <h3 class="font-display text-2xl font-bold uppercase text-gym-black">Cuota Sala</h3>
+          <p class="text-xs text-zinc-500 mt-1">Ideal si entrenas por libre en sala fitness</p>
+        </div>
+        <div class="mb-6 pb-6 border-b border-zinc-200 tabular-nums">
+          <span class="font-display text-5xl font-extrabold text-gym-black">24,90 €</span>
+          <span class="text-sm text-zinc-500"> / mes</span>
+        </div>
+        <ul class="space-y-3 text-sm text-zinc-700 mb-8 flex-1">
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Acceso ilimitado a sala de musculación y cardio</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Vestuarios con duchas y taquillas de uso diario</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Valoración física inicial con monitor</li>
+          <li class="flex items-start gap-2.5 text-zinc-400"><span>—</span> Clases colectivas dirigidas</li>
         </ul>
+        <a routerLink="/registro"
+           class="w-full py-3 text-center text-sm font-bold uppercase tracking-wide border-2 border-gym-black text-gym-black hover:bg-gym-black hover:text-white rounded-xs transition-colors">
+          Elegir Cuota Sala
+        </a>
+      </div>
+
+      <div class="bg-white border-2 border-gym-red rounded-xs p-7 flex flex-col relative shadow-sm">
+        <div class="bg-gym-red text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-xs self-start mb-4">
+          Más elegida por los socios
+        </div>
+        <div class="mb-5">
+          <h3 class="font-display text-2xl font-bold uppercase text-gym-black">Cuota Total</h3>
+          <p class="text-xs text-zinc-500 mt-1">Sala completa + todas las clases colectivas</p>
+        </div>
+        <div class="mb-6 pb-6 border-b border-zinc-200 tabular-nums">
+          <span class="font-display text-5xl font-extrabold text-gym-black">34,90 €</span>
+          <span class="text-sm text-zinc-500"> / mes</span>
+        </div>
+        <ul class="space-y-3 text-sm text-zinc-700 mb-8 flex-1">
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Todo lo incluido en Cuota Sala</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> <strong>Clases colectivas ilimitadas</strong> (Ciclo, Pump, Pilates, HIIT)</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Reserva online con 48h de antelación</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> 2 pases de invitado al mes para venir con un amigo</li>
+        </ul>
+        <a routerLink="/registro"
+           class="w-full py-3 text-center text-sm font-bold uppercase tracking-wide bg-gym-red hover:bg-gym-red-dark text-white rounded-xs transition-colors">
+          Apuntarme a Cuota Total
+        </a>
+      </div>
+
+      <div class="bg-white border border-zinc-200 rounded-xs p-7 flex flex-col">
+        <div class="mb-5">
+          <h3 class="font-display text-2xl font-bold uppercase text-gym-black">Cuota Pro + Coach</h3>
+          <p class="text-xs text-zinc-500 mt-1">Seguimiento mensual y servicios extra</p>
+        </div>
+        <div class="mb-6 pb-6 border-b border-zinc-200 tabular-nums">
+          <span class="font-display text-5xl font-extrabold text-gym-black">54,90 €</span>
+          <span class="text-sm text-zinc-500"> / mes</span>
+        </div>
+        <ul class="space-y-3 text-sm text-zinc-700 mb-8 flex-1">
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Todo lo incluido en Cuota Total</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> 1 sesión mensual de entrenamiento personal + rutina</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Estudio de composición corporal (InBody) mensual</li>
+          <li class="flex items-start gap-2.5"><span class="text-gym-red font-bold">✓</span> Servicio de toalla en cada visita</li>
+        </ul>
+        <a routerLink="/registro"
+           class="w-full py-3 text-center text-sm font-bold uppercase tracking-wide border-2 border-gym-black text-gym-black hover:bg-gym-black hover:text-white rounded-xs transition-colors">
+          Elegir Cuota Pro
+        </a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- TESTIMONIOS -->
-  <section class="py-20 px-6 max-w-7xl mx-auto border-t border-[#1E293B]">
-    <div class="text-center max-w-2xl mx-auto mb-16">
-      <span class="text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-2 block">Testimonios</span>
-      <h2 class="text-3xl font-bold mb-4">Resultados que hablan por sí mismos</h2>
-      <p class="text-[#94A3B8]">Conoce las opiniones de nuestros miembros y cómo han logrado sus objetivos en FitZone.</p>
-    </div>
+<!-- 4. HORARIOS, UBICACIÓN Y PREGUNTAS FRECUENTES -->
+<section id="horarios" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5">
+      <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Dónde estamos</span>
+      <h2 class="font-display text-4xl font-extrabold uppercase text-gym-black mt-1 mb-4">
+        Ven a conocer el club
+      </h2>
+      <p class="text-sm text-zinc-600 leading-relaxed mb-6">
+        Estamos en pleno barrio con parking gratuito de 2 horas para socios y parada de metro a 150 metros. Pásate por recepción sin cita previa y te enseñamos las salas.
+      </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-[#131A29] border border-[#1E293B] p-6 rounded-2xl">
-        <p class="text-[#94A3B8] text-sm leading-relaxed mb-6">
-          "El ambiente es insuperable. Las instalaciones siempre impecables y los entrenadores realmente se preocupan por tus avances."
-        </p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#2563EB]/20 flex items-center justify-center text-[#2563EB] font-bold">
-            AR
+      <div class="border border-zinc-200 rounded-xs p-5 bg-zinc-50 space-y-4 text-sm">
+        <div>
+          <div class="text-xs font-bold uppercase text-zinc-500">Dirección</div>
+          <div class="font-semibold text-gym-black mt-0.5">Calle Estrella Canopus, 14 · 41015 Sevilla</div>
+        </div>
+        <div class="border-t border-zinc-200 pt-3">
+          <div class="text-xs font-bold uppercase text-zinc-500 mb-1.5">Horario de apertura</div>
+          <div class="flex justify-between py-1 tabular-nums">
+            <span class="text-zinc-600">Lunes a Viernes</span>
+            <span class="font-semibold text-gym-black">06:30 – 23:00</span>
           </div>
-          <div>
-            <p class="text-sm font-bold text-white">Alejandro Ruiz</p>
-            <p class="text-xs text-[#94A3B8]">Miembro desde 2022</p>
+          <div class="flex justify-between py-1 tabular-nums">
+            <span class="text-zinc-600">Sábados, Domingos y Festivos</span>
+            <span class="font-semibold text-gym-black">08:00 – 21:00</span>
           </div>
         </div>
-      </div>
-
-      <div class="bg-[#131A29] border border-[#1E293B] p-6 rounded-2xl">
-        <p class="text-[#94A3B8] text-sm leading-relaxed mb-6">
-          "Las clases grupales me ayudaron a retomar la disciplina. Los horarios son súper flexibles para quienes trabajamos."
-        </p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#2563EB]/20 flex items-center justify-center text-[#2563EB] font-bold">
-            SG
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">Sofia Gómez</p>
-            <p class="text-xs text-[#94A3B8]">Miembro desde 2023</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-[#131A29] border border-[#1E293B] p-6 rounded-2xl">
-        <p class="text-[#94A3B8] text-sm leading-relaxed mb-6">
-          "El entrenamiento personal cambió mi forma de entrenar. Logré ver resultados en menos de 3 meses."
-        </p>
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full bg-[#2563EB]/20 flex items-center justify-center text-[#2563EB] font-bold">
-            MM
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">Marco Molina</p>
-            <p class="text-xs text-[#94A3B8]">Miembro desde 2021</p>
-          </div>
+        <div class="border-t border-zinc-200 pt-3">
+          <div class="text-xs font-bold uppercase text-zinc-500">Contacto directo</div>
+          <div class="font-semibold text-gym-black mt-0.5 tabular-nums">900 123 456 · recepcion&#64;fitzone.es</div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- PREGUNTAS FRECUENTES (FAQ) -->
-  <section class="py-20 px-6 max-w-4xl mx-auto border-t border-[#1E293B]">
-    <div class="text-center mb-12">
-      <span class="text-[#2563EB] text-xs font-bold uppercase tracking-wider mb-2 block">Preguntas Frecuentes</span>
-      <h2 class="text-3xl font-bold">Preguntas sobre FitZone</h2>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-wider text-gym-red">Dudas habituales</span>
+      <h2 class="font-display text-4xl font-extrabold uppercase text-gym-black mt-1 mb-6">
+        Preguntas frecuentes
+      </h2>
+
+      <div class="divide-y divide-zinc-200 border-y border-zinc-200">
+        <details class="py-4 group" open>
+          <summary class="flex items-center justify-between font-semibold text-gym-black cursor-pointer list-none">
+            <span>¿Tenéis compromiso de permanencia?</span>
+            <span class="text-gym-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed">
+            No. Todas nuestras cuotas son mensuales y sin permanencia. Si quieres darte de baja o pausar tu cuota, solo tienes que avisar en recepción o desde tu perfil antes del día 25 del mes en curso.
+          </p>
+        </details>
+
+        <details class="py-4 group">
+          <summary class="flex items-center justify-between font-semibold text-gym-black cursor-pointer list-none">
+            <span>¿Cómo reservo plaza en las clases colectivas?</span>
+            <span class="text-gym-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed">
+            Una vez dado de alta, accedes con tu usuario y contraseña al Área de Socios. Desde el apartado «Actividades» puedes reservar plaza hasta 48 horas antes del inicio de cada sesión.
+          </p>
+        </details>
+
+        <details class="py-4 group">
+          <summary class="flex items-center justify-between font-semibold text-gym-black cursor-pointer list-none">
+            <span>¿Qué necesito traer el primer día?</span>
+            <span class="text-gym-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed">
+            Ropa deportiva, calzado limpio de uso exclusivo interior, toalla de entrenamiento y un candado pequeño para las taquillas de uso diario (también vendemos candados en recepción).
+          </p>
+        </details>
+
+        <details class="py-4 group">
+          <summary class="flex items-center justify-between font-semibold text-gym-black cursor-pointer list-none">
+            <span>¿Puedo probar el gimnasio antes de apuntarme?</span>
+            <span class="text-gym-red font-bold text-lg group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="text-sm text-zinc-600 mt-2.5 leading-relaxed">
+            Sí, puedes solicitar un pase de día gratuito presentando tu DNI en recepción en horario de atención al público.
+          </p>
+        </details>
+      </div>
     </div>
-
-    <div class="space-y-4">
-      <details class="bg-[#131A29] border border-[#1E293B] rounded-xl p-5 group [&_summary::-webkit-details-marker]:hidden">
-        <summary class="flex items-center justify-between font-semibold cursor-pointer text-white">
-          <span>¿Cuáles son los horarios de atención?</span>
-          <i class="fa-solid fa-chevron-down text-[#94A3B8] group-open:rotate-180 transition-transform"></i>
-        </summary>
-        <p class="mt-4 text-sm text-[#94A3B8] leading-relaxed">
-          Nuestras instalaciones principales están abiertas 24/7. Las clases dirigidas se imparten de lunes a sábado en diversos horarios.
-        </p>
-      </details>
-
-      <details class="bg-[#131A29] border border-[#1E293B] rounded-xl p-5 group [&_summary::-webkit-details-marker]:hidden">
-        <summary class="flex items-center justify-between font-semibold cursor-pointer text-white">
-          <span>¿Incluyen los planes entrenamiento personal?</span>
-          <p class="hidden">a</p>
-          <i class="fa-solid fa-chevron-down text-[#94A3B8] group-open:rotate-180 transition-transform"></i>
-        </summary>
-        <p class="mt-4 text-sm text-[#94A3B8] leading-relaxed">
-          Los planes Premium y Pro incluyen sesiones grupales e individuales. En la membresía básica cuentas con asesoría inicial.
-        </p>
-      </details>
-
-      <details class="bg-[#131A29] border border-[#1E293B] rounded-xl p-5 group [&_summary::-webkit-details-marker]:hidden">
-        <summary class="flex items-center justify-between font-semibold cursor-pointer text-white">
-          <span>¿Puedo ofrecer clases grupales en mi membresía?</span>
-          <i class="fa-solid fa-chevron-down text-[#94A3B8] group-open:rotate-180 transition-transform"></i>
-        </summary>
-        <p class="mt-4 text-sm text-[#94A3B8] leading-relaxed">
-          Sí, todas las membresías activas tienen acceso ilimitado a reservar cualquiera de las clases grupales disponibles en la app.
-        </p>
-      </details>
-    </div>
-  </section>
-
-</div>
+  </div>
+</section>
