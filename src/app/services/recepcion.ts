@@ -75,6 +75,7 @@ export interface ResumenCuotasRecepcion {
   cuotasPendientes: number;
   cuotasCanceladas: number;
 }
+
 export interface MonitorRecepcion {
   id: number;
   nombre: string;
@@ -132,128 +133,63 @@ export interface ReservaListadoRecepcion {
   providedIn: 'root'
 })
 export class RecepcionService {
-
-  private apiUrl = 'http://localhost:8081/recepcion';
-  private sociosUrl = 'http://localhost:8081/socios';
-  private planesUrl = 'http://localhost:8081/planes';
+  private baseUrl = 'http://localhost:8081';
 
   constructor(private http: HttpClient) {}
 
-  // DASHBOARD
-
   obtenerResumen(): Observable<RecepcionResumen> {
-    return this.http.get<RecepcionResumen>(
-      `${this.apiUrl}/resumen`
-    );
+    return this.http.get<RecepcionResumen>(`${this.baseUrl}/recepcion/resumen`);
   }
 
-  // SOCIOS
-
-  listarSocios(
-    pagina: number = 0,
-    tamanio: number = 20
-  ): Observable<PaginaSociosRecepcion> {
-
-    return this.http.get<PaginaSociosRecepcion>(
-      `${this.sociosUrl}?page=${pagina}&size=${tamanio}`
-    );
+  listarSocios(pagina = 0, tamanio = 20): Observable<PaginaSociosRecepcion> {
+    return this.http.get<PaginaSociosRecepcion>(`${this.baseUrl}/socios?page=${pagina}&size=${tamanio}`);
   }
 
   listarPlanes(): Observable<PlanRecepcion[]> {
-    return this.http.get<PlanRecepcion[]>(this.planesUrl);
+    return this.http.get<PlanRecepcion[]>(`${this.baseUrl}/planes`);
   }
 
-  crearSocio(
-    datos: CrearSocioRecepcion
-  ): Observable<SocioRecepcion> {
-
-    return this.http.post<SocioRecepcion>(
-      this.sociosUrl,
-      datos
-    );
+  crearSocio(datos: CrearSocioRecepcion): Observable<SocioRecepcion> {
+    return this.http.post<SocioRecepcion>(`${this.baseUrl}/socios`, datos);
   }
 
-  // CUOTAS
-
-  listarCuotas(
-    pagina: number = 0,
-    tamanio: number = 20
-  ): Observable<PaginaCuotasRecepcion> {
-
-    return this.http.get<PaginaCuotasRecepcion>(
-      `${this.apiUrl}/cuotas?page=${pagina}&size=${tamanio}`
-    );
+  listarCuotas(pagina = 0, tamanio = 20): Observable<PaginaCuotasRecepcion> {
+    return this.http.get<PaginaCuotasRecepcion>(`${this.baseUrl}/recepcion/cuotas?page=${pagina}&size=${tamanio}`);
   }
 
   obtenerResumenCuotas(): Observable<ResumenCuotasRecepcion> {
-
-    return this.http.get<ResumenCuotasRecepcion>(
-      `${this.apiUrl}/cuotas/resumen`
-    );
+    return this.http.get<ResumenCuotasRecepcion>(`${this.baseUrl}/recepcion/cuotas/resumen`);
   }
 
   registrarPago(id: number): Observable<CuotaRecepcion> {
-
-    return this.http.patch<CuotaRecepcion>(
-      `${this.apiUrl}/cuotas/${id}/pagar`,
-      null
-    );
+    return this.http.patch<CuotaRecepcion>(`${this.baseUrl}/recepcion/cuotas/${id}/pagar`, null);
   }
 
   listarTurnos(fecha: string): Observable<TurnoRecepcion[]> {
-
-    return this.http.get<TurnoRecepcion[]>(
-      `${this.apiUrl}/turnos?fecha=${fecha}`
-    );
-
+    return this.http.get<TurnoRecepcion[]>(`${this.baseUrl}/recepcion/turnos?fecha=${fecha}`);
   }
 
   listarMonitores(): Observable<MonitorRecepcion[]> {
-
-    return this.http.get<MonitorRecepcion[]>(
-      `${this.apiUrl}/turnos/monitores`
-    );
-
+    return this.http.get<MonitorRecepcion[]>(`${this.baseUrl}/recepcion/turnos/monitores`);
   }
 
-  crearTurno(
-    datos: CrearTurnoRecepcion
-  ): Observable<TurnoRecepcion> {
-
-    return this.http.post<TurnoRecepcion>(
-      `${this.apiUrl}/turnos`,
-      datos
-    );
-
+  crearTurno(datos: CrearTurnoRecepcion): Observable<TurnoRecepcion> {
+    return this.http.post<TurnoRecepcion>(`${this.baseUrl}/recepcion/turnos`, datos);
   }
 
-  listarReservasActividad(actividadId: number) {
-    return this.http.get<ReservaRecepcion[]>(
-      `${this.apiUrl}/turnos/${actividadId}/reservas`
-    );
+  listarReservasActividad(actividadId: number): Observable<ReservaRecepcion[]> {
+    return this.http.get<ReservaRecepcion[]>(`${this.baseUrl}/recepcion/turnos/${actividadId}/reservas`);
   }
 
   listarReservas(desde: string, hasta: string): Observable<ReservaListadoRecepcion[]> {
-    return this.http.get<ReservaListadoRecepcion[]>(
-      `${this.apiUrl}/reservas?desde=${desde}&hasta=${hasta}`
-    );
+    return this.http.get<ReservaListadoRecepcion[]>(`${this.baseUrl}/recepcion/reservas?desde=${desde}&hasta=${hasta}`);
   }
 
-  actualizarAsistencia(actividadId: number, reservaId: number, asistio: boolean) {
-    return this.http.put<void>(
-      `${this.apiUrl}/turnos/${actividadId}/reservas/${reservaId}/asistencia`,
-      { asistio }
-    );
+  actualizarAsistencia(actividadId: number, reservaId: number, asistio: boolean): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/recepcion/turnos/${actividadId}/reservas/${reservaId}/asistencia`, { asistio });
   }
 
-  cancelarReserva(
-    actividadId: number,
-    reservaId: number
-  ) {
-    return this.http.put<void>(
-      `${this.apiUrl}/turnos/${actividadId}/reservas/${reservaId}/cancelar`,
-      {}
-    );
+  cancelarReserva(actividadId: number, reservaId: number): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/recepcion/turnos/${actividadId}/reservas/${reservaId}/cancelar`, {});
   }
-
 }

@@ -1,22 +1,13 @@
-import {
-  Component,
-  OnInit,
-  ChangeDetectorRef,
-  inject
-} from '@angular/core';
-
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import {Router, RouterLink} from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
-
 import {
   RecepcionService,
   SocioRecepcion,
   PlanRecepcion,
   CrearSocioRecepcion
 } from '../../../services/recepcion';
-
-type FiltroSocio = 'TODOS' | 'ACTIVOS' | 'SUSPENDIDOS';
 
 @Component({
   selector: 'app-recepcion-socios',
@@ -26,28 +17,20 @@ type FiltroSocio = 'TODOS' | 'ACTIVOS' | 'SUSPENDIDOS';
   styleUrl: './socios.css'
 })
 export class RecepcionSociosComponent implements OnInit {
-
-  private recepcionService = inject(RecepcionService);
-  private cdr = inject(ChangeDetectorRef);
-  private router = inject(Router);
-
   usuario = sessionStorage.getItem('usuario') || 'Recepción';
-
   socios: SocioRecepcion[] = [];
   planes: PlanRecepcion[] = [];
 
   cargando = true;
   guardando = false;
-
   error = '';
   mensaje = '';
 
   terminoBusqueda = '';
-  filtroEstado: FiltroSocio = 'TODOS';
+  filtroEstado = 'TODOS';
 
   paginaActual = 0;
   tamanioPagina = 20;
-
   totalSocios = 0;
   totalPaginas = 0;
 
@@ -63,6 +46,16 @@ export class RecepcionSociosComponent implements OnInit {
     planId: 0
   };
 
+  constructor(
+    private recepcionService: RecepcionService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.cargarDatos();
+  }
+
   get inicialUsuario(): string {
     return this.usuario.charAt(0).toUpperCase();
   }
@@ -75,120 +68,74 @@ export class RecepcionSociosComponent implements OnInit {
     return this.socios.filter(s => !s.activo).length;
   }
 
-  get sociosFiltrados(): SocioRecepcion[] {
-
-    const busqueda = this.terminoBusqueda
-      .trim()
-      .toLowerCase();
-
-    return this.socios.filter(socio => {
-
-      const nombre =
-        `${socio.nombre} ${socio.apellidos}`.toLowerCase();
-
-      const coincideBusqueda =
-        !busqueda ||
-        nombre.includes(busqueda) ||
-        (socio.dni || '').toLowerCase().includes(busqueda) ||
-        (socio.email || '').toLowerCase().includes(busqueda);
-
-      const coincideEstado =
-        this.filtroEstado === 'TODOS' ||
-        (this.filtroEstado === 'ACTIVOS' && socio.activo) ||
-        (this.filtroEstado === 'SUSPENDIDOS' && !socio.activo);
-
-      return coincideBusqueda && coincideEstado;
-
-    });
-
-  }
-
-  ngOnInit(): void {
-    this.cargarDatos();
-  }
-
-  cargarDatos(): void {
-
-    this.cargando = true;
-    this.error = '';
-
-    forkJoin({
-      pagina: this.recepcionService.listarSocios(
-        this.paginaActual,
-        this.tamanioPagina
-      ),
-      planes: this.recepcionService.listarPlanes()
-    }).subscribe({
-
-      next: ({ pagina, planes }) => {
-
-        this.socios = pagina.content;
-        this.planes = planes;
-
-        this.totalSocios = pagina.totalElements;
-        this.totalPaginas = pagina.totalPages;
-        this.paginaActual = pagina.number;
-
-        this.cargando = false;
-
-        this.cdr.markForCheck();
-
-      },
-
-      error: error => {
-
-        console.error('Error al cargar socios:', error);
-
-        this.error = 'No se pudo cargar la información de los socios.';
-
-        this.cargando = false;
-
-        this.cdr.markForCheck();
-
-      }
-
-    });
-
-  }
-
-  cambiarFiltro(filtro: FiltroSocio): void {
-
-    this.filtroEstado = filtro;
-
-    this.cdr.markForCheck();
-
-  }
-
-  paginaAnterior(): void {
-
-    if (this.paginaActual > 0) {
-
-      this.paginaActual--;
-
-      this.cargarDatos();
-
-    }
-
-  }
-
-  paginaSiguiente(): void {
-
-    if (this.paginaActual + 1 < this.totalPaginas) {
-
-      this.paginaActual++;
-
-      this.cargarDatos();
-
-    }
-
-  }
-
   get paginaVisible(): number {
     return this.totalPaginas > 0 ? this.paginaActual + 1 : 0;
   }
 
-  abrirFormulario(): void {
+  get sociosFiltrados(): SocioRecepcion[] {
+    const texto = this.terminoBusqueda.trim().toLowerCase();
 
+    return this.socios.filter(s => {
+      const nombre = `${s.nombre} ${s.apellidos}`.toLowerCase();
+      const coincideTexto = !texto ||
+        nombre.includes(texto) ||
+        (s.dni || '').toLowerCase().includes(texto) ||
+        (s.email || '').toLowerCase().includes(texto);
+
+      const coincideEstado =
+        this.filtroEstado === 'TODOS' ||
+        (this.filtroEstado === 'ACTIVOS' && s.activo) ||
+        (this.filtroEstado === 'SUSPENDIDOS' && !s.activo);
+
+      return coincideTexto && coincideEstado;
+    });
+  }
+
+  cargarDatos(): void {
+    this.cargando = true;
+    this.error = '';
+
+    forkJoin({
+      pagina: this.recepcionService.listarSocios(this.paginaActual, this.tamanioPagina),
+      planes: this.recepcionService.listarPlanes()
+    }).subscribe({
+      next: ({ pagina, planes }) => {
+        this.socios = pagina.content;
+        this.planes = planes;
+        this.totalSocios = pagina.totalElements;
+        this.totalPaginas = pagina.totalPages;
+        this.paginaActual = pagina.number;
+        this.cargando = false;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.error = 'No se pudo cargar la información de los socios.';
+        this.cargando = false;
+        this.cdr.markForCheck();
+      }
+    });
+  }
+
+  cambiarFiltro(filtro: string): void {
+    this.filtroEstado = filtro;
+    this.cdr.markForCheck();
+  }
+
+  paginaAnterior(): void {
+    if (this.paginaActual > 0) {
+      this.paginaActual--;
+      this.cargarDatos();
+    }
+  }
+
+  paginaSiguiente(): void {
+    if (this.paginaActual + 1 < this.totalPaginas) {
+      this.paginaActual++;
+      this.cargarDatos();
+    }
+  }
+
+  abrirFormulario(): void {
     this.formulario = {
       dni: '',
       nombre: '',
@@ -198,48 +145,34 @@ export class RecepcionSociosComponent implements OnInit {
       matricula: '',
       planId: 0
     };
-
     this.error = '';
     this.mostrarFormulario = true;
-
     this.cdr.markForCheck();
-
   }
 
   cerrarFormulario(): void {
-
-    if (this.guardando) {
-      return;
-    }
-
+    if (this.guardando) return;
     this.mostrarFormulario = false;
-
     this.cdr.markForCheck();
-
   }
 
   guardarSocio(): void {
-
     if (!this.formulario.dni.trim()) {
       this.error = 'El DNI es obligatorio.';
       return;
     }
-
     if (!this.formulario.nombre.trim()) {
       this.error = 'El nombre es obligatorio.';
       return;
     }
-
     if (!this.formulario.apellidos.trim()) {
       this.error = 'Los apellidos son obligatorios.';
       return;
     }
-
     if (!this.formulario.email.trim()) {
       this.error = 'El email es obligatorio.';
       return;
     }
-
     if (this.formulario.planId <= 0) {
       this.error = 'Debes seleccionar un plan.';
       return;
@@ -259,60 +192,28 @@ export class RecepcionSociosComponent implements OnInit {
     this.error = '';
 
     this.recepcionService.crearSocio(datos).subscribe({
-
-      next: socio => {
-
+      next: (socio) => {
         this.guardando = false;
         this.mostrarFormulario = false;
-
-        this.mensaje =
-          `Socio ${socio.nombre} ${socio.apellidos} registrado correctamente.`;
-
+        this.mensaje = `Socio ${socio.nombre} ${socio.apellidos} registrado correctamente.`;
         this.paginaActual = 0;
-
-        this.cdr.markForCheck();
-
         this.cargarDatos();
-
       },
-
-      error: error => {
-
-        console.error('Error al registrar socio:', error);
-
+      error: (err) => {
         this.guardando = false;
-
-        this.error =
-          error.error?.message ||
-          'No se pudo registrar el socio. Comprueba los datos.';
-
+        this.error = err.error?.message || 'No se pudo registrar el socio. Comprueba los datos.';
         this.cdr.markForCheck();
-
       }
-
     });
-
   }
 
   formatearPrecio(precio: number): string {
-
-    return new Intl.NumberFormat('es-ES', {
-      style: 'currency',
-      currency: 'EUR'
-    }).format(precio);
-
+    return `${precio.toFixed(2).replace('.', ',')} €`;
   }
 
   formatearFecha(fecha: string): string {
-
-    if (!fecha) {
-      return '—';
-    }
-
-    return new Intl.DateTimeFormat('es-ES').format(
-      new Date(`${fecha}T00:00:00`)
-    );
-
+    if (!fecha) return '—';
+    return new Date(`${fecha}T00:00:00`).toLocaleDateString('es-ES');
   }
 
   volverDashboard(): void {
@@ -320,11 +221,7 @@ export class RecepcionSociosComponent implements OnInit {
   }
 
   cerrarSesion(): void {
-
     sessionStorage.clear();
-
     this.router.navigate(['/login']);
-
   }
-
 }

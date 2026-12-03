@@ -3,10 +3,10 @@ import { RouterLink } from '@angular/router';
 
 export interface ClaseCatalogo {
   nombre: string;
-  categoria: 'Fuerza y Tono' | 'Cardio y Ciclo' | 'Alta Intensidad' | 'Cuerpo y Mente';
+  categoria: string;
   duracion: string;
   sala: string;
-  intensidad: 'Baja' | 'Media' | 'Alta';
+  intensidad: string;
   descripcion: string;
 }
 
@@ -18,7 +18,7 @@ export interface ClaseCatalogo {
   styleUrl: './clases.css'
 })
 export class ClasesComponent {
-  categorias: string[] = [
+  categorias = [
     'Todas',
     'Fuerza y Tono',
     'Cardio y Ciclo',

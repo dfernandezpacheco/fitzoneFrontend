@@ -25,10 +25,13 @@ export class MiFichaComponent implements OnInit {
   estado = computed(() => this.perfil()?.activo ? 'ACTIVO' : 'INACTIVO');
   fechaAlta = computed(() => {
     const fecha = this.perfil()?.fechaAlta;
-    return fecha ? new Intl.DateTimeFormat('es-ES').format(new Date(`${fecha}T00:00:00`)) : '—';
+    return fecha ? new Date(`${fecha}T00:00:00`).toLocaleDateString('es-ES') : '—';
   });
 
-  constructor(private socioService: SocioService, private router: Router) {}
+  constructor(
+    private socioService: SocioService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.cargarFicha();
@@ -37,14 +40,15 @@ export class MiFichaComponent implements OnInit {
   cargarFicha(): void {
     this.cargando.set(true);
     this.error.set('');
+
     this.socioService.obtenerMiPerfil().subscribe({
-      next: perfil => {
+      next: (perfil) => {
         this.perfil.set(perfil);
         this.cargando.set(false);
       },
-      error: (error: HttpErrorResponse) => {
+      error: (err: HttpErrorResponse) => {
         this.cargando.set(false);
-        if (error.status === 401) {
+        if (err.status === 401) {
           this.cerrarSesion();
           return;
         }

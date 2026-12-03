@@ -1,33 +1,20 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import {Router, RouterLink} from '@angular/router';
-import {
-  RecepcionService,
-  ReservaListadoRecepcion
-} from '../../../services/recepcion';
-
-type Periodo = 'hoy' | 'semana';
-type FiltroEstado = 'todas' | 'confirmadas' | 'canceladas';
+import { Component, OnInit, computed, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { RecepcionService, ReservaListadoRecepcion } from '../../../services/recepcion';
 
 @Component({
   selector: 'app-reservas-recepcion',
   standalone: true,
-  imports: [
-    RouterLink
-  ],
+  imports: [RouterLink],
   templateUrl: './reservas.html',
   styleUrl: './reservas.css'
 })
 export class ReservasComponent implements OnInit {
-
-  private recepcionService = inject(RecepcionService);
-  private router = inject(Router);
-
   usuario = sessionStorage.getItem('usuario') || 'Recepción';
 
   busqueda = signal('');
-  periodo = signal<Periodo>('hoy');
-  filtroEstado = signal<FiltroEstado>('todas');
+  periodo = signal('hoy');
+  filtroEstado = signal('todas');
 
   reservas = signal<ReservaListadoRecepcion[]>([]);
   cargando = signal(true);
@@ -42,8 +29,7 @@ export class ReservasComponent implements OnInit {
     const estado = this.filtroEstado();
 
     return this.reservas().filter(r => {
-      const coincideTexto =
-        !texto ||
+      const coincideTexto = !texto ||
         r.nombreSocio.toLowerCase().includes(texto) ||
         r.dniSocio.toLowerCase().includes(texto) ||
         r.nombreActividad.toLowerCase().includes(texto) ||
@@ -57,6 +43,11 @@ export class ReservasComponent implements OnInit {
       return coincideTexto && coincideEstado;
     });
   });
+
+  constructor(
+    private recepcionService: RecepcionService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.cargar();
@@ -72,21 +63,19 @@ export class ReservasComponent implements OnInit {
       fin.setDate(fin.getDate() + 6);
     }
 
-    this.recepcionService
-      .listarReservas(this.aIso(hoy), this.aIso(fin))
-      .subscribe({
-        next: reservas => {
-          this.reservas.set(reservas);
-          this.cargando.set(false);
-        },
-        error: err => {
-          this.error.set(err.error?.detail || 'No se pudieron cargar las reservas.');
-          this.cargando.set(false);
-        }
-      });
+    this.recepcionService.listarReservas(this.aIso(hoy), this.aIso(fin)).subscribe({
+      next: (reservas) => {
+        this.reservas.set(reservas);
+        this.cargando.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.error?.detail || 'No se pudieron cargar las reservas.');
+        this.cargando.set(false);
+      }
+    });
   }
 
-  cambiarPeriodo(periodo: Periodo): void {
+  cambiarPeriodo(periodo: string): void {
     this.periodo.set(periodo);
     this.cargar();
   }
@@ -95,18 +84,16 @@ export class ReservasComponent implements OnInit {
     this.mensaje.set('');
     this.error.set('');
 
-    this.recepcionService
-      .actualizarAsistencia(reserva.actividadId, reserva.reservaId, asistio)
-      .subscribe({
-        next: () => {
-          this.reservas.update(lista =>
-            lista.map(r => r.reservaId === reserva.reservaId ? { ...r, asistio } : r)
-          );
-        },
-        error: err => {
-          this.error.set(err.error?.detail || 'No se pudo registrar la asistencia.');
-        }
-      });
+    this.recepcionService.actualizarAsistencia(reserva.actividadId, reserva.reservaId, asistio).subscribe({
+      next: () => {
+        this.reservas.update(lista =>
+          lista.map(r => r.reservaId === reserva.reservaId ? { ...r, asistio } : r)
+        );
+      },
+      error: (err) => {
+        this.error.set(err.error?.detail || 'No se pudo registrar la asistencia.');
+      }
+    });
   }
 
   cancelar(reserva: ReservaListadoRecepcion): void {
@@ -117,19 +104,17 @@ export class ReservasComponent implements OnInit {
     this.mensaje.set('');
     this.error.set('');
 
-    this.recepcionService
-      .cancelarReserva(reserva.actividadId, reserva.reservaId)
-      .subscribe({
-        next: () => {
-          this.reservas.update(lista =>
-            lista.map(r => r.reservaId === reserva.reservaId ? { ...r, estado: false } : r)
-          );
-          this.mensaje.set('Reserva cancelada correctamente.');
-        },
-        error: err => {
-          this.error.set(err.error?.detail || 'No se pudo cancelar la reserva.');
-        }
-      });
+    this.recepcionService.cancelarReserva(reserva.actividadId, reserva.reservaId).subscribe({
+      next: () => {
+        this.reservas.update(lista =>
+          lista.map(r => r.reservaId === reserva.reservaId ? { ...r, estado: false } : r)
+        );
+        this.mensaje.set('Reserva cancelada correctamente.');
+      },
+      error: (err) => {
+        this.error.set(err.error?.detail || 'No se pudo cancelar la reserva.');
+      }
+    });
   }
 
   hora(reserva: ReservaListadoRecepcion): string {
@@ -141,13 +126,6 @@ export class ReservasComponent implements OnInit {
     if (r.asistio === true) return 'Asistió';
     if (r.asistio === false) return 'No asistió';
     return 'Confirmada';
-  }
-
-  estadoClase(r: ReservaListadoRecepcion): string {
-    if (!r.estado) return 'cancelled';
-    if (r.asistio === true) return 'attended';
-    if (r.asistio === false) return 'absent';
-    return 'confirmed';
   }
 
   cerrarSesion(): void {

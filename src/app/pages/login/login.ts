@@ -1,37 +1,38 @@
-import { Component } from '@angular/core';
-import {Router, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
 export class LoginComponent {
-
-  usuario: string = '';
-  clave: string = '';
-
-  mensajeError: string = '';
-  cargando: boolean = false;
+  usuario = '';
+  clave = '';
+  mensajeError = '';
+  cargando = false;
 
   constructor(
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
+
   onLogin(): void {
     this.mensajeError = '';
+
     if (!this.usuario.trim() || !this.clave) {
-      this.mensajeError =
-        'Por favor, introduce tu usuario y contraseña.';
+      this.mensajeError = 'Por favor, introduce tu usuario y contraseña.';
       return;
     }
+
     this.cargando = true;
+
     this.authService.login({
       usuario: this.usuario.trim(),
       clave: this.clave
@@ -42,6 +43,7 @@ export class LoginComponent {
         sessionStorage.setItem('id', respuesta.id.toString());
         sessionStorage.setItem('rol', respuesta.rol.toString());
         this.cargando = false;
+
         switch (respuesta.rol) {
           case 1:
             this.router.navigateByUrl('/admin/dashboard');
@@ -54,24 +56,21 @@ export class LoginComponent {
             break;
           default:
             sessionStorage.clear();
-            this.mensajeError =
-              'Tu cuenta no tiene un rol válido.';
+            this.mensajeError = 'Tu cuenta no tiene un rol válido.';
+            this.cdr.markForCheck();
             break;
         }
-        },
-      error: (error: HttpErrorResponse) => {
+      },
+      error: (err: HttpErrorResponse) => {
         this.cargando = false;
-        if (error.status === 401) {
-          this.mensajeError =
-            'Nombre de usuario o contraseña incorrectos.';
-        } else if (error.status === 0) {
-          this.mensajeError =
-            'No se puede conectar con el servidor. Comprueba que Spring Boot está iniciado.';
+        if (err.status === 401) {
+          this.mensajeError = 'Nombre de usuario o contraseña incorrectos.';
+        } else if (err.status === 0) {
+          this.mensajeError = 'No se puede conectar con el servidor. Comprueba que Spring Boot está iniciado.';
         } else {
-          this.mensajeError =
-            error.error?.detail ||
-            'Ha ocurrido un error al iniciar sesión.';
+          this.mensajeError = err.error?.detail || 'Ha ocurrido un error al iniciar sesión.';
         }
+        this.cdr.markForCheck();
       }
     });
   }

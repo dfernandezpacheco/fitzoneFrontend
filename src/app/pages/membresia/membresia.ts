@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService, PlanRegistro } from '../../services/auth';
 
@@ -15,9 +15,6 @@ export interface PlanVista extends PlanRegistro {
   styleUrl: './membresia.css'
 })
 export class MembresiaComponent implements OnInit {
-  private authService = inject(AuthService);
-  private cdr = inject(ChangeDetectorRef);
-
   planes: PlanVista[] = [
     {
       id: 1,
@@ -42,6 +39,11 @@ export class MembresiaComponent implements OnInit {
     }
   ];
 
+  constructor(
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
   ngOnInit(): void {
     this.authService.obtenerPlanes().subscribe({
       next: (datos) => {
@@ -54,9 +56,7 @@ export class MembresiaComponent implements OnInit {
           this.cdr.markForCheck();
         }
       },
-      error: () => {
-        // Mantiene los planes de respaldo si el backend no responde
-      }
+      error: () => {}
     });
   }
 

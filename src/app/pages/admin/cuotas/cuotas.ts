@@ -1,90 +1,47 @@
-import {
-  Component,
-  OnInit,
-  ChangeDetectorRef,
-  inject
-} from '@angular/core';
-
-import {Router, RouterLink} from '@angular/router';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
-
-import {
-  AdminService,
-  CuotaAdmin,
-  AdminResumen
-} from '../../../services/admin';
-
-type FiltroCuota =
-  | 'TODOS'
-  | 'PAGADO'
-  | 'PENDIENTE'
-  | 'CANCELADO';
+import { AdminService, CuotaAdmin, AdminResumen } from '../../../services/admin';
 
 @Component({
   selector: 'app-admin-cuotas',
   standalone: true,
-  imports: [
-    RouterLink
-  ],
+  imports: [RouterLink],
   templateUrl: './cuotas.html',
   styleUrl: './cuotas.css'
 })
 export class AdminCuotasComponent implements OnInit {
-
-  private adminService = inject(AdminService);
-  private cdr = inject(ChangeDetectorRef);
-  private router = inject(Router);
-
   usuario = sessionStorage.getItem('usuario') || 'Administrador';
-
   cuotas: CuotaAdmin[] = [];
-
   resumen: AdminResumen | null = null;
 
   cargando = true;
   error = '';
-
   terminoBusqueda = '';
-
-  filtroEstado: FiltroCuota = 'TODOS';
+  filtroEstado = 'TODOS';
 
   paginaActual = 0;
   tamanioPagina = 20;
-
   totalElementos = 0;
   totalPaginas = 0;
 
-  get inicialUsuario(): string {
-    return this.usuario.charAt(0).toUpperCase();
+  private meses = [
+    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+  ];
+
+  constructor(
+    private adminService: AdminService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.cargarCuotas();
   }
 
-  get cuotasFiltradas(): CuotaAdmin[] {
-
-    const busqueda = this.terminoBusqueda
-      .trim()
-      .toLowerCase();
-
-    return this.cuotas.filter(cuota => {
-
-      const nombreCompleto =
-        `${cuota.nombreSocio} ${cuota.apellidosSocio}`.toLowerCase();
-
-      const coincideBusqueda =
-        !busqueda ||
-        nombreCompleto.includes(busqueda) ||
-        (cuota.dni || '').toLowerCase().includes(busqueda) ||
-        (cuota.nombrePlan || '').toLowerCase().includes(busqueda);
-
-      const estado = cuota.estado.trim().toUpperCase();
-
-      const coincideEstado =
-        this.filtroEstado === 'TODOS' ||
-        estado === this.filtroEstado;
-
-      return coincideBusqueda && coincideEstado;
-
-    });
-
+  get inicialUsuario(): string {
+    return this.usuario.charAt(0).toUpperCase();
   }
 
   get totalPendientes(): number {
@@ -92,160 +49,92 @@ export class AdminCuotasComponent implements OnInit {
   }
 
   get ingresosMes(): string {
-
-    if (!this.resumen) {
-      return '—';
-    }
-
-    return new Intl.NumberFormat('es-ES', {
-      style: 'currency',
-      currency: 'EUR'
-    }).format(this.resumen.ingresosMes);
-
+    if (!this.resumen) return '—';
+    return `${this.resumen.ingresosMes.toFixed(2).replace('.', ',')} €`;
   }
 
   get paginaVisible(): number {
     return this.totalPaginas > 0 ? this.paginaActual + 1 : 0;
   }
 
-  ngOnInit(): void {
-    this.cargarCuotas();
+  get cuotasFiltradas(): CuotaAdmin[] {
+    const texto = this.terminoBusqueda.trim().toLowerCase();
+
+    return this.cuotas.filter(c => {
+      const coincideTexto = !texto ||
+        `${c.nombreSocio} ${c.apellidosSocio}`.toLowerCase().includes(texto) ||
+        (c.dni || '').toLowerCase().includes(texto) ||
+        (c.nombrePlan || '').toLowerCase().includes(texto);
+
+      const estado = c.estado.trim().toUpperCase();
+      const coincideEstado = this.filtroEstado === 'TODOS' || estado === this.filtroEstado;
+
+      return coincideTexto && coincideEstado;
+    });
   }
 
   cargarCuotas(): void {
-
     this.cargando = true;
     this.error = '';
 
     forkJoin({
-      pagina: this.adminService.listarCuotas(
-        this.paginaActual,
-        this.tamanioPagina
-      ),
+      pagina: this.adminService.listarCuotas(this.paginaActual, this.tamanioPagina),
       resumen: this.adminService.obtenerResumen()
     }).subscribe({
-
       next: ({ pagina, resumen }) => {
-
         this.cuotas = pagina.content;
-
         this.totalElementos = pagina.totalElements;
-
         this.totalPaginas = pagina.totalPages;
-
         this.resumen = resumen;
-
         this.cargando = false;
-
         this.cdr.markForCheck();
-
       },
-
-      error: error => {
-
-        console.error('Error al cargar las cuotas:', error);
-
-        this.error =
-          'No se pudieron cargar las cuotas. Comprueba la conexión con el servidor.';
-
+      error: () => {
+        this.error = 'No se pudieron cargar las cuotas. Comprueba la conexión con el servidor.';
         this.cargando = false;
-
         this.cdr.markForCheck();
-
       }
-
     });
-
   }
 
-  cambiarFiltro(filtro: FiltroCuota): void {
-
+  cambiarFiltro(filtro: string): void {
     this.filtroEstado = filtro;
-
     this.cdr.markForCheck();
-
   }
 
   paginaAnterior(): void {
-
     if (this.paginaActual > 0) {
-
       this.paginaActual--;
-
       this.cargarCuotas();
-
     }
-
   }
 
   paginaSiguiente(): void {
-
     if (this.paginaActual + 1 < this.totalPaginas) {
-
       this.paginaActual++;
-
       this.cargarCuotas();
-
     }
-
   }
 
   formatearMes(mes: number): string {
-
-    const meses = [
-      'Enero',
-      'Febrero',
-      'Marzo',
-      'Abril',
-      'Mayo',
-      'Junio',
-      'Julio',
-      'Agosto',
-      'Septiembre',
-      'Octubre',
-      'Noviembre',
-      'Diciembre'
-    ];
-
-    return meses[mes - 1] || 'Mes desconocido';
-
+    return this.meses[mes - 1] || 'Desconocido';
   }
 
   formatearImporte(importe: number): string {
-
-    return new Intl.NumberFormat('es-ES', {
-      style: 'currency',
-      currency: 'EUR'
-    }).format(importe);
-
+    return `${importe.toFixed(2).replace('.', ',')} €`;
   }
 
   formatearFechaPago(fecha: string | null): string {
-
-    if (!fecha) {
-      return 'Sin pagar';
-    }
-
-    const fechaLocal = new Date(fecha);
-
-    return new Intl.DateTimeFormat('es-ES', {
-      dateStyle: 'short',
-      timeStyle: 'short'
-    }).format(fechaLocal);
-
+    if (!fecha) return 'Sin pagar';
+    return new Date(fecha).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' });
   }
+
   volverDashboard(): void {
-
     this.router.navigate(['/admin/dashboard']);
-
   }
 
   cerrarSesion(): void {
-
     sessionStorage.clear();
-
     this.router.navigate(['/login']);
-
   }
-
 }

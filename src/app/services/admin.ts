@@ -78,6 +78,11 @@ export interface IngresoMensual {
   ingresos: number;
 }
 
+export interface AltaMensual {
+  mes: number;
+  altas: number;
+}
+
 export interface InformeAdmin {
   anio: number;
   ingresosAnio: number;
@@ -90,87 +95,44 @@ export interface InformeAdmin {
   altasMensuales: AltaMensual[];
 }
 
-export interface AltaMensual {
-  mes: number;
-  altas: number;
-}
-
 @Injectable({
   providedIn: 'root'
 })
 export class AdminService {
-
-  private apiUrl = 'http://localhost:8081/admin';
+  private baseUrl = 'http://localhost:8081';
 
   constructor(private http: HttpClient) {}
 
   obtenerResumen(): Observable<AdminResumen> {
-    return this.http.get<AdminResumen>(
-      `${this.apiUrl}/resumen`
-    );
+    return this.http.get<AdminResumen>(`${this.baseUrl}/admin/resumen`);
   }
 
   listarPlanes(): Observable<PlanAdmin[]> {
-    return this.http.get<PlanAdmin[]>(
-      'http://localhost:8081/planes'
-    );
+    return this.http.get<PlanAdmin[]>(`${this.baseUrl}/planes`);
   }
 
   crearPlan(datos: GuardarPlan): Observable<PlanAdmin> {
-    return this.http.post<PlanAdmin>(
-      `${this.apiUrl}/planes`,
-      datos
-    );
+    return this.http.post<PlanAdmin>(`${this.baseUrl}/admin/planes`, datos);
   }
 
-  actualizarPlan(
-    id: number,
-    datos: GuardarPlan
-  ): Observable<PlanAdmin> {
-    return this.http.put<PlanAdmin>(
-      `${this.apiUrl}/planes/${id}`,
-      datos
-    );
+  actualizarPlan(id: number, datos: GuardarPlan): Observable<PlanAdmin> {
+    return this.http.put<PlanAdmin>(`${this.baseUrl}/admin/planes/${id}`, datos);
   }
 
-  listarSocios(
-    pagina: number = 0,
-    tamanio: number = 100
-  ): Observable<PaginaSociosAdmin> {
-
-    return this.http.get<PaginaSociosAdmin>(
-      `http://localhost:8081/socios?page=${pagina}&size=${tamanio}`
-    );
+  listarSocios(pagina = 0, tamanio = 100): Observable<PaginaSociosAdmin> {
+    return this.http.get<PaginaSociosAdmin>(`${this.baseUrl}/socios?page=${pagina}&size=${tamanio}`);
   }
 
-  cambiarEstadoSocio(
-    id: number,
-    activo: boolean
-  ): Observable<SocioAdmin> {
-
-    return this.http.patch<SocioAdmin>(
-      `http://localhost:8081/socios/${id}/estado?activo=${activo}`,
-      null
-    );
+  cambiarEstadoSocio(id: number, activo: boolean): Observable<SocioAdmin> {
+    return this.http.patch<SocioAdmin>(`${this.baseUrl}/socios/${id}/estado?activo=${activo}`, null);
   }
 
-  listarCuotas(
-    pagina: number = 0,
-    tamanio: number = 20
-  ): Observable<PaginaCuotasAdmin> {
-
-    return this.http.get<PaginaCuotasAdmin>(
-      `${this.apiUrl}/cuotas?page=${pagina}&size=${tamanio}`
-    );
+  listarCuotas(pagina = 0, tamanio = 20): Observable<PaginaCuotasAdmin> {
+    return this.http.get<PaginaCuotasAdmin>(`${this.baseUrl}/admin/cuotas?page=${pagina}&size=${tamanio}`);
   }
 
   obtenerInforme(anio?: number): Observable<InformeAdmin> {
-
-    const url = anio
-      ? `${this.apiUrl}/informes?anio=${anio}`
-      : `${this.apiUrl}/informes`;
-
+    const url = anio ? `${this.baseUrl}/admin/informes?anio=${anio}` : `${this.baseUrl}/admin/informes`;
     return this.http.get<InformeAdmin>(url);
-
   }
 }

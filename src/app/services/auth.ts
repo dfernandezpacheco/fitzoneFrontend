@@ -19,19 +19,12 @@ export interface PlanRegistro {
   providedIn: 'root'
 })
 export class AuthService {
-
   private apiBase = 'http://localhost:8081';
 
   constructor(private http: HttpClient) {}
 
-  login(credenciales: {
-    usuario: string;
-    clave: string;
-  }): Observable<SesionIniciada> {
-    return this.http.post<SesionIniciada>(
-      `${this.apiBase}/api/v1/auth/login`,
-      credenciales
-    );
+  login(credenciales: { usuario: string; clave: string }): Observable<SesionIniciada> {
+    return this.http.post<SesionIniciada>(`${this.apiBase}/api/v1/auth/login`, credenciales);
   }
 
   registrar(datos: {
@@ -44,10 +37,7 @@ export class AuthService {
     confirmarContrasena: string;
     planId: number;
   }): Observable<SesionIniciada> {
-    return this.http.post<SesionIniciada>(
-      `${this.apiBase}/api/v1/auth/registro`,
-      datos
-    );
+    return this.http.post<SesionIniciada>(`${this.apiBase}/api/v1/auth/registro`, datos);
   }
 
   obtenerPlanes(): Observable<PlanRegistro[]> {

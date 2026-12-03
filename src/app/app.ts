@@ -11,11 +11,10 @@ import { Footer } from './components/footer/footer';
   styleUrl: './app.css'
 })
 export class AppComponent {
-  title: string = 'fitzoneFrontend';
+  title = 'fitzoneFrontend';
 
   constructor(public router: Router) {}
 
-  // Esta función devuelve true si estamos en el login o en el área de socio
   esRutaSinHeader(): boolean {
     const ruta = this.router.url;
     return ruta.startsWith('/socio')

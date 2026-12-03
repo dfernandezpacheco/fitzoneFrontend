@@ -1,23 +1,17 @@
-import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { finalize } from 'rxjs';
 import { AuthService, PlanRegistro } from '../../services/auth';
 
 @Component({
   selector: 'app-registro',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink],
   templateUrl: './registro.html',
   styleUrl: '../login/login.css'
 })
 export class RegistroComponent implements OnInit {
-  private auth = inject(AuthService);
-  private router = inject(Router);
-  private cdr = inject(ChangeDetectorRef);
-
   dni = '';
   nombreCompleto = '';
   correo = '';
@@ -26,14 +20,21 @@ export class RegistroComponent implements OnInit {
   contrasena = '';
   confirmarContrasena = '';
   planId: number | null = null;
+
   planes: PlanRegistro[] = [];
   error = '';
   cargando = false;
   cargandoPlanes = true;
 
+  constructor(
+    private auth: AuthService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {}
+
   ngOnInit(): void {
     this.auth.obtenerPlanes().subscribe({
-      next: planes => {
+      next: (planes) => {
         this.planes = planes;
         if (planes.length > 0 && this.planId === null) {
           this.planId = planes[0].id;
@@ -53,6 +54,7 @@ export class RegistroComponent implements OnInit {
 
   registrar(): void {
     this.error = '';
+
     if (this.matricula.trim() && !/^[0-9]{4}[B-DF-HJ-NP-TV-Z]{3}$/i.test(this.matricula.trim())) {
       this.error = 'La matrícula debe tener 4 números y 3 consonantes, sin vocales. Ejemplo: 1234DBV.';
       return;
@@ -78,13 +80,9 @@ export class RegistroComponent implements OnInit {
       contrasena: this.contrasena,
       confirmarContrasena: this.confirmarContrasena,
       planId: this.planId
-    }).pipe(
-      finalize(() => {
+    }).subscribe({
+      next: (sesion) => {
         this.cargando = false;
-        this.cdr.markForCheck();
-      })
-    ).subscribe({
-      next: sesion => {
         sessionStorage.setItem('token', sesion.token);
         sessionStorage.setItem('usuario', sesion.usuario);
         sessionStorage.setItem('id', sesion.id.toString());
@@ -92,6 +90,7 @@ export class RegistroComponent implements OnInit {
         this.router.navigate(['/socio/dashboard']);
       },
       error: (e: HttpErrorResponse) => {
+        this.cargando = false;
         this.error = e.error?.detail || e.error?.message ||
           (e.status === 0 ? 'No se puede conectar con el servidor.' : 'No se pudo crear la cuenta. Revisa los datos.');
         this.cdr.markForCheck();

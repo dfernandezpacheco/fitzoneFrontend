@@ -13,7 +13,7 @@ export interface MiPerfilSocio {
   activo: boolean;
   planId: number | null;
   planNombre: string | null;
-  precioMensual: number | null
+  precioMensual: number | null;
 }
 
 export interface ActividadResumen {
@@ -56,17 +56,17 @@ export interface ReservaSocio {
   sala: string;
   monitor: string | null;
 }
+
 @Injectable({
   providedIn: 'root'
 })
 export class SocioService {
   private apiUrl = 'http://localhost:8081/socios';
+
   constructor(private http: HttpClient) {}
 
   obtenerMiPerfil(): Observable<MiPerfilSocio> {
-    return this.http.get<MiPerfilSocio>(
-      `${this.apiUrl}/mi-perfil`
-    );
+    return this.http.get<MiPerfilSocio>(`${this.apiUrl}/mi-perfil`);
   }
 
   obtenerMiResumen(): Observable<ResumenSocio> {
@@ -74,27 +74,18 @@ export class SocioService {
   }
 
   listarActividadesDisponibles(): Observable<ActividadDisponible[]> {
-    return this.http.get<ActividadDisponible[]>(
-      `${this.apiUrl}/actividades-disponibles`
-    );
+    return this.http.get<ActividadDisponible[]>(`${this.apiUrl}/actividades-disponibles`);
   }
 
   listarMisReservas(): Observable<ReservaSocio[]> {
-    return this.http.get<ReservaSocio[]>(
-      `${this.apiUrl}/mis-reservas`
-    );
+    return this.http.get<ReservaSocio[]>(`${this.apiUrl}/mis-reservas`);
   }
 
   reservarActividad(actividadId: number): Observable<ReservaSocio> {
-    return this.http.post<ReservaSocio>(
-      `${this.apiUrl}/mis-reservas/${actividadId}`,
-      {}
-    );
+    return this.http.post<ReservaSocio>(`${this.apiUrl}/mis-reservas/${actividadId}`, {});
   }
 
   cancelarReserva(reservaId: number): Observable<void> {
-    return this.http.delete<void>(
-      `${this.apiUrl}/mis-reservas/${reservaId}`
-    );
+    return this.http.delete<void>(`${this.apiUrl}/mis-reservas/${reservaId}`);
   }
 }
