@@ -82,33 +82,7 @@
             Activa o suspende el acceso al club y a la reserva de actividades de cualquier socio.
           </p>
         </div>
-
-        <button
-          type="button"
-          (click)="cargarSocios()"
-          [disabled]="cargando"
-          class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs self-start cursor-pointer">
-          ↻ Actualizar
-        </button>
       </div>
-
-      @if (mensaje) {
-        <div class="mb-6 p-3.5 bg-emerald-50 border-l-4 border-emerald-600 text-sm text-emerald-900 font-medium">
-          ✓ {{ mensaje }}
-        </div>
-      }
-
-      @if (error) {
-        <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red flex items-center justify-between gap-4">
-          <span class="text-sm text-red-800">{{ error }}</span>
-          <button
-            type="button"
-            (click)="cargarSocios()"
-            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
-            Reintentar
-          </button>
-        </div>
-      }
 
       <!-- Indicadores -->
       <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 tabular-nums">

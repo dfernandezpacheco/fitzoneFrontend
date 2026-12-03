@@ -92,21 +92,7 @@
             Gestiona altas de socios, cobros pendientes y programación de clases del día.
           </p>
         </div>
-
-        <button
-          type="button"
-          (click)="cargarResumen()"
-          [disabled]="cargando"
-          class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs self-start transition-colors cursor-pointer">
-          ↻ Actualizar datos
-        </button>
       </div>
-
-      @if (cargando) {
-        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-sm text-zinc-600">
-          Cargando resumen operativo...
-        </div>
-      }
 
       @if (error) {
         <div class="bg-red-50 border-l-4 border-gym-red p-4 mb-6 flex items-center justify-between gap-4">

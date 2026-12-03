@@ -92,33 +92,7 @@
             Estado general de facturación, altas activas y distribución por tarifas.
           </p>
         </div>
-
-        <button
-          type="button"
-          (click)="cargarResumen()"
-          [disabled]="cargandoResumen"
-          class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs self-start transition-colors cursor-pointer">
-          ↻ Actualizar datos
-        </button>
       </div>
-
-      @if (cargandoResumen) {
-        <div class="bg-white border border-zinc-200 rounded-xs p-8 text-sm text-zinc-600">
-          Cargando métricas del gimnasio...
-        </div>
-      }
-
-      @if (errorResumen) {
-        <div class="bg-red-50 border-l-4 border-gym-red p-4 mb-6 flex items-center justify-between gap-4">
-          <span class="text-sm text-red-800">{{ errorResumen }}</span>
-          <button
-            type="button"
-            (click)="cargarResumen()"
-            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
-            Reintentar
-          </button>
-        </div>
-      }
 
       @if (!cargandoResumen && resumen; as datos) {
         <!-- 6 Indicadores principales -->

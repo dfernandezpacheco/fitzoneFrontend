@@ -82,25 +82,11 @@
             Supervisa todos los recibos mensuales emitidos, cobros realizados y pendientes.
           </p>
         </div>
-
-        <button
-          type="button"
-          (click)="cargarCuotas()"
-          [disabled]="cargando"
-          class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 hover:border-gym-black text-gym-black rounded-xs self-start cursor-pointer">
-          ↻ Actualizar
-        </button>
       </div>
 
       @if (error) {
         <div class="mb-6 p-3.5 bg-red-50 border-l-4 border-gym-red flex items-center justify-between gap-4">
           <span class="text-sm text-red-800">{{ error }}</span>
-          <button
-            type="button"
-            (click)="cargarCuotas()"
-            class="px-3 py-1.5 bg-gym-red text-white text-xs font-bold uppercase rounded-xs cursor-pointer">
-            Reintentar
-          </button>
         </div>
       }
 
